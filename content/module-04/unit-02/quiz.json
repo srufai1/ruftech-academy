@@ -1,0 +1,126 @@
+{
+  "id": "m4-u2-quiz",
+  "title": "Membership through time",
+  "pass_mark": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Where does GPIS D-22 enforce the no-overlap rule?",
+      "options": [
+        "Only in the transfer form",
+        "In an overnight cleanup",
+        "In a database constraint",
+        "In staff training"
+      ],
+      "answer": 2,
+      "why": "That covers every writer, including concurrent requests.",
+      "wrong": {
+        "0": "Other clients can skip the form.",
+        "1": "Invalid history would exist until cleanup.",
+        "3": "Training cannot prevent concurrent writes."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Term 2 starts 11 January 2027. What is the earlier period’s inclusive end under D-20?",
+      "options": [
+        "10 January 2027",
+        "11 January 2027",
+        "The day the operator clicks",
+        "18 December 2026"
+      ],
+      "answer": 0,
+      "why": "The previous day leaves neither a gap nor an overlap.",
+      "wrong": {
+        "1": "Both classes would include 11 January.",
+        "2": "The operation is tied to the selected term.",
+        "3": "That leaves an unintended gap."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What does a LEFT JOIN from students to open memberships retain for a withdrawn pupil?",
+      "options": [
+        "No row",
+        "An exception",
+        "Two membership rows",
+        "The pupil with null fields on the membership side"
+      ],
+      "answer": 3,
+      "why": "A left join preserves its left input.",
+      "wrong": {
+        "0": "An inner join would omit them.",
+        "1": "No match is a normal result.",
+        "2": "The join adds no extra membership."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Under D-23, what must withdrawal change together?",
+      "options": [
+        "Only the status",
+        "End the open period and set the pupil’s status to withdrawn",
+        "Delete the earlier period",
+        "Move the pupil into a Withdrawn class"
+      ],
+      "answer": 1,
+      "why": "The two facts describe different parts of one transition.",
+      "wrong": {
+        "0": "A membership-based list would still include them.",
+        "2": "Deletion destroys history.",
+        "3": "Withdrawn is a status, not a class."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Why does ended_on >= the chosen date miss an open membership?",
+      "options": [
+        "A null end does not satisfy that comparison",
+        "Dates have no comparison operators",
+        "BETWEEN automatically includes nulls",
+        "A start date must always equal the chosen day"
+      ],
+      "answer": 0,
+      "why": "Explicitly allow ended_on IS NULL.",
+      "wrong": {
+        "1": "PostgreSQL supports date comparisons.",
+        "2": "BETWEEN does not change null semantics.",
+        "3": "A period can begin earlier."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why is UNIQUE(student_id, academic_year_id) too restrictive under D-19?",
+      "options": [
+        "Unique keys cannot contain two fields",
+        "All academic years overlap",
+        "A pupil can move between classes in one year",
+        "A pupil never moves midyear"
+      ],
+      "answer": 2,
+      "why": "The forbidden condition is overlap, not repeated years.",
+      "wrong": {
+        "0": "Composite unique keys are supported.",
+        "1": "The concern is membership periods.",
+        "3": "D-19 explicitly models such moves."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "The old period closed in one committed request. The new insertion then failed. What can remain?",
+      "options": [
+        "Both statements always roll back",
+        "A pupil without the intended open membership",
+        "The database invents a new membership",
+        "The first commit is postponed automatically"
+      ],
+      "answer": 1,
+      "why": "Separate commits allow a partial result.",
+      "wrong": {
+        "0": "The first statement was already committed.",
+        "2": "No such row is generated.",
+        "3": "Separate transactions finish independently."
+      }
+    }
+  ]
+}

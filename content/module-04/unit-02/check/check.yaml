@@ -1,0 +1,400 @@
+id: m4-p2
+title: Membership over time
+version: 1.0.0
+unit: m4-u2
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: migrations
+  kind: files
+  title: Membership migration file
+  required: true
+  expect:
+  - glob: supabase/migrations/*membership*.sql
+    type: file
+- id: seed-file
+  kind: tests
+  title: The seed contains memberships
+  required: true
+  run:
+    command: grep -iq class_memberships supabase/seed.sql
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+- id: tables-exist
+  kind: sql
+  title: Both membership tables and their fields exist
+  required: true
+  queries:
+  - sql: select count(*)::int as n from information_schema.tables where table_schema='public' and
+      table_name in ('class_memberships','membership_terms')
+    expect_rows:
+    - n: 2
+  - sql: select count(*)::int as n from information_schema.columns where table_schema='public' and
+      table_name='class_memberships' and column_name in ('id','student_id','class_id','academic_year_id','started_on','ended_on')
+    expect_rows:
+    - n: 6
+- id: rls-on
+  kind: sql
+  title: Membership data has RLS enabled
+  required: true
+  queries:
+  - sql: select count(*)::int as n from pg_class c join pg_namespace s on s.oid=c.relnamespace where
+      s.nspname='public' and c.relkind='r' and not c.relrowsecurity
+    expect_rows:
+    - n: 0
+- id: overlap-refused
+  kind: sql
+  title: No overlapping periods per pupil
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,900001,900002,900001,'2091-01-05',null)
+    expect_error: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,900001,900002,900001,'2090-10-01','2090-10-31')
+    expect_error: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,900001,900002,900001,'2090-08-15','2090-09-01')
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    return true;
+
+    end $fixture$;'
+- id: touching-allowed
+  kind: sql
+  title: Consecutive days can belong to different periods
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select count(*)::int as n from public.class_memberships where student_id=900002
+    expect_rows:
+    - n: 2
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900002,900002,900001,900001,''2090-09-01'',''2091-01-04'');
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900003,900002,900002,900001,''2091-01-05'',null);
+
+    return true;
+
+    end $fixture$;'
+- id: bad-membership-refused
+  kind: sql
+  title: Unknown references and reversed dates are refused
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,900002,900001,900001,'2090-09-01','2090-08-01')
+    expect_error: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,900002,999999,900001,'2090-09-01',null)
+    expect_error: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,999999,900001,900001,'2090-09-01',null)
+    expect_error: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+      values(900002,900002,900001,999999,'2090-09-01',null)
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    return true;
+
+    end $fixture$;'
+- id: one-class-per-term
+  kind: sql
+  title: Term links cannot be doubled or attached to another pupil
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: insert into public.membership_terms(membership_id,student_id,term_id) values(900002,900002,900001)
+      returning term_id
+    expect_count: 1
+  - sql: insert into public.membership_terms(membership_id,student_id,term_id) values(900003,900002,900001)
+    expect_error: true
+  - sql: insert into public.membership_terms(membership_id,student_id,term_id) values(900001,900002,900003)
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900002,900002,900001,900001,''2090-09-01'',''2091-01-04'');
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900003,900002,900002,900001,''2091-01-05'',null);
+
+    return true;
+
+    end $fixture$;'
+- id: move-works
+  kind: sql
+  title: A move closes the old class and assigns later terms
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select public.move_student(900001,900002,900002) is not null as moved
+    expect_rows:
+    - moved: true
+  - sql: select class_id::int,started_on::text,ended_on::text from public.class_memberships where
+      student_id=900001 order by started_on
+    expect_rows:
+    - class_id: 900001
+      started_on: '2090-09-01'
+      ended_on: '2091-01-04'
+    - class_id: 900002
+      started_on: '2091-01-05'
+      ended_on: null
+  - sql: select mt.term_id::int,m.class_id::int from public.membership_terms mt join public.class_memberships
+      m on m.id=mt.membership_id where mt.student_id=900001 order by mt.term_id
+    expect_rows:
+    - term_id: 900001
+      class_id: 900001
+    - term_id: 900002
+      class_id: 900002
+    - term_id: 900003
+      class_id: 900002
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    return true;
+
+    end $fixture$;'
+- id: move-refuses
+  kind: sql
+  title: Rejected moves preserve the open period
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select public.move_student(900003,900002,900002)
+    expect_error: true
+  - sql: select count(*)::int as n from public.class_memberships where student_id=900001 and ended_on
+      is null and class_id=900001
+    expect_rows:
+    - n: 1
+  - sql: select public.move_student(900001,900001,900002)
+    expect_error: true
+  - sql: select count(*)::int as n from public.class_memberships where student_id=900001 and ended_on
+      is null and class_id=900001
+    expect_rows:
+    - n: 1
+  - sql: select public.move_student(900001,900002,900004)
+    expect_error: true
+  - sql: select count(*)::int as n from public.class_memberships where student_id=900001 and ended_on
+      is null and class_id=900001
+    expect_rows:
+    - n: 1
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    return true;
+
+    end $fixture$;'
+- id: withdraw-works
+  kind: sql
+  title: Withdrawal changes both person and membership
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select public.withdraw_student(900001,'2090-11-06')
+    expect_count: 1
+  - sql: select status from public.students where id=900001
+    expect_rows:
+    - status: withdrawn
+  - sql: select ended_on::text from public.class_memberships where id=900001
+    expect_rows:
+    - ended_on: '2090-11-06'
+  - sql: select public.withdraw_student(900001,'2090-11-06')
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    return true;
+
+    end $fixture$;'
+- id: history-kept
+  kind: sql
+  title: A pupil with membership history cannot be deleted
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: delete from public.students where id=900001
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    return true;
+
+    end $fixture$;'

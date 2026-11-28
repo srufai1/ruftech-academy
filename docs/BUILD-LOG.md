@@ -199,3 +199,11 @@ Published the first schema, duplicate-class debugging lab and House constraints 
 I used psql 17.12 against a disposable PGlite database to run the library example. The duplicate ISBN, invalid email and duplicate canonical title were refused. An unfiltered delete showed zero rows in the transaction and rollback restored two. The hosted project setup and linked resets still need a learner walkthrough, recorded in OWNER-QUESTIONS.md.
 
 Content generation wrote 105 items and 57 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.6 is commit a4eb4e0.
+
+## Module 4 · Unit 4.2 · Membership over time
+
+Published membership periods, transfers, withdrawal, the double-membership lab and the reinstatement variation. Opened ten subject readings. The inherited schema passed its existing RLS check only. The solved schema passed all twelve main steps, four own-build steps and three debugging steps. The seeded double membership and split transfer failed both data checks before repair.
+
+Two psql clients submitted conflicting bookings to the same in-memory database. One succeeded and one received an exclusion-constraint error. PGlite multiplexes the clients, so this verifies the data outcome. The learner’s two-session exercise additionally observes PostgreSQL locking on the lab server.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.1 is commit 99c09e9.

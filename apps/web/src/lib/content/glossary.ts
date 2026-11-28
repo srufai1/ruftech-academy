@@ -219,4 +219,11 @@ export const glossary = [
       ["foreign-key", "Foreign key", "A reference from one record to another.", "A database constraint requiring a referenced key to exist in the target table."],
     ],
   },
+  {
+    unit: "Unit 4.2 · Time in the database",
+    terms: [
+      ["exclusion-constraint", "Exclusion constraint", "A rule preventing two incompatible rows from coexisting.", "A PostgreSQL constraint that rejects a pair when every specified operator comparison is true."],
+      ["left-join", "Left join", "A join that keeps the rows on its left even without a match.", "An outer join that supplies null values for an unmatched right-side record."],
+    ],
+  },
 ] as const;

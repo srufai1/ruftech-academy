@@ -1027,6 +1027,51 @@
       "title": "Houses and student constraints",
       "guidance": "half",
       "content_hash": "d326c2d73ad84bcdbff31b728257dac198dde512db56063fe3ce7d730fe69bc5"
+    },
+    {
+      "slug": "m4-u2",
+      "kind": "unit",
+      "parent_slug": "m4",
+      "position": 2,
+      "title": "Time in the database",
+      "guidance": "half",
+      "content_hash": "5f23aa251dee0479fed310091505c129a60f22dc9feed76ae82d6864e5e27cc5"
+    },
+    {
+      "slug": "m4-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "m4-u2",
+      "position": 1,
+      "title": "Membership through time",
+      "guidance": "half",
+      "content_hash": "df4cee83063dcccc11d67605e95d1ddc1dafe31f2e0458916a75d3e01e9bb5d0"
+    },
+    {
+      "slug": "m4-p2",
+      "kind": "project",
+      "parent_slug": "m4-u2",
+      "position": 2,
+      "title": "Membership over time",
+      "guidance": "half",
+      "content_hash": "bfa03d206edfed0af648316895435bfe178b2b805b089a9c4af925168cfacd21"
+    },
+    {
+      "slug": "m4-p2-debug",
+      "kind": "check",
+      "parent_slug": "m4-p2",
+      "position": 1,
+      "title": "Two open memberships",
+      "guidance": "half",
+      "content_hash": "c6186d0d2b4a086aa22beb056e19892f2ca3bce074674d0215a734c1c1ab243e"
+    },
+    {
+      "slug": "m4-p2-own",
+      "kind": "check",
+      "parent_slug": "m4-p2",
+      "position": 2,
+      "title": "Reinstatement and graduation",
+      "guidance": "half",
+      "content_hash": "32b036bd09f4e237fe2d69bbbeb325496790c557e3f5ae255a6788a6c143076c"
     }
   ]
 }

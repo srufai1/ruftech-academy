@@ -1,0 +1,53 @@
+id: m4-p2-debug
+title: Two open memberships
+version: 1.0.0
+unit: m4-u2
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+lab:
+  root: period-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: periods
+  kind: sql
+  title: One open membership remains after repairing pupil 3
+  required: true
+  queries:
+  - sql: select count(*)::int as n from debug_42.memberships where pupil_id=3 and ended_on is null
+    expect_rows:
+    - n: 1
+  - sql: insert into debug_42.memberships(pupil_id,class_id,started_on) values(3,3,'2091-02-01')
+    expect_error: true
+- id: transfer
+  kind: sql
+  title: The repair performs a valid transfer and rejects a reversed one
+  required: true
+  queries:
+  - sql: select debug_42.transfer(5,2,'2090-08-15')
+    expect_error: true
+  - sql: select class_id::int from debug_42.memberships where pupil_id=5 and ended_on is null
+    expect_rows:
+    - class_id: 1
+  - sql: select debug_42.transfer(5,2,'2091-01-05')
+    expect_count: 1
+  - sql: select class_id::int from debug_42.memberships where pupil_id=5 and ended_on is null
+    expect_rows:
+    - class_id: 2

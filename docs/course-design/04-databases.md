@@ -283,7 +283,18 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a register kept separately for each term; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.postgresql.org/docs/current/tutorial.html) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Give the fact a lifetime — [Date types and calendar arithmetic](https://www.postgresql.org/docs/current/datatype-datetime.html) (read · 4483 words · about 23 min)
+- Join a pupil to a period — [Join two tables](https://www.postgresql.org/docs/current/tutorial-join.html) (read · 944 words · about 5 min)
+- Ask about one day — [Date ranges and inclusive bounds](https://www.postgresql.org/docs/current/rangetypes.html) (read · 2643 words · about 14 min)
+- Refuse two overlapping rows — [Scalar comparisons with btree_gist](https://www.postgresql.org/docs/current/btree-gist.html) (read · 717 words · about 4 min)
+- Give a term one owner — [Composite keys and referential integrity](https://www.postgresql.org/docs/current/ddl-constraints.html) (read · 3651 words · about 19 min)
+- Make a change all at once — [Transactions and rollback](https://www.postgresql.org/docs/current/tutorial-transactions.html) (read · 1099 words · about 6 min)
+- Name a database operation — [Report an exception in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html) (read · 888 words · about 5 min)
+- Move at the boundary — [Update and return changed records](https://www.postgresql.org/docs/current/dml-returning.html) (read · 587 words · about 3 min)
+- Keep a withdrawal in the record — [Test a nullable date](https://www.postgresql.org/docs/current/functions-comparison.html) (read · 1378 words · about 7 min)
+- Make the rule follow every write — [Concurrent writes and data integrity](https://www.postgresql.org/docs/current/mvcc-intro.html) (read · 237 words · about 2 min)
 
 
 | § | Section | Key ideas |
