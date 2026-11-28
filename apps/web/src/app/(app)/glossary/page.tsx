@@ -47,6 +47,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["time-zone", "Time zone", "The clock and calendar used in a place.", "An IANA time zone defines the local offset from UTC for a given instant."],
     ["calendar-date", "Calendar date", "A day on a named calendar.", "A year, month and day without a time of day or UTC offset."],
   ] },
+  { unit: "Unit 2.5 · Reading and repairing code", terms: [
+    ["regression", "Regression", "Something that used to work has broken again.", "A regression test captures a previously observed failure so later changes reveal it."],
+    ["diff", "Diff", "A record of what changed.", "A diff shows additions and deletions between file versions."],
+  ] },
 ];
 
 export default function GlossaryPage() {

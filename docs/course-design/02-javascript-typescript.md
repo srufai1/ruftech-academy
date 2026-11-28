@@ -47,7 +47,7 @@ own tests in `tests/`.
 | School date in code | `src/lib/school-date.ts`: `SCHOOL_TIME_ZONE = "Africa/Accra"`; dates are `YYYY-MM-DD` strings; arithmetic on whole calendar days in UTC |
 | **D-46** | Import: full name → first word is the first name, the rest is the last name; one word is a row error; middle name stays empty |
 | **D-48** | Generated admission number `ADM/GPIS/YYYY/NNN`: YYYY is the admission year, NNN runs from 001 |
-| **D-70** | A new student's House is assigned automatically: House 1–4, the one with the fewest students; ties go to the first name in alphabetical order |
+| **D-70** | A new student's House is assigned automatically: House 1–4, the one with the fewest active pupils; ties go to the first name in alphabetical order. For manual admission, assign at clearance (D-273) |
 | **D-19 – D-23** | No class on the student. Membership = student, class, academic year, start date, nullable end date, terms. A score points to the membership it was earned under. Student status (`active`, `withdrawn`, `alumni`) is separate from membership status (open or ended). Alumni is a status, never a class |
 
 ---
@@ -810,7 +810,15 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with checking the first line where two class lists disagree; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- Reading order — [Find named exports](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#named_exports) (read · 123 words · about 1 min)
+- From report to test — [Compare expected and observed values](https://nodejs.org/api/assert.html#assertstrictequalactual-expected-message) (read · 429 words · about 3 min)
+- Finding the cause — [Narrowing a regression with a small experiment](https://git-scm.com/docs/git-bisect#_basic_bisect_commands_start_bad_good) (read · 228 words · about 2 min)
+- The smallest fix — [Reading the size of a change](https://git-scm.com/docs/git-diff#_examples) (read · 287 words · about 2 min)
+- Proving it — [Running tests from the command line](https://nodejs.org/api/test.html#running-tests-from-the-command-line) (read · 822 words · about 5 min)
+- The shape of the commits — [Staging one part of a change](https://git-scm.com/docs/git-add#_interactive_mode) (read · 695 words · about 4 min)
+- In GPIS — [Recording the reason for a change](https://git-scm.com/docs/git-commit#_discussion) (read · 539 words · about 3 min)
 
 
 | § | Section | Key ideas |

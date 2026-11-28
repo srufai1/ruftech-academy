@@ -42,3 +42,13 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. Fixing before reproducing → you cannot know the fix worked → failing test first.
+2. A test that fails for another reason (a typo, a wrong import) → it proves nothing → read
+   the failure message.
+3. Rewriting the function "more cleanly" → new bugs, and a diff nobody can review → smallest
+   change.
+4. Changing the test to match the code → the bug becomes the rule → the rule comes from the
+   decision, not from the code.
+5. Three fixes in one commit → nobody can tell which change did what → one bug, two commits.

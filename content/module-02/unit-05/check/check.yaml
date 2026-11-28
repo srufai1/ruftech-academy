@@ -2,7 +2,7 @@
 # Any change in this folder needs a new version (docs/checker.md).
 id: m2-p5
 title: Repair, do not rewrite
-version: 1.0.0
+version: 1.0.1
 unit: m2-u5
 requires: [wsl, node, git]
 
@@ -18,19 +18,19 @@ pass: all-required
 steps:
   - id: admission-number
     kind: tests
-    title: Report A is fixed (D-48)
+    title: Admission numbers restart each year (GPIS decision D-48)
     required: true
     files: [tests/admission-number.test.mjs]
 
   - id: full-name
     kind: tests
-    title: Report B is fixed (D-46)
+    title: Imported names tolerate extra spaces (GPIS decision D-46)
     required: true
     files: [tests/full-name.test.mjs]
 
   - id: house
     kind: tests
-    title: Report C is fixed (D-70)
+    title: Tied House counts resolve alphabetically (GPIS decision D-70)
     required: true
     files: [tests/house.test.mjs]
 

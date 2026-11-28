@@ -4,7 +4,7 @@ title: Reading and repairing code
 module: 2
 position: 5
 guidance: guided
-minutes: 960
+minutes: { min: 780, max: 1140 }
 project: m2-p5
 gpis_part: "Admission helpers: admission numbers (D-48), name splitting (D-46), House assignment (D-70)"
 requires: [wsl, node, git]

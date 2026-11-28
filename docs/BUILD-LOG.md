@@ -77,3 +77,9 @@ Updated twelve sections and their readings, including named time zones, real dat
 Seven of ten project checks failed before implementation. All ten passed after implementation, including the checks in two machine time zones. The library example reproduced the Tokyo midnight change, the failures with a machine-local clock, and February overflow. Its final typecheck and tests passed.
 
 For `Content: unit 2.4 school dates and name searches`, content generation, lint, typecheck and build succeeded. All 27 offline suites and both browser suites passed. Check version 1.0.1 records the renamed project path. Unit 2.3 is commit `3829c17`.
+
+## T34 · Unit 2.5 · Reading and repairing code
+
+Updated seven lesson sections and their readings. The seed and project now identify the House counts as active-pupil counts and cite the clearance rule for manual admissions. Check version 1.0.1 carries the revised reports. The lunch receipt example reproduced the missing leading zero and the separate test and repair commits.
+
+Seven of ten main-check steps failed on the seed. All ten passed after three failing tests and three focused repairs. Content generation, lint, typecheck and the production build succeeded. All 27 offline suites and both browser suites passed. The commit title is `Content: unit 2.5 reading and repairing code`. Unit 2.4 is commit `7becbdc`.

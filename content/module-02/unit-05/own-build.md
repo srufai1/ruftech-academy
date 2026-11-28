@@ -2,9 +2,9 @@
 
 No steps and no hints this time. Repair your own work, then compare.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. Choose one of your own functions from units 2.1 to 2.4. Ask: "what input did I never
    test?" Find one that gives a wrong or surprising answer — there usually is one. If you

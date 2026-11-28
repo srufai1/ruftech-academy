@@ -61,7 +61,7 @@ export function splitFullName(fullName: string): SplitName {
 }
 TS
 cat > src/house.ts <<'TS'
-// D-70: a new student's House is the one with the fewest students.
+// Select the House with the fewest active pupils (GPIS decisions D-70 and D-273).
 // When Houses are equal, the first name in alphabetical order wins.
 export function assignHouse(counts: Record<string, number>): string {
   const byName = Object.entries(counts).sort(([a], [b]) => a.localeCompare(b));
@@ -110,7 +110,7 @@ cat > REPORTS.md <<'MD'
 
 "The first pupil we admitted for 2027 got the number ADM/GPIS/2027/151. It should be 001."
 
-Rule D-48: a generated admission number is `ADM/GPIS/YYYY/NNN`. YYYY is the admission year;
+Under the yearly admission-number rule (GPIS decision D-48), a generated number is `ADM/GPIS/YYYY/NNN`. YYYY is the admission year;
 NNN runs from 001.
 
 ## B — Names pasted from Excel
@@ -119,15 +119,15 @@ NNN runs from 001.
 an empty first name. `Ama  Birikran` (two spaces between) was saved with a space at the start
 of the surname."
 
-Rule D-46: on import, the first word of the full name is the first name and the rest is the
+Under the full-name import rule (GPIS decision D-46), the first word of the full name is the first name and the rest is the
 last name; one word is a row error; the middle name stays empty.
 
 ## C — Houses
 
 "Houses 2 and 3 both had 9 pupils, the fewest. The new pupil went to House 3."
 
-Rule D-70: a new student's House is the one with the fewest students; ties go to the first
-name in alphabetical order.
+The allocator chooses the House with the fewest active pupils and breaks ties alphabetically
+(GPIS decisions D-70 and D-273). The supplied counts are active-pupil counts.
 MD
 git add tests REPORTS.md && commit "Add tests and the office reports"
 git tag start
