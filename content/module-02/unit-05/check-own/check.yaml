@@ -1,0 +1,21 @@
+id: m2-p5-own
+title: Own build · An overlooked input
+version: 1.0.0
+unit: m2-u5
+requires:
+- wsl
+pass: all-required
+steps:
+- id: regression
+  kind: tests
+  title: The added test fails before the repair and passes after it
+  required: true
+  files:
+  - tests/replay.test.mjs
+- id: report
+  kind: doc
+  title: The notes record the edge case, cause and change size
+  required: true
+  expect:
+    path: notes/unit-2-5.md
+    min_words: 15

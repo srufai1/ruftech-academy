@@ -16,10 +16,9 @@ Work in `~/projects/school-system`.
    size.
 5. Nothing else in the file changes.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Show each requirement with a command: `git log --oneline`,
-`git show --stat`, `npm test`. The earlier checks (`m2-p1` to `m2-p4`) must still pass.
+From `~/projects/school-system`, run `npx academy check m2-p5-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

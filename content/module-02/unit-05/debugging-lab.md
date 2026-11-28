@@ -13,14 +13,14 @@ never fuzzy.
 
 ## Start
 
-The lab from project 2.5 built this repository too. If you have not run it yet:
+Start a separate copy for this debugging lab:
 
 ```bash
-npx academy init m2-p5
+npx academy init m2-p5-debug
 ```
 
 ```bash
-cd ~/academy-labs/m2-p5/class-codes
+cd ~/academy-labs/m2-p5-debug/class-codes
 ```
 
 Set your name and email for this repository. Then reproduce the report:
@@ -72,7 +72,6 @@ Exit code 125 tells bisect "this commit cannot be tested" — here, the commits 
 - The fix commit changes one line.
 - `diagnosis.md` names the commit that broke it.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it. Compare your `diagnosis.md` with
-the five headings, and ask yourself: did I find the commit before I changed the code?
+From `~/academy-labs/m2-p5-debug/class-codes`, run `npx academy check m2-p5-debug`. Review your diagnosis separately. What observation ruled out your first guess?

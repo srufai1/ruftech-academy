@@ -630,7 +630,7 @@
       "position": 5,
       "title": "Reading and repairing code",
       "guidance": "guided",
-      "content_hash": "3c7b5caf51a3e15b52d09c0cab55b57c250a40556d626897ff6bbb97684dbec4"
+      "content_hash": "854e23a3bdde21b366767421552d684ff1a8686a37468a7c9dc014e42fd48714"
     },
     {
       "slug": "m2-u5-quiz",
@@ -648,7 +648,25 @@
       "position": 2,
       "title": "Repair, do not rewrite",
       "guidance": "guided",
-      "content_hash": "422f7ec75c75445a5e47a139fc7573606d6d75784e5362e9bf06c9d07f05d610"
+      "content_hash": "105aff7e890aef763e2c192c24d15f0f7bca4d9b55ab7d3bf04d34617fe2b8d2"
+    },
+    {
+      "slug": "m2-p5-debug",
+      "kind": "check",
+      "parent_slug": "m2-p5",
+      "position": 1,
+      "title": "Debugging lab · Fixed, and broken again",
+      "guidance": "guided",
+      "content_hash": "3b3dec55645fc900f2ea515bdb3d6ac56b21d7d4d2cd8ba96172702744dea7bb"
+    },
+    {
+      "slug": "m2-p5-own",
+      "kind": "check",
+      "parent_slug": "m2-p5",
+      "position": 2,
+      "title": "Own build · An overlooked input",
+      "guidance": "guided",
+      "content_hash": "1539589d5e893a89592ed6c41c249aa7231c531b70ec99072b78b430a05359a4"
     },
     {
       "slug": "m2-u6",

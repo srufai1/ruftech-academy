@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m2-u5
 title: Reading and repairing code
 module: 2

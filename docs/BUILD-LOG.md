@@ -129,3 +129,7 @@ The checker distinguishes blank, absent and zero marks and exercises whole-numbe
 ## T28 · Unit 2.4 · Debugging and own-build checks
 
 The checker repeats the end-of-term case in two machine time zones, checks a reordered name and exercises leap-day birthdays. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.
+
+## T28 · Unit 2.5 · Debugging and own-build checks
+
+Both checks replay the learner’s regression against consecutive commits in disposable directories. The debugging check also identifies the introducing commit and repeats the original dotted class name. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.

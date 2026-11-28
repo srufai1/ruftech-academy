@@ -1,0 +1,36 @@
+id: m2-p5-debug
+title: Debugging lab · Fixed, and broken again
+version: 1.0.0
+unit: m2-u5
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m2-p5-debug/class-codes
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: regression
+  kind: tests
+  title: The report is repaired and the introducing commit is identified
+  required: true
+  files:
+  - tests/regression.test.mjs
+- id: test-first
+  kind: tests
+  title: The new regression fails before the one-line repair and passes afterward
+  required: true
+  files:
+  - tests/replay.test.mjs
