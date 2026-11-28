@@ -125,3 +125,7 @@ The ranking repair keeps its input order and handles ties. The variation is test
 ## T28 · Unit 2.3 · Debugging and own-build checks
 
 The checker distinguishes blank, absent and zero marks and exercises whole-number mock exam scaling at the half-mark boundary. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.
+
+## T28 · Unit 2.4 · Debugging and own-build checks
+
+The checker repeats the end-of-term case in two machine time zones, checks a reordered name and exercises leap-day birthdays. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.

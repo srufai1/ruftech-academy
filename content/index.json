@@ -585,7 +585,7 @@
       "position": 4,
       "title": "Dates, time zones and text",
       "guidance": "guided",
-      "content_hash": "da5a07c0c1737bc28b4f348131a9f1e2080ac389ce3c8d977fa9441601af0725"
+      "content_hash": "d92943bc5a2195ffae202cbae9f18a4ec67315e8d1f8b3c139818297d8e4efbe"
     },
     {
       "slug": "m2-u4-quiz",
@@ -603,7 +603,25 @@
       "position": 2,
       "title": "School dates and names",
       "guidance": "guided",
-      "content_hash": "3c8a6e21e40ba217976f078a02c52476d7fb647675e5256c6427a2fef5b8cec7"
+      "content_hash": "9bfe678cf0ae4f6acc2274014bd6ce14eedce12baf28b3bcfba802951be690d5"
+    },
+    {
+      "slug": "m2-p4-debug",
+      "kind": "check",
+      "parent_slug": "m2-p4",
+      "position": 1,
+      "title": "Debugging lab · Terms and names",
+      "guidance": "guided",
+      "content_hash": "b383895d0189a20c8a83e5434eade43f3f369eac8b1123c666676f17bc8c06fc"
+    },
+    {
+      "slug": "m2-p4-own",
+      "kind": "check",
+      "parent_slug": "m2-p4",
+      "position": 2,
+      "title": "Own build · Birthdays and initials",
+      "guidance": "guided",
+      "content_hash": "edcb5974713a3060f0e31e8851a60bae12afe69bdb667364a7f4d7b95589560b"
     },
     {
       "slug": "m2-u5",

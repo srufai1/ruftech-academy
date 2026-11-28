@@ -11,63 +11,14 @@ finds Esi Kyei."
 
 ## Start
 
-```bash
-mkdir -p ~/academy-labs/scratch/u2-4-debug
-```
+Prepare the separate debugging lab and enter its folder.
 
 ```bash
-cd ~/academy-labs/scratch/u2-4-debug
+npx academy init m2-p4-debug
+cd ~/academy-labs/m2-p4-debug/work
 ```
 
-```bash
-echo '{ "type": "module", "scripts": { "test": "node --test" } }' > package.json
-```
-
-Your colleague's code. Make the two files with `nano`, exactly as shown.
-
-`calendar.ts`:
-
-```ts
-// Which term are we in today, and which pupils match a search?
-export type Term = { name: string; startsOn: string; endsOn: string };
-export type Pupil = { id: string; name: string };
-
-export function currentTerm(now: Date, terms: Term[]): Term | null {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  for (const term of terms) {
-    const start = new Date(term.startsOn);
-    const end = new Date(term.endsOn);
-    if (today >= start && today <= end) return term;
-  }
-  return null;
-}
-
-export function findPupils(list: Pupil[], query: string): Pupil[] {
-  return list.filter((pupil) => pupil.name.toLowerCase().includes(query.toLowerCase()));
-}
-```
-
-`calendar.test.ts`:
-
-```ts
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { currentTerm, findPupils } from "./calendar.ts";
-
-const TERMS = [
-  { name: "Term 1", startsOn: "2026-09-14", endsOn: "2026-12-18" },
-  { name: "Term 2", startsOn: "2027-01-11", endsOn: "2027-04-01" },
-];
-const PUPILS = [{ id: "p1", name: "Esi Kyei" }, { id: "p2", name: "Kwabena Ofori" }];
-
-test("a day in the middle of Term 1", () => assert.equal(currentTerm(new Date("2026-10-20T10:00:00Z"), TERMS)?.name, "Term 1"));
-test("the first day of Term 2", () => assert.equal(currentTerm(new Date("2027-01-11T08:00:00Z"), TERMS)?.name, "Term 2"));
-test("the holidays are no term", () => assert.equal(currentTerm(new Date("2026-12-25T10:00:00Z"), TERMS), null));
-test("the last day of Term 1", () => assert.equal(currentTerm(new Date("2026-12-18T10:00:00Z"), TERMS)?.name, "Term 1"));
-test("a first name finds the pupil", () => assert.deepEqual(findPupils(PUPILS, "esi").map((p) => p.id), ["p1"]));
-test("a full name finds the pupil", () => assert.deepEqual(findPupils(PUPILS, "Esi Kyei").map((p) => p.id), ["p1"]));
-test("a name nobody has finds nobody", () => assert.deepEqual(findPupils(PUPILS, "kofi"), []));
-```
+Read the supplied implementation and tests, then reproduce the report.
 
 ```bash
 TZ=UTC npm test
@@ -101,7 +52,6 @@ named zone (`Africa/Accra`), not from the machine. For the second, think in word
 - New tests for both faults. The old tests pass under `TZ=America/New_York` and
   `TZ=Asia/Tokyo`.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it. Compare your `diagnosis.md` with
-the five headings, and ask yourself: did I write the cause before I changed the code?
+From `~/academy-labs/m2-p4-debug/work`, run `npx academy check m2-p4-debug`. Review your diagnosis separately. What observation ruled out your first guess?

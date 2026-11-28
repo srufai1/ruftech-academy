@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m2-u4
 title: Dates, time zones and text
 module: 2

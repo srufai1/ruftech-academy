@@ -15,10 +15,9 @@ Work in `~/projects/school-system`.
    full stops do not matter; an empty name is refused.
 6. Tests first. `notes/unit-2-4.md` lists the three dates you found hardest, and why.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the six requirements and run a command that
-proves each. `npm run typecheck`, `npm test` and `./scripts/verify.sh` must pass.
+From `~/projects/school-system`, run `npx academy check m2-p4-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 
