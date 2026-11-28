@@ -1,0 +1,21 @@
+id: m1-p3-own
+title: Own build · Port check
+version: 1.0.0
+unit: m1-u3
+requires:
+- wsl
+pass: all-required
+steps:
+- id: port
+  kind: tests
+  title: The script distinguishes free, occupied and invalid ports
+  required: true
+  files:
+  - tests/port.test.mjs
+- id: evidence
+  kind: doc
+  title: The notes show both states of port 3000
+  required: true
+  expect:
+    path: notes/unit-1-3.md
+    min_words: 12

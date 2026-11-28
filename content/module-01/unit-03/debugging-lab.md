@@ -10,14 +10,14 @@ and it still fails."
 
 ## Start
 
-The lab from project 1.3 already has the files. If you have not run it yet:
+Start a separate copy for this debugging lab:
 
 ```bash
-npx academy init m1-p3
+npx academy init m1-p3-debug
 ```
 
 ```bash
-cd ~/academy-labs/m1-p3/office-server/debug
+cd ~/academy-labs/m1-p3-debug/office-server
 ```
 
 Set the scene once. Do not read `setup.sh` first; find the problem the way you would at work.
@@ -67,8 +67,6 @@ running.
 - `stop.sh` differs from the one you were given by two or three lines. `app.mjs` and
   `run.sh` are unchanged.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it yet. Compare your `diagnosis.md`
-with the five headings above, and ask yourself: did I write the cause **before** I changed
-anything?
+From `~/academy-labs/m1-p3-debug/office-server`, run `npx academy check m1-p3-debug`. Review your diagnosis separately. What observation ruled out your first guess?

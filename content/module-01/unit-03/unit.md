@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m1-u3
 title: Processes, signals and ports
 module: 1

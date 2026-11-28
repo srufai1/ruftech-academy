@@ -1,0 +1,41 @@
+id: m1-p3-debug
+title: Debugging lab · Address already in use
+version: 1.0.0
+unit: m1-u3
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m1-p3-debug/office-server
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: sources
+  kind: files
+  title: The original app and launcher are intact
+  required: true
+  expect:
+  - path: app.mjs
+    type: file
+    sha256_of: fixtures/app.mjs
+  - path: run.sh
+    type: file
+    sha256_of: fixtures/run.sh
+- id: lifecycle
+  kind: tests
+  title: The local app answers and its stop script reports the real outcome
+  required: true
+  files:
+  - tests/lifecycle.test.mjs

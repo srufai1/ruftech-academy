@@ -270,7 +270,7 @@
       "position": 3,
       "title": "Processes, signals and ports",
       "guidance": "guided",
-      "content_hash": "e22bfa46580a6a02ec72b95ba18eb1f73975ca1b32d3ad9e540488579e2ba432"
+      "content_hash": "78f87aabd32b6e22fe511e8670b927045fce49c02237eeaa2a33b084ed265e17"
     },
     {
       "slug": "m1-u3-quiz",
@@ -288,7 +288,25 @@
       "position": 2,
       "title": "Processes and ports",
       "guidance": "guided",
-      "content_hash": "67b1f369fa46ef32a63f8e55ff79887c7d96916ed97fad1cac3c4721427a1aa8"
+      "content_hash": "41b372c7b41272feca1f337e5d02416a0d5805b7fe618029bba3f19bd1248d27"
+    },
+    {
+      "slug": "m1-p3-debug",
+      "kind": "check",
+      "parent_slug": "m1-p3",
+      "position": 1,
+      "title": "Debugging lab · Address already in use",
+      "guidance": "guided",
+      "content_hash": "a11a99b26d5b566517dd63afdf1dd4f52bda9cee94a14d0a8ff7b6fa72cd3fb5"
+    },
+    {
+      "slug": "m1-p3-own",
+      "kind": "check",
+      "parent_slug": "m1-p3",
+      "position": 2,
+      "title": "Own build · Port check",
+      "guidance": "guided",
+      "content_hash": "cf8bc3fa88f26efcde5d67f954c2883d3f39b3483ed887e2d43affc8fd26e3f3"
     },
     {
       "slug": "m1-u4",
