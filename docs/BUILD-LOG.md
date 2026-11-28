@@ -121,3 +121,7 @@ The checker exercises all nine lower remark boundaries and a fractional score. T
 ## T28 · Unit 2.2 · Debugging and own-build checks
 
 The ranking repair keeps its input order and handles ties. The variation is tested with wins, draws and a three-way league tie. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.
+
+## T28 · Unit 2.3 · Debugging and own-build checks
+
+The checker distinguishes blank, absent and zero marks and exercises whole-number mock exam scaling at the half-mark boundary. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.

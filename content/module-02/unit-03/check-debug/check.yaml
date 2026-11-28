@@ -1,0 +1,49 @@
+id: m2-p3-debug
+title: Debugging lab · Zero and blank
+version: 1.0.0
+unit: m2-u3
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m2-p3-debug/work
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: repair
+  kind: tests
+  title: Repeat the reported inputs and check the repairs
+  required: true
+  files:
+  - tests/repair.test.mjs
+- id: suite
+  kind: tests
+  title: The original and added regression tests pass
+  required: true
+  run:
+    command: set -o pipefail; node --test --test-reporter=tap | awk '$2=="pass" && $3>=9 {enough=1}
+      END {exit !enough}'
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+- id: decision
+  kind: tests
+  title: The diagnosis cites the applicable decision
+  required: true
+  run:
+    command: grep -Eq 'D-10' diagnosis.md
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0

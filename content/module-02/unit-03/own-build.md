@@ -17,10 +17,9 @@ out of 100. Work in `~/projects/school-system`.
 6. `notes/unit-2-3.md`: a table of five inputs with their results under the normal scheme
    and the mock scheme.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the six requirements and run a command that
-proves each. `npm run typecheck`, `npm test` and `./scripts/verify.sh` must pass.
+From `~/projects/school-system`, run `npx academy check m2-p3-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

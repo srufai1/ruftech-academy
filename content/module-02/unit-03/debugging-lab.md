@@ -11,58 +11,14 @@ will make sense.
 
 ## Start
 
-```bash
-mkdir -p ~/academy-labs/scratch/u2-3-debug
-```
+Prepare the separate debugging lab and enter its folder.
 
 ```bash
-cd ~/academy-labs/scratch/u2-3-debug
+npx academy init m2-p3-debug
+cd ~/academy-labs/m2-p3-debug/work
 ```
 
-```bash
-echo '{ "type": "module", "scripts": { "test": "node --test" } }' > package.json
-```
-
-Your colleague's code. Make the two files with `nano`, exactly as shown.
-
-`entry.ts`:
-
-```ts
-// Reads marks typed on the score sheet, and adds up a row.
-export type Mark = number | null;
-
-export function readMark(text: string, max: number): Mark {
-  const value = Number(text.trim());
-  if (Number.isNaN(value)) return null;
-  if (value < 0 || value > max) throw new RangeError(`a mark must be from 0 to ${max}`);
-  return value;
-}
-
-export function sheetTotal(row: Mark[]): number | null {
-  let sum = 0;
-  for (const mark of row) {
-    if (!mark) return null;
-    sum += mark;
-  }
-  return sum;
-}
-```
-
-`entry.test.ts`:
-
-```ts
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { readMark, sheetTotal } from "./entry.ts";
-
-test("12 is read as 12", () => assert.equal(readMark("12", 15), 12));
-test("7.5 is read as 7.5", () => assert.equal(readMark("7.5", 15), 7.5));
-test("16 is refused for a maximum of 15", () => assert.throws(() => readMark("16", 15), RangeError));
-test("text that is not a number is no mark", () => assert.equal(readMark("abc", 15), null));
-test("a full row is added up", () => assert.equal(sheetTotal([12, 13, 14, 10]), 49));
-test("a row with a missing mark has no total", () => assert.equal(sheetTotal([12, null, 14, 10]), null));
-test("a row of maxima is 60", () => assert.equal(sheetTotal([15, 15, 15, 15]), 60));
-```
+Read the supplied implementation and tests, then reproduce the report.
 
 ```bash
 npm test
@@ -101,7 +57,6 @@ In `## Cause`, quote the GPIS rule D-10: "A missing score prints blank, never 0.
 - Two new tests; the seven old tests still pass.
 - D-10 is quoted in `diagnosis.md`.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it. Compare your `diagnosis.md` with
-the five headings, and ask yourself: did I see each new test fail before I fixed the code?
+From `~/academy-labs/m2-p3-debug/work`, run `npx academy check m2-p3-debug`. Review your diagnosis separately. What observation ruled out your first guess?

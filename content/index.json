@@ -540,7 +540,7 @@
       "position": 3,
       "title": "TypeScript and input you cannot trust",
       "guidance": "guided",
-      "content_hash": "2a06faaa731323a6832636eca239491daf4b50991a45c99edc6d1cf8686e7cbc"
+      "content_hash": "45e7ffb8350e7dce9bd4b5c95975cc420414db07537ce6a164b06a7b3cf3211c"
     },
     {
       "slug": "m2-u3-quiz",
@@ -558,7 +558,25 @@
       "position": 2,
       "title": "Score rules",
       "guidance": "guided",
-      "content_hash": "eef9897eb210f90937d7edf7bd710a7779c223b3719e8e81562efc098faf41ba"
+      "content_hash": "ee7dbec6c2f9f7d101d626fb655b00b560be1bd2cea309f9d5e7985a11b4ffc9"
+    },
+    {
+      "slug": "m2-p3-debug",
+      "kind": "check",
+      "parent_slug": "m2-p3",
+      "position": 1,
+      "title": "Debugging lab · Zero and blank",
+      "guidance": "guided",
+      "content_hash": "491f080d64314c666cc98de6cd8a8bc3e239cef0a11a939e7cf075de5b3159a6"
+    },
+    {
+      "slug": "m2-p3-own",
+      "kind": "check",
+      "parent_slug": "m2-p3",
+      "position": 2,
+      "title": "Own build · JHS 3 mock results",
+      "guidance": "guided",
+      "content_hash": "74a7fe4a9a2e5e87f6e62cb6c10154a50c5b2ec341b454b2b04b312bb5e0e96d"
     },
     {
       "slug": "m2-u4",

@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m2-u3
 title: TypeScript and input you cannot trust
 module: 2
