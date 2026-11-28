@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m2-u2
 title: Arrays, objects and sorting
 module: 2

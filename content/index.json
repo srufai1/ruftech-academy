@@ -495,7 +495,7 @@
       "position": 2,
       "title": "Arrays, objects and sorting",
       "guidance": "guided",
-      "content_hash": "3e8fba10e5eb9006aebef7914eaf813347b46d0dc08012f839e83784237adb70"
+      "content_hash": "e01209f9fcfbe1547e250b60f9b68b7c267e806a8e2a1241ad364dd3bcce65b9"
     },
     {
       "slug": "m2-u2-quiz",
@@ -513,7 +513,25 @@
       "position": 2,
       "title": "Class ranking",
       "guidance": "guided",
-      "content_hash": "79d1d749ea609a8589fdd00498574c18a7be6ec1494529156a433f820e354587"
+      "content_hash": "130a04a18f0037359879a239f92f573448f1d1176316bd63e1a5550f219afcdb"
+    },
+    {
+      "slug": "m2-p2-debug",
+      "kind": "check",
+      "parent_slug": "m2-p2",
+      "position": 1,
+      "title": "Debugging lab · Equal totals",
+      "guidance": "guided",
+      "content_hash": "4c1327b6a9cde32adcf270a4173a15d7f10212bc9d70b61a8ba30684cb7d90f6"
+    },
+    {
+      "slug": "m2-p2-own",
+      "kind": "check",
+      "parent_slug": "m2-p2",
+      "position": 2,
+      "title": "Own build · A league table",
+      "guidance": "guided",
+      "content_hash": "2c8a71290c3fd76d1fc73da704a3bf4998eb1b4e6f3c82bc6f06f746c6422648"
     },
     {
       "slug": "m2-u3",

@@ -10,45 +10,14 @@ opened the ranking, the class list on my screen was in a different order."
 
 ## Start
 
-```bash
-mkdir -p ~/academy-labs/scratch/u2-2-debug
-```
+Prepare the separate debugging lab and enter its folder.
 
 ```bash
-cd ~/academy-labs/scratch/u2-2-debug
+npx academy init m2-p2-debug
+cd ~/academy-labs/m2-p2-debug/work
 ```
 
-```bash
-echo '{ "type": "module", "scripts": { "test": "node --test" } }' > package.json
-```
-
-Your colleague's code. Make the two files with `nano`, exactly as shown.
-
-`positions.mjs`:
-
-```js
-// Gives each student a position in the class, best total first.
-export function rankClass(students) {
-  const sorted = students.sort((a, b) => b.total - a.total);
-  return sorted.map((student, index) => ({ id: student.id, position: index + 1 }));
-}
-```
-
-`positions.test.mjs`:
-
-```js
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { rankClass } from "./positions.mjs";
-
-const positionsOf = (students) => rankClass(students).map((row) => `${row.id}:${row.position}`);
-
-test("one student is first", () => assert.deepEqual(positionsOf([{ id: "ama", total: 70 }]), ["ama:1"]));
-test("two students, best first", () => assert.deepEqual(positionsOf([{ id: "ama", total: 90 }, { id: "kofi", total: 80 }]), ["ama:1", "kofi:2"]));
-test("the best student is found when listed last", () => assert.deepEqual(positionsOf([{ id: "ama", total: 60 }, { id: "kofi", total: 85 }]), ["kofi:1", "ama:2"]));
-test("three students in reverse order", () => assert.deepEqual(positionsOf([{ id: "a", total: 50 }, { id: "b", total: 60 }, { id: "c", total: 70 }]), ["c:1", "b:2", "a:3"]));
-test("an empty class gives no rows", () => assert.deepEqual(rankClass([]), []));
-```
+Read the supplied implementation and tests, then reproduce the report.
 
 ```bash
 npm test
@@ -88,7 +57,6 @@ compares it after the call. Write each new test **before** its fix, and see it f
 - After the call, the caller's array is in its original order.
 - Two new tests, each written before its fix. The five old tests still pass.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it. Compare your `diagnosis.md` with
-the five headings, and ask yourself: did I write the cause before I changed the code?
+From `~/academy-labs/m2-p2-debug/work`, run `npx academy check m2-p2-debug`. Review your diagnosis separately. What observation ruled out your first guess?
