@@ -1,12 +1,16 @@
 # Lab — Project 1.4: Git rescue
 
-**Level:** guided. **Checker:** `m1-p4`. **Time:** about 270 minutes.
+**Level:** guided. **Time:** about 270 minutes.
+
+## What you are building and why
 
 Two colleagues edited the term notes. One branch does not merge cleanly. A branch with
 finished work was deleted by mistake. And a file with a password is lying in the folder.
 Rescue the repository without rewriting anything that is already in it.
 
 ## Start
+
+The checker uses `m1-p4` as this project’s code.
 
 ```bash
 npx academy init m1-p4
@@ -57,34 +61,50 @@ What is in the repository:
 ## Steps (guided)
 
 1. Look first: `git status`, then `git log --oneline --graph --all`. Read `TASK.md`.
+
+   **Hint.** Compare the current branch with the branch names on the graph.
+
 2. Deal with `.env` first. Write a `.gitignore`, check it with `git status`, and commit it.
+
+   **Hint.** List only the ignore file when staging it.
+
 3. `git merge fix/term-dates`. Read the conflict.
+
+   **Hint.** Read both halves of the conflict.
+
 4. Write line 1 as `TASK.md` says. Look at line 2: which side has the corrected Term 2 date?
    Search for markers with `git diff --check`. Then `git add` and `git commit --no-edit`.
+
+   **Hint.** Remove the markers after deciding what the timetable should say.
+
 5. `git reflog`. Find "Add the four houses" and its ID.
+
+   **Hint.** Search the subjects for the original change.
+
 6. Make a branch at that commit and merge it into `main` (or `git cherry-pick` the commit).
+
+   **Hint.** Give the recovered commit a name before leaving it.
+
 7. `git log --oneline --graph` — can you explain every line?
+
+   **Hint.** Follow each parent of the merge.
+
 8. `git status` shows nothing to commit.
 
-## Hints
-
-- **a.** `git log --all` does not show commits that no branch points to. `git reflog` does.
-- **b.** In a conflict, the part above `=======` is the branch you are on (HEAD).
-- **c.** `git diff --check` finds leftover markers before you commit them.
-
-Do not use `git reset --hard`, `git commit --amend` or `git rebase` in this lab. The check
-looks for every commit that was there at the start.
-
-## Check your work
-
-```bash
-npx academy check m1-p4
-```
-
-Fix what fails and run it again. Every run is recorded; a failed run costs nothing.
+   **Hint.** Inspect the index as well as the working tree.
 
 ## Compare with GPIS
 
 In your read-only copy of GPIS, run `git log --oneline | head -30`. Pick three messages. What
 do they have in common? Is any of them like `fix` or `update`? Write your answer in a new
-file `notes.md` outside this repository, for example in `~/projects/gpis-rebuild/notes/`.
+file `notes.md` outside this repository, for example in `~/projects/school-system/notes/`.
+
+Keep every starting commit. Work on the seeded repository and preserve its existing history.
+
+## How to check your work
+
+```bash
+npx academy check m1-p4
+```
+
+Fix what fails and run it again. Every run is recorded; a failed run costs nothing. A pass confirms every required line in the project check.

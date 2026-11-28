@@ -1,10 +1,10 @@
-# Own build — `gpis-rebuild` becomes a repository
+# Own build — `school-system` becomes a repository
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. It is a Git repository on branch `main`, with your real name and email set for this
    repository.

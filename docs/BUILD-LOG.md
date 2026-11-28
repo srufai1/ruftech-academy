@@ -25,3 +25,9 @@ Reworked seven lesson sections, verified seven readings, and added a hint to eac
 Seven of eight checks failed on the running starter. The program-file integrity check passed. All eight passed after fixing the configuration and stopping the leaking process. The local network test used a proxy exception for both loopback addresses.
 
 For `Content: unit 1.3 processes, signals and ports`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed, 0 failed. The two browser suites passed. Unit 1.2 is commit `ef2f385`.
+
+## T34 · Unit 1.4 · Git rescue
+
+Added section-specific pictures, examples and readings from the Git manual, and updated the glossary and the unit design. Ran the timetable example in a disposable repository. The two Tuesday edits produced the expected conflict and the deleted branch tip was recoverable from the reflog.
+
+The fresh project failed seven of eleven checks. Four existing protections already passed. After recovering the missing work and merging both calendar edits, all eleven passed. Content, lint, typecheck and build succeeded. The offline suite reported 27 passed and the lesson and task browser suites reported 2 passed. The commit title is `Content: unit 1.4 Git rescue`. Unit 1.3 is commit `37a45ed`.

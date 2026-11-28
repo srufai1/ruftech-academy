@@ -500,7 +500,18 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with dated copies of a class register; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.gnu.org/software/bash/manual/bash.html) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- What Git stores — [Reading commit history](https://git-scm.com/docs/git-log#_description) (read · 251 words · about 2 min)
+- Three places — [Reading the three states](https://git-scm.com/docs/git-status#_description) (read · 74 words · about 1 min)
+- Good commits — [Writing a commit message](https://git-scm.com/docs/git-commit#_discussion) (read · 539 words · about 3 min)
+- Branches are names — [Working with branch names](https://git-scm.com/docs/git-branch#_description) (read · 557 words · about 3 min)
+- Ignoring files — [What ignore rules cover](https://git-scm.com/docs/gitignore#_description) (read · 376 words · about 2 min)
+- Merging — [A merge with two parents](https://git-scm.com/docs/git-merge#_true_merge) (read · 279 words · about 2 min)
+- Conflicts — [Reading conflict markers](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented) (read · 528 words · about 3 min)
+- Nothing is lost quickly — [Finding recent reference updates](https://git-scm.com/docs/git-reflog#_description) (read · 370 words · about 2 min)
+- Rewriting history — [Recording a reversal](https://git-scm.com/docs/git-revert#_description) (read · 134 words · about 1 min)
+- In GPIS — [Summarising a small change](https://git-scm.com/docs/git-show#_examples) (read · 107 words · about 1 min)
 
 
 | § | Section | Key ideas |

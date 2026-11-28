@@ -18,6 +18,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["signal", "Signal", "A short message to a running program.", "The kernel delivers a numbered notification to a process."],
     ["port", "Port", "The numbered desk for a service.", "A transport protocol uses a port number together with an address to identify a socket."],
   ] },
+  { unit: "Unit 1.4 · Git: a history you can trust", terms: [
+    ["branch", "Branch", "A movable name for a line of work.", "A branch reference identifies its current tip commit."],
+    ["commit", "Commit", "A saved version of the project.", "A Git object refers to a tree and records its parents, authorship and message."],
+  ] },
 ];
 
 export default function GlossaryPage() {

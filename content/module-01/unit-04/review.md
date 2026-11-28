@@ -44,3 +44,13 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. `git add .` without reading `git status` → a secret or a huge folder is committed → read
+   `status` first.
+2. Choosing one side for the whole file in a conflict → one person's work is lost → read both
+   sides line by line.
+3. Leaving conflict markers in the file → the file is committed broken → `git diff --check`
+   before `add`.
+4. Deleting a committed secret in a new commit → it is still in history → rotate the key.
+5. `reset --hard` to "start again" → uncommitted work is gone for good → commit first.

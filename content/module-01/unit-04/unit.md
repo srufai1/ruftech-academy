@@ -4,7 +4,7 @@ title: "Git: a history you can trust"
 module: 1
 position: 4
 guidance: guided
-minutes: 900
+minutes: { min: 720, max: 1080 }
 project: m1-p4
 gpis_part: The commit history of GPIS — small commits, one topic each, no secret ever committed
 requires: [wsl, git]

@@ -114,7 +114,6 @@ git show --stat HEAD
 
 Expected: a commit with a `Merge:` line naming two parents.
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 5 — A real conflict
 
