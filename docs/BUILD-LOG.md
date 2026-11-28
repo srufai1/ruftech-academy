@@ -17,3 +17,11 @@ Revised ten lesson sections and paired each with its own reading in the design. 
 Eight of nine checks failed before writing the report script. All nine passed after repair. Changing the input log then failed just its integrity check. The open guide question records why integrity passes on a fresh seed.
 
 For `Content: unit 1.2 text, pipes and small scripts`, the content build, lint, typecheck and production build succeeded. The offline suite reported 27 passed, 0 failed. The lesson and project browser suites reported 2 passed, 0 failed. Unit 1.1 is commit `38af23a`.
+
+## T34 · Unit 1.3 · Processes, signals and ports
+
+Reworked seven lesson sections, verified seven readings, and added a hint to each repair step. The example now records the child process IDs for cleanup. Its local server answered, refused a connection after shutdown, and reported the expected conflict when a second copy started.
+
+Seven of eight checks failed on the running starter. The program-file integrity check passed. All eight passed after fixing the configuration and stopping the leaking process. The local network test used a proxy exception for both loopback addresses.
+
+For `Content: unit 1.3 processes, signals and ports`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed, 0 failed. The two browser suites passed. Unit 1.2 is commit `ef2f385`.

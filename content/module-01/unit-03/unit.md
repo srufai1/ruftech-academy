@@ -4,7 +4,7 @@ title: Processes, signals and ports
 module: 1
 position: 3
 guidance: guided
-minutes: 780
+minutes: { min: 630, max: 930 }
 project: m1-p3
 gpis_part: What runs when GPIS runs — the dev server, its port, and how to stop it cleanly
 requires: [wsl, node]

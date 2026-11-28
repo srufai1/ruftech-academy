@@ -1,10 +1,10 @@
 # Own build — Port check
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. `scripts/port-check.sh PORT` prints `free` and exits 0 when nothing listens on that port.
 2. When something listens, it prints `in use: PID COMMAND ADDRESS` and exits 1.

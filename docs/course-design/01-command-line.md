@@ -305,7 +305,15 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with two clerks trying to use the same desk; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.gnu.org/software/bash/manual/bash.html) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- A program that is running — [Inspecting process IDs](https://man7.org/linux/man-pages/man1/ps.1.html#EXAMPLES) (read · 154 words · about 1 min)
+- Foreground and background — [Foreground and background jobs](https://man7.org/linux/man-pages/man1/bash.1.html#JOB_CONTROL) (read · 1002 words · about 6 min)
+- Signals — [Sending a signal to a process](https://man7.org/linux/man-pages/man1/kill.1.html#DESCRIPTION) (read · 170 words · about 1 min)
+- Children that are never collected — [When a child changes state](https://man7.org/linux/man-pages/man2/wait.2.html#DESCRIPTION) (read · 1145 words · about 6 min)
+- Ports and addresses — [Listening sockets with ss](https://man7.org/linux/man-pages/man8/ss.8.html#OPTIONS) (read · 1348 words · about 7 min)
+- Asking a server — [Time limits and connection errors](https://man7.org/linux/man-pages/man1/curl.1.html#EXIT_CODES) (read · 1024 words · about 6 min)
+- In GPIS — [Finding a process by its command](https://man7.org/linux/man-pages/man1/pgrep.1.html#EXAMPLES) (read · 68 words · about 1 min)
 
 
 | § | Section | Key ideas |

@@ -13,6 +13,11 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["pipeline", "Pipeline", "A row of jobs that pass their work along.", "The shell connects the standard output of each command to the standard input of the next."],
     ["exit-code", "Exit code", "A number that tells the caller how the job ended.", "The shell reads zero as success and a nonzero status as failure."],
   ] },
+  { unit: "Unit 1.3 · Processes, signals and ports", terms: [
+    ["process", "Process", "One running copy of a program.", "Linux gives a running program a PID and tracks its memory, open files and parent."],
+    ["signal", "Signal", "A short message to a running program.", "The kernel delivers a numbered notification to a process."],
+    ["port", "Port", "The numbered desk for a service.", "A transport protocol uses a port number together with an address to identify a socket."],
+  ] },
 ];
 
 export default function GlossaryPage() {

@@ -42,3 +42,12 @@ matched. If not, redo the guided example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. `kill -9` first → the program cannot save or close files → `TERM`, wait, then `KILL` only
+   if needed.
+2. Killing the children, not the parent → new children appear → find the parent in the tree.
+3. Reading `ss` without `-p` → no process name → `ss -ltnp`.
+4. "It listens, so it works" → it listens on the wrong address → read the address column too.
+5. `pgrep -f leaky` inside a script matches the script's own command line → use the `[l]eaky`
+   form, which matches `leaky` but not itself.

@@ -118,9 +118,10 @@ Expected: no `ss` line, then `exit: 7`. The port is free again.
 ```bash
 cat > spawn.sh <<'END'
 #!/usr/bin/env bash
-sleep 300 &
-sleep 300 &
-sleep 300 &
+for child in 1 2 3; do
+  sleep 300 &
+  echo "$!"
+done > children.pid
 echo "spawn.sh is PID $$ and now ends"
 END
 ```
@@ -146,11 +147,13 @@ It is `1`, or on WSL a small number that belongs to `init`. Check with
 Clean up:
 
 ```bash
-pgrep -f 'sleep 300'
+ps -o pid,ppid,args -p "$(paste -sd, children.pid)"
 ```
 
 ```bash
-pkill -f 'sleep 300'
+while read -r child; do
+  if [ "$(ps -o args= -p "$child")" = 'sleep 300' ]; then kill -TERM "$child"; fi
+done < children.pid
 ```
 
 ## What you used
