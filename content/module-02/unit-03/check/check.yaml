@@ -1,9 +1,9 @@
 # Check for project 2.3 "Score rules".
 # Any change in this folder needs a new version (docs/checker.md).
-# A repo project: run it inside ~/projects/gpis-rebuild.
+# A repo project: run it inside ~/projects/school-system.
 id: m2-p3
 title: Score rules
-version: 1.0.0
+version: 1.0.1
 unit: m2-u3
 requires: [wsl, node, git]
 

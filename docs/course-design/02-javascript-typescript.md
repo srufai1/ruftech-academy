@@ -434,7 +434,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a register with separate boxes for absent and zero; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- Why types — [Checking types before execution](https://www.typescriptlang.org/docs/handbook/2/basic-types.html#static-type-checking) (read · 255 words · about 2 min)
+- Setting up — [How TypeScript locates a configuration](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html#using-tsconfigjson-or-jsconfigjson) (read · 89 words · about 1 min)
+- Basic types — [String, number and boolean types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#the-primitives-string-number-and-boolean) (read · 130 words · about 1 min)
+- Unions and literals — [Literal types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types) (read · 703 words · about 4 min)
+- `unknown` at the edge — [Checking an unknown value](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown) (read · 113 words · about 1 min)
+- Results, not exceptions — [Distinguishing results using a tag](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions) (read · 998 words · about 5 min)
+- Parsing a mark — [Matching an entire input](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion#matching_entire_input) (read · 155 words · about 1 min)
+- Zero, blank, ABS — [Default only a missing value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing#assigning_a_default_value_to_a_variable) (read · 185 words · about 1 min)
+- The total — [Rounding a computed number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round#using_round) (read · 44 words · about 1 min)
+- Maxima are data — [Setting numeric limits](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number#specifying_minimum_and_maximum_values) (read · 95 words · about 1 min)
+- In GPIS — [Why browser validation needs a server check](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number#validation) (read · 468 words · about 3 min)
 
 
 | § | Section | Key ideas |

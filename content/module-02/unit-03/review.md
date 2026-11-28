@@ -40,3 +40,10 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. `Number("")` is 0 → a blank becomes a zero → test for blank **before** converting.
+2. `value || null` → a real 0 becomes `null` → compare with `=== null`.
+3. `parseFloat("12abc")` is 12 → rubbish is accepted → match the whole text with a pattern.
+4. `as number` to silence an error → the wrong value runs anyway → narrow with a check.
+5. `ABS` counted as 0 in the total → an absent pupil gets a low grade → no total.

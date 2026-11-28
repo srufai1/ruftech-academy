@@ -1,6 +1,8 @@
 # Lab — Project 2.3: Score rules
 
-**Level:** guided. **Checker:** `m2-p3`. **Time:** about 345 minutes.
+**Level:** guided. **Time:** about 345 minutes.
+
+## What you are building and why
 
 Teachers type marks into boxes. Some boxes are left empty; some say `ABS`; some hold a typing
 mistake. Move your project to TypeScript, then write the rules that turn typed text into a
@@ -18,8 +20,10 @@ checked mark and work out a total — only when every part is there.
 
 ## Start
 
+The checker uses `m2-p3` as this project’s code.
+
 ```bash
-cd ~/projects/gpis-rebuild
+cd ~/projects/school-system
 ```
 
 ```bash
@@ -44,33 +48,53 @@ npm install --save-dev typescript @types/node
 
 1. Write `tsconfig.json`. Add `"typecheck": "tsc --noEmit"` to `package.json`, and
    `npm run --silent typecheck` to `scripts/verify.sh`.
+
+   **Hint.** Check strict mode in the configuration file.
+
 2. Rename `grading.mjs` to `grading.ts` with `git mv`. Add types. Rename its test file to
    `.ts` and fix the import. Run `npx academy check m2-p1`. Then the same for `ranking`.
+
+   **Hint.** Update the import paths in every existing test.
+
 3. Write the types of requirement 2.
+
+   **Hint.** Give each valid raw mark one place in the union.
+
 4. `parseMark`: blank first, then `ABS`, then the pattern, then the range — each test first.
+
+   **Hint.** Keep the original text until the checks finish.
+
 5. The refusal list of requirement 4.
+
+   **Hint.** Include a letter that looks like a digit.
+
 6. `calculateTotal` with the worked example: 12, 13.5, 14, 10 and exam 68 give CA raw 49.5,
    CA scaled 41.25, exam scaled 34, total 75.25.
+
+   **Hint.** Calculate each scaled contribution separately.
+
 7. A blank part, then an `ABS` part.
+
+   **Hint.** Try a genuine zero alongside an empty field.
+
 8. `examMax` 140.
+
+   **Hint.** Scale the exam using the maximum passed to the function.
+
 9. Search `src/` for `any`. Commit after each step.
 
-## Hints
-
-- **a.** A pattern that must match the **whole** text starts with `^` and ends with `$`.
-- **b.** Decide "is every part a number?" once, with `every` or a `filter`.
-- **c.** `tsc` errors name a file and a line. Read the first one only, fix it, run again.
-
-## Check your work
-
-```bash
-npx academy check m2-p3
-```
-
-Then run `npx academy check m2-p1` and `npx academy check m2-p2` again: they must still pass.
+   **Hint.** Narrow an unknown value before using it.
 
 ## Compare with GPIS
 
 Open `src/lib/assessments/raw-marks.ts` in your read-only copy. Find `parseRawMark`. List
 two things it checks that your `parseMark` also checks, and one thing it returns that yours
 does not.
+
+## How to check your work
+
+```bash
+npx academy check m2-p3
+```
+
+Then run `npx academy check m2-p1` and `npx academy check m2-p2` again: they must still pass. A pass confirms every required line in the project check.

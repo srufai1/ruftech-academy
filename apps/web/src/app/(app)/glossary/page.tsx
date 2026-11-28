@@ -39,6 +39,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["array", "Array", "An ordered row of values.", "A JavaScript array is an indexed collection whose first index is zero."],
     ["object", "Object", "A card with named fields.", "A JavaScript object associates property names or symbols with values."],
   ] },
+  { unit: "Unit 2.3 · TypeScript and input you cannot trust", terms: [
+    ["type", "Type", "The kind of value a box can hold.", "A TypeScript type describes the values assignable at a particular point."],
+    ["union", "Union", "A choice between allowed kinds.", "A union type admits any value belonging to at least one of its member types."],
+  ] },
 ];
 
 export default function GlossaryPage() {

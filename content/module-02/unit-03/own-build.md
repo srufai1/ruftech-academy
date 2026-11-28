@@ -1,12 +1,12 @@
 # Own build — The JHS 3 mock scheme
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
 **GPIS D-27 / D-80:** JHS 3 mock — CA out of 30, a whole number; Exam raw out of 100 (or 140
 for Integrated Science, D-171), scaled to 70 **as a whole number, halves going up**; Final
-out of 100. Work in `~/projects/gpis-rebuild`.
+out of 100. Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. `src/lib/mock-marks.ts` exports
    `calculateMockTotal(marks: { ca: RawMark; exam: RawMark }, examMax = 100)`.

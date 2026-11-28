@@ -103,7 +103,6 @@ blank line:
 
 Green.
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 5 — The pattern
 

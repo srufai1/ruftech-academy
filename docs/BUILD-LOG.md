@@ -61,3 +61,11 @@ Revised eleven lesson sections and their readings. The project now explains each
 Six of eight ranking-check steps failed on the inherited project. Its existing tests and lint already passed. All eight passed with ranking implemented. Check version 1.0.1 includes the updated rule references and project path.
 
 For `Content: unit 2.2 class ranking`, content generation, lint, typecheck and build succeeded. All 27 offline suites and both browser suites passed. Content validation passed again after the final wording changes. Unit 2.1 is commit `eb06a30`.
+
+## T34 · Unit 2.3 · Score rules in TypeScript
+
+Revised eleven lesson sections, verified their readings, and cited GPIS security rule 6 for validation at three layers. The height example reproduced the empty-project compiler error, the unchecked-result compiler error and three failing tests after the deliberately early conversion. Restoring the check made the types and tests pass.
+
+Five of nine main-check steps failed on the inherited JavaScript project. Four earlier behaviours already passed. All nine passed after the TypeScript conversion and mark calculations. Check version 1.0.1 updates the project path and missing-score citation.
+
+For `Content: unit 2.3 score rules in TypeScript`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both browser suites passed. Unit 2.2 is commit `5db4fa1`.

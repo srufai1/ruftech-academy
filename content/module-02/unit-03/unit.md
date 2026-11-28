@@ -4,7 +4,7 @@ title: TypeScript and input you cannot trust
 module: 2
 position: 3
 guidance: guided
-minutes: 1140
+minutes: { min: 900, max: 1380 }
 project: m2-p3
 gpis_part: "Score entry rules: marks against stored maxima; zero, blank and ABS are different (D-162, D-10)"
 requires: [wsl, node, git]
