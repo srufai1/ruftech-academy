@@ -1,0 +1,31 @@
+id: m1-p6-own
+title: Own build · A repeatable project
+version: 1.0.0
+unit: m1-u6
+requires:
+- wsl
+pass: all-required
+steps:
+- id: upstream
+  kind: tests
+  title: Local main is at its recorded upstream revision
+  required: true
+  run:
+    command: test "$(git branch --show-current)" = main && test "$(git rev-parse --abbrev-ref @{u})"
+      = origin/main && test "$(git rev-parse HEAD)" = "$(git rev-parse @{u})"
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+- id: notes
+  kind: tests
+  title: The note script creates one note and protects existing work
+  required: true
+  files:
+  - tests/new-note.test.mjs
+- id: review
+  kind: doc
+  title: The pre-push review is recorded
+  required: true
+  expect:
+    path: notes/unit-1-6.md
+    min_words: 12

@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m1-u6
 title: A project home
 module: 1

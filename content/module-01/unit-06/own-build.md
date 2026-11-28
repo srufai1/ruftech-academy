@@ -17,10 +17,9 @@ Work in `~/projects/school-system`.
 5. `verify.sh` also runs `bash -n` on every file in `scripts/*.sh` (a syntax check).
 6. The README's "Folder layout" is up to date. One commit per requirement.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the six requirements one by one and run a
-command that proves each. `npx academy check m1-p6` must still pass afterwards.
+From `~/projects/school-system`, run `npx academy check m1-p6-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

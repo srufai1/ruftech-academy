@@ -1,0 +1,64 @@
+id: m1-p6-debug
+title: Debugging lab · Green, but broken
+version: 1.0.0
+unit: m1-u6
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m1-p6-debug/canteen
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: menu
+  kind: tests
+  title: The menu total is correct
+  required: true
+  run:
+    command: node src/menu.mjs
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+    expect_stdout: 'Menu total: GHS 19
+
+      '
+- id: verify
+  kind: tests
+  title: Lint succeeds and verify reports success
+  required: true
+  run:
+    command: set -o pipefail; ./scripts/verify.sh | tail -1
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+    expect_stdout: 'verify ok
+
+      '
+- id: lint-error
+  kind: tests
+  title: Verify propagates lint failure
+  required: true
+  files:
+  - tests/lint-error.test.mjs
+- id: untrack
+  kind: tests
+  title: The dependency folder is ignored and absent from the commit
+  required: true
+  run:
+    command: git check-ignore -q --no-index node_modules/menu-helper/index.js && test -z "$(git ls-tree
+      -r HEAD -- node_modules)"
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0

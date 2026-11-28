@@ -405,7 +405,7 @@
       "position": 6,
       "title": "A project home",
       "guidance": "guided",
-      "content_hash": "3f31c8f176c3490d77e488a72c112bc4cfa42bf8a42f6b4e65967ba4435c8071"
+      "content_hash": "8250e3773def8d75bc8eb863170b794f50d349fe8a8fa6ca242f6957f2862e10"
     },
     {
       "slug": "m1-u6-quiz",
@@ -423,7 +423,25 @@
       "position": 2,
       "title": "Project home",
       "guidance": "guided",
-      "content_hash": "f51ca12d2460a548fc78db6af2fda083a655096f07c1c475938e61111d1fb268"
+      "content_hash": "c3383d3868fd664fd0d268f0da447e28a088a4884a477730d0d8bdba9349b907"
+    },
+    {
+      "slug": "m1-p6-debug",
+      "kind": "check",
+      "parent_slug": "m1-p6",
+      "position": 1,
+      "title": "Debugging lab · Green, but broken",
+      "guidance": "guided",
+      "content_hash": "6c633b639f80983fb40a2aa2fd11f6fb21e7d58172a8468e78ac339ce859028c"
+    },
+    {
+      "slug": "m1-p6-own",
+      "kind": "check",
+      "parent_slug": "m1-p6",
+      "position": 2,
+      "title": "Own build · A repeatable project",
+      "guidance": "guided",
+      "content_hash": "ca0e095846e2f85eb42e79e091172f2209510e39c5f7f86fbacc89b778207247"
     },
     {
       "slug": "m2-u1",
