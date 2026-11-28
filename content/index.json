@@ -847,6 +847,51 @@
       "title": "Own build · Classes by year",
       "guidance": "guided",
       "content_hash": "7ca9aa14489da1d01d1534e8f657f958351728e2e376a419c3956a4cf448a6d2"
+    },
+    {
+      "slug": "m3-u4",
+      "kind": "unit",
+      "parent_slug": "m3",
+      "position": 4,
+      "title": "Dynamic routes and tabs",
+      "guidance": "half",
+      "content_hash": "341f9d644e11734898faf93e8ccc2cbbc4599e9eaccef3bcd6709c1af38a801e"
+    },
+    {
+      "slug": "m3-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m3-u4",
+      "position": 1,
+      "title": "Student profile and history",
+      "guidance": "half",
+      "content_hash": "37fb36120a1d7e475ca37b505f38b677dddfd07f479e5c108dfa11efe5c442ee"
+    },
+    {
+      "slug": "m3-p4",
+      "kind": "project",
+      "parent_slug": "m3-u4",
+      "position": 2,
+      "title": "Student profile",
+      "guidance": "half",
+      "content_hash": "3731522e581cd36d2dcfd1b44849ce9533c4f4c8b6448d05151fec1cf5b2b619"
+    },
+    {
+      "slug": "m3-p4-debug",
+      "kind": "check",
+      "parent_slug": "m3-p4",
+      "position": 1,
+      "title": "Repair a profile history and ID lookup",
+      "guidance": "half",
+      "content_hash": "bd33b7a914b106006667afb94e24aee33945fd235a1a369b83ae67e74c251291"
+    },
+    {
+      "slug": "m3-p4-own",
+      "kind": "check",
+      "parent_slug": "m3-p4",
+      "position": 2,
+      "title": "Class page and historical roster",
+      "guidance": "half",
+      "content_hash": "a90faf9556a658def20f8f312f46b7d2785a52e2359b685786eaa8f8067200ac"
     }
   ]
 }

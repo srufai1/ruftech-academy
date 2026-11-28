@@ -1,0 +1,48 @@
+id: m3-p4-own
+title: Class page and historical roster
+version: 1.0.0
+unit: m3-u4
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: current
+  kind: page
+  title: Current
+  required: true
+  url: http://localhost:3000/classes/jhs-2
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: JHS 2
+  - expect_text: '4'
+- id: historical
+  kind: page
+  title: Historical
+  required: true
+  url: http://localhost:3000/classes/jhs-2?term=4
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Historical roster
+  - expect_text: Kofi Mensah
+- id: rosters
+  kind: tests
+  title: Withdrawal affects today’s roll and preserves the historical roll
+  required: true
+  files:
+  - tests/rosters.test.mjs
+- id: comparison
+  kind: doc
+  title: Compare the two roll rules
+  required: true
+  expect:
+    path: notes/unit-3-4.md
+    min_words: 12

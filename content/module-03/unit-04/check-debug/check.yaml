@@ -1,0 +1,37 @@
+id: m3-p4-debug
+title: Repair a profile history and ID lookup
+version: 1.0.0
+unit: m3-u4
+requires:
+- wsl
+- node
+lab:
+  root: profile-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: periods
+  kind: tests
+  title: Each register prints its own class
+  required: true
+  files:
+  - tests/periods.test.mjs
+- id: invalid-id
+  kind: tests
+  title: Reject partial and padded IDs
+  required: true
+  files:
+  - tests/ids.test.mjs

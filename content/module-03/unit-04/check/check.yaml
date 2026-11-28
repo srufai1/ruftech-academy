@@ -1,0 +1,132 @@
+id: m3-p4
+title: Student profile
+version: 1.0.0
+unit: m3-u4
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: history-logic
+  kind: tests
+  title: Class history keeps periods and gaps in order
+  required: true
+  files:
+  - tests/history.test.mjs
+- id: not-found
+  kind: tests
+  title: Invalid and unknown IDs give HTTP 404
+  required: true
+  files:
+  - tests/status.test.mjs
+- id: tabs-html
+  kind: tests
+  title: The current tab is identified on shareable links
+  required: true
+  files:
+  - tests/tabs.test.mjs
+- id: profile-active
+  kind: page
+  title: Profile active
+  required: true
+  url: http://localhost:3000/students/1
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Godfred Kofi Asante
+  - expect_text: Basic 3
+  - expect_text: Active
+  - expect_text: Date of birth
+  - expect_text: 14 March 2017
+  - expect_text: Guardian phone
+  - expect_text: House
+- id: profile-withdrawn
+  kind: page
+  title: Profile withdrawn
+  required: true
+  url: http://localhost:3000/students/5
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Kofi Mensah
+  - expect_text: Withdrawn
+  - expect_text: No current class
+- id: history-ama
+  kind: page
+  title: History ama
+  required: true
+  url: http://localhost:3000/students/2?tab=history
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: 2025/2026
+  - expect_text: Basic 2
+  - expect_text: 2026/2027
+  - expect_text: Basic 3
+  - expect_text: now
+- id: history-kofi
+  kind: page
+  title: History kofi
+  required: true
+  url: http://localhost:3000/students/5?tab=history
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: JHS 2
+  - expect_text: 6 November 2026
+- id: documents
+  kind: page
+  title: Documents
+  required: true
+  url: http://localhost:3000/students/1?tab=documents
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Report card
+  - expect_text: Admission letter
+  - expect_text: Student ID card
+  - expect_text: Transfer letter
+  - expect_text: Testimonial letter
+  - expect_text: Not built yet
+- id: documents-jhs3
+  kind: page
+  title: Documents jhs3
+  required: true
+  url: http://localhost:3000/students/3?tab=documents
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Results slip
+- id: static
+  kind: static
+  title: Lint, typecheck and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build
+messages:
+  history-logic: Class history has an incorrect period, ordering or gap.
+  not-found: An invalid or unknown student ID did not return HTTP 404.
+  tabs-html: A profile link, return link or current-tab marker is missing or incorrect.
+  profile-active: The active student profile is missing details or does not fit the phone.
+  profile-withdrawn: The profile does not explain the withdrawn student’s current class.
+  history-ama: The history does not show each year’s own class.
+  history-kofi: The ended membership is missing its class or end date.
+  documents: The Documents section is missing a document or its availability.
+  documents-jhs3: The JHS 3 profile is missing the Results slip.
+  static: Lint, typecheck or build reported a problem.

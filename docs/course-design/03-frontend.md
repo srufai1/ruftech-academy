@@ -658,7 +658,15 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with tabs in a pupil’s paper file; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://nextjs.org/docs/app) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- A folder with a name in brackets — [Dynamic route segments](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes) (read · 1869 words · about 10 min)
+- Tabs that travel with a link — [Mark the current page with aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current) (read · 642 words · about 4 min)
+- Rebuild a timeline — [Sort a copy with toSorted](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted) (read · 418 words · about 3 min)
+- Explain a withdrawal — [Write meaningful headings](https://www.w3.org/WAI/tutorials/page-structure/headings/) (read · 318 words · about 2 min)
+- Keep a label beside its value — [Description lists](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl) (read · 764 words · about 4 min)
+- Describe an unavailable document — [Disabled controls](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled) (read · 893 words · about 5 min)
+- Read the profile as a staff member — [Group related page regions](https://www.w3.org/WAI/tutorials/page-structure/regions/) (read · 292 words · about 2 min)
 
 
 | § | Section | Key ideas |
@@ -725,7 +733,7 @@ in `node_modules/next/dist/docs/`. (2) For "age today", you already wrote two fu
 module 2. (3) A gap is the time between one membership's end and the next one's start.
 (4) The tab links are built like `studentsHref`.
 
-**Finished state:** `src/app/(app)/students/[id]/page.tsx`, `not-found.tsx`,
+**Finished state:** a profile route such as `src/app/(app)/(profiles)/students/[id]/page.tsx` (outside the list’s streaming boundary so an unknown ID returns HTTP 404), `not-found.tsx`,
 `src/components/students/profile-*.tsx`, `src/lib/class-history.ts` (+ tests).
 
 ### Debugging lab — "Everyone is in Basic 3"

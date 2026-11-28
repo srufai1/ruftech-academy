@@ -192,4 +192,11 @@ export const glossary = [
       ["query-string", "Query string", "The part of an address after the question mark.", "A URL component that can encode named values such as search terms, filters and the current page."],
     ],
   },
+  {
+    unit: "Unit 3.4 · Dynamic routes and tabs",
+    terms: [
+      ["dynamic-segment", "Dynamic segment", "Part of an address that can stand for different records.", "A bracketed App Router segment receives its matched URL value in params."],
+      ["definition-list", "Definition list", "Pairs of labels and their descriptions.", "The HTML dl element groups terms (dt) and descriptions (dd)."],
+    ],
+  },
 ] as const;

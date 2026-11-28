@@ -1,0 +1,109 @@
+{
+  "id": "m3-u4-quiz",
+  "title": "Student profile and history",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A student ID matches nobody. Which response reports that fact to the browser?",
+      "options": [
+        "An empty profile with 200",
+        "A silent redirect to Students",
+        "A not-found page with HTTP 404",
+        "A 500 response"
+      ],
+      "answer": 2,
+      "why": "The status and the visible explanation agree.",
+      "wrong": {
+        "0": "200 says the profile was served successfully.",
+        "1": "A redirect hides the missing address.",
+        "3": "500 reports a server fault."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Kofi withdrew in November. What does the history show under D-19 and D-23?",
+      "options": [
+        "His JHS 2 period with its end date, and no current class",
+        "An empty history",
+        "JHS 2 as current",
+        "A new class called Withdrawn"
+      ],
+      "answer": 0,
+      "why": "Withdrawal closes the period and preserves its history.",
+      "wrong": {
+        "1": "The old period still exists.",
+        "2": "The period has ended.",
+        "3": "Withdrawn describes the student’s status."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A reader reloads /students/2?tab=history. Which view opens?",
+      "options": [
+        "Overview",
+        "The Students list",
+        "A server error",
+        "Class history"
+      ],
+      "answer": 3,
+      "why": "The request includes the selected section.",
+      "wrong": {
+        "0": "Overview is the default when there is no recognised tab.",
+        "1": "The path points at one student.",
+        "2": "History is a valid parameter."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Which markup describes named values on a read-only profile?",
+      "options": [
+        "Two unrelated divs",
+        "A dl containing dt and dd pairs",
+        "A disabled input for every value",
+        "A separate table for each value"
+      ],
+      "answer": 1,
+      "why": "Each term and its description belong together.",
+      "wrong": {
+        "0": "The markup does not express the relationship.",
+        "2": "Read-only text does not require a form control.",
+        "3": "A group of single-cell tables loses the label–value structure."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What happens when Number receives the ID text \"abc\"?",
+      "options": [
+        "It returns NaN; validate before lookup",
+        "It returns zero",
+        "It throws before any lookup",
+        "It returns a valid text ID"
+      ],
+      "answer": 0,
+      "why": "The text cannot represent a numeric student ID.",
+      "wrong": {
+        "1": "Zero is a different value.",
+        "2": "Number returns NaN for this text.",
+        "3": "Number produces a numeric value."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Ama earned a score in Basic 2 in 2025/2026. She is now in Basic 3. Which class belongs on the earlier entry under D-19 and D-21?",
+      "options": [
+        "Basic 3",
+        "Both classes",
+        "Basic 2",
+        "No class until graduation"
+      ],
+      "answer": 2,
+      "why": "The score belongs to the membership under which it was earned.",
+      "wrong": {
+        "0": "That is her present class.",
+        "1": "Only one membership owns this score.",
+        "3": "Each assessment already has its membership."
+      }
+    }
+  ]
+}

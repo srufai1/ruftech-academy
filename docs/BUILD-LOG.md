@@ -167,3 +167,11 @@ Published the searchable Students list, a broken paging exercise, class counts a
 Chromium displayed the production search results with JavaScript on and off. In the book exercise, filtering, paging and empty-state recovery passed with JavaScript off. With JavaScript on, the deliberately slow streaming example also completed. The exercise runs these experiments separately because a streamed result can stay hidden without JavaScript.
 
 Content generation wrote 85 items and 45 checks. Lint, typecheck and production build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.2 is commit 93e01e1.
+
+## Module 3 · Unit 3.4 · Dynamic routes and tabs
+
+Published the profile, history and documents project, the class-roster variation and the two-fault debugging lab. Opened seven section-specific readings. With a shared loading boundary the app returned HTTP 200 for missing students. A route group kept the profile outside that boundary and all four invalid IDs returned 404.
+
+The inherited main check passed static checks only. The solved project passed all ten main and four own-build steps. The seeded bug failed all three debugging steps and passed after repair. Chromium verified the book exercise’s keyboard navigation, shared tabs, loan order, empty reviews, phone and desktop layouts and both missing-book responses.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.3 is commit c44ef3e.
