@@ -1,0 +1,4 @@
+body { margin: 0; font-family: sans-serif; }
+.container { width: 960px; margin: auto; }
+td { white-space: nowrap; }
+.register { display: inline-flex; align-items: center; height: 20px; }

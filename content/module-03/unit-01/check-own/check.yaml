@@ -1,0 +1,25 @@
+id: m3-p1-own
+title: Own build · A page for someone else
+version: 1.0.0
+unit: m3-u1
+requires:
+- wsl
+- node
+- playwright
+pass: all-required
+steps:
+- id: now
+  kind: page
+  title: The now page fits a phone
+  required: true
+  url: http://localhost:3001/now
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+- id: dates
+  kind: tests
+  title: The learning list has dates and a described image
+  required: true
+  files:
+  - tests/now.test.mjs

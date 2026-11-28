@@ -1,0 +1,39 @@
+id: m3-p1-debug
+title: Debugging lab · Open day on a phone
+version: 1.0.0
+unit: m3-u1
+requires:
+- wsl
+- playwright
+lab:
+  root: ~/academy-labs/m3-p1-debug/open-day
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: register
+  kind: page
+  title: The page fits and Register is a working link
+  required: true
+  url: http://localhost:8088/
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - click:
+      role: link
+      name: Register
+  - expect_text: Visitor registration

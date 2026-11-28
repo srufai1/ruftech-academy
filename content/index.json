@@ -712,6 +712,51 @@
       "title": "Own build · A year in memberships",
       "guidance": "guided",
       "content_hash": "6a348e950abc1f5a1f1a98cc3cb8f1eb0bb0a67628b531c61ad3e4aba9cd50f1"
+    },
+    {
+      "slug": "m3-u1",
+      "kind": "unit",
+      "parent_slug": "m3",
+      "position": 1,
+      "title": "HTML, CSS and a first Next.js site",
+      "guidance": "guided",
+      "content_hash": "459d145b25c0c2237356911862ae0177c876d211fd70ca87789f530745186296"
+    },
+    {
+      "slug": "m3-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m3-u1",
+      "position": 1,
+      "title": "A first Next.js site",
+      "guidance": "guided",
+      "content_hash": "1bc8ba8c6d73ce23021f740edba2635b5ec651adc9d5754242b758fc6b5ef666"
+    },
+    {
+      "slug": "m3-p1",
+      "kind": "project",
+      "parent_slug": "m3-u1",
+      "position": 2,
+      "title": "Portfolio site",
+      "guidance": "guided",
+      "content_hash": "e022fe1af7081e63b9176246328fc245e0a384ae596614307734a2a2a2d3962f"
+    },
+    {
+      "slug": "m3-p1-debug",
+      "kind": "check",
+      "parent_slug": "m3-p1",
+      "position": 1,
+      "title": "Debugging lab · Open day on a phone",
+      "guidance": "guided",
+      "content_hash": "b126943b952bc02ed444ff09c7332296fee28a2aa024931cfaa0bda372e185e9"
+    },
+    {
+      "slug": "m3-p1-own",
+      "kind": "check",
+      "parent_slug": "m3-p1",
+      "position": 2,
+      "title": "Own build · A page for someone else",
+      "guidance": "guided",
+      "content_hash": "fee356b8bf431ba0db1ca1beb648e9cf6d835f7e4f60a5894357d1fc24b4ec0a"
     }
   ]
 }

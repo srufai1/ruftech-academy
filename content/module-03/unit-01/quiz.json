@@ -1,0 +1,126 @@
+{
+  "id": "m3-u1-quiz",
+  "title": "A first Next.js site",
+  "pass_mark": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which element identifies the main navigation links?",
+      "options": [
+        "A div named nav",
+        "A menu around every item",
+        "A nav element",
+        "A header by itself"
+      ],
+      "answer": 2,
+      "why": "The nav landmark identifies a group of navigation links.",
+      "wrong": {
+        "0": "A class changes styling and does not add landmark semantics.",
+        "1": "A menu describes a list of commands.",
+        "3": "A header may contain navigation and other content."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What does grid grid-cols-1 md:grid-cols-3 produce at 360px?",
+      "options": [
+        "One column",
+        "Two columns",
+        "Three columns",
+        "Ordinary block layout without a grid"
+      ],
+      "answer": 0,
+      "why": "The base grid has one column until the medium breakpoint.",
+      "wrong": {
+        "1": "No utility asks for two columns.",
+        "2": "The medium rule applies only from its breakpoint upwards.",
+        "3": "The grid utility still sets display to grid."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "An informative portrait has a source but no alt attribute. What needs repair?",
+      "options": [
+        "Give the image an absolute URL",
+        "Add a second closing tag",
+        "Remove the source",
+        "Describe what the portrait contributes"
+      ],
+      "answer": 3,
+      "why": "Alt text provides a text alternative for the informative image.",
+      "wrong": {
+        "0": "Relative image URLs can work.",
+        "1": "An HTML img element is void.",
+        "2": "Without a source the picture cannot load."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Which tap target meets GPIS AGENTS.md, Interface rules?",
+      "options": [
+        "24 × 24px",
+        "44 × 44px",
+        "16 × 32px",
+        "40 × 44px"
+      ],
+      "answer": 1,
+      "why": "The rule specifies a minimum of 44px in both directions.",
+      "wrong": {
+        "0": "An icon can be 24px inside a larger target.",
+        "2": "Neither dimension reaches 44px.",
+        "3": "The width is too small."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Which element most directly explains sideways scrolling at 360px?",
+      "options": [
+        "A 960px-wide container",
+        "A second heading",
+        "An English document language",
+        "A navigation landmark"
+      ],
+      "answer": 0,
+      "why": "The container is wider than the viewport and cannot shrink.",
+      "wrong": {
+        "1": "Heading count does not set page width.",
+        "2": "Language affects pronunciation and interpretation.",
+        "3": "A landmark describes a region, not a fixed width."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Where should the shared header go in an App Router project?",
+      "options": [
+        "Every page file",
+        "The global stylesheet",
+        "src/app/layout.tsx",
+        "The package manifest"
+      ],
+      "answer": 2,
+      "why": "The layout wraps all pages under its folder.",
+      "wrong": {
+        "0": "Copying a header across pages invites drift.",
+        "1": "CSS styles elements rather than creating the shared structure.",
+        "3": "The manifest describes packages and commands."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Which control should open and close a help panel on the same page?",
+      "options": [
+        "A link to the homepage",
+        "A button",
+        "A heading with a click handler",
+        "A decorative icon alone"
+      ],
+      "answer": 1,
+      "why": "A button performs the action and supports keyboard activation.",
+      "wrong": {
+        "0": "A homepage link navigates away.",
+        "2": "A heading announces document structure.",
+        "3": "An icon alone lacks a labelled interactive control."
+      }
+    }
+  ]
+}

@@ -92,7 +92,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a noticeboard that fits on a small wall; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://nextjs.org/docs/app) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. The following readings correspond to the numbered sections.
+
+- HTML says what things are — [HTML landmarks and page regions](https://www.w3.org/WAI/tutorials/page-structure/regions/) (read · 292 words · about 2 min)
+- CSS and the box model — [The CSS box model](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction) (read · 508 words · about 3 min)
+- Layout that can shrink — [Basic concepts of flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts) (read · 3422 words · about 18 min)
+- Phone first — [Responsive design with breakpoints](https://tailwindcss.com/docs/responsive-design) (read · 1646 words · about 9 min)
+- Tailwind utilities — [Styling with utility classes](https://tailwindcss.com/docs/styling-with-utility-classes) (read · 3209 words · about 17 min)
+- Create a Next.js project — [Install and run a Next.js app](https://nextjs.org/docs/app/getting-started/installation) (read · 1839 words · about 10 min)
+- Routes and shared layouts — [Layouts and pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages) (read · 1524 words · about 8 min)
+- Components and props — [Passing props to a component](https://react.dev/learn/passing-props-to-a-component) (read · 1520 words · about 8 min)
+- Metadata and language — [Page titles and metadata](https://nextjs.org/docs/app/getting-started/metadata-and-og-images) (read · 1450 words · about 8 min)
+- Keyboard navigation — [Bypass repeated blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) (read · 1544 words · about 8 min)
+- Deploying from Git — [Deploy from Git](https://vercel.com/docs/deployments/git) (read · 2331 words · about 12 min)
 
 
 | § | Section | Key ideas |

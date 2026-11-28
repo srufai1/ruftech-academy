@@ -1,0 +1,105 @@
+id: m3-p1
+title: Portfolio site
+version: 1.0.0
+unit: m3-u1
+requires:
+- wsl
+- node
+- git
+- vercel
+- playwright
+pass: all-required
+steps:
+- id: project-files
+  kind: files
+  title: Portfolio routes, configuration and deployment record
+  required: true
+  expect:
+  - path: package.json
+    type: file
+  - path: tsconfig.json
+    type: file
+  - path: src/app/layout.tsx
+    type: file
+  - path: src/app/page.tsx
+    type: file
+  - path: src/app/projects/page.tsx
+    type: file
+  - path: src/app/writing/page.tsx
+    type: file
+  - path: deploy-url.txt
+    type: file
+  - path: README.md
+    type: file
+- id: readme
+  kind: doc
+  title: Local and deployed instructions
+  required: true
+  expect:
+    path: README.md
+    headings:
+    - '## How to run'
+    - '## Where it is deployed'
+    min_words_per_heading: 15
+- id: history
+  kind: git
+  title: Six focused commits
+  required: true
+  expect:
+    min_commits: 6
+    message_min_chars: 15
+    no_secrets: true
+- id: structure
+  kind: tests
+  title: Page landmarks, navigation, keyboard entry and image descriptions
+  required: true
+  files:
+  - tests/structure.test.mjs
+- id: deploy-url
+  kind: tests
+  title: One HTTPS address is recorded
+  required: true
+  run:
+    command: node -e 'const s=require("node:fs").readFileSync("deploy-url.txt","utf8");process.exit(/^https:\/\/[a-z0-9.-]+\/?\n?$/.test(s)?0:1)'
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+- id: static
+  kind: static
+  title: Lint, type check and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build
+- id: home
+  kind: page
+  title: About page on a phone
+  required: true
+  url: http://localhost:3001/
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+    text:
+    - Skip to content
+- id: projects
+  kind: page
+  title: Projects on a phone
+  required: true
+  url: http://localhost:3001/projects
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+    text:
+    - school-system
+- id: writing
+  kind: page
+  title: Writing on a phone
+  required: true
+  url: http://localhost:3001/writing
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44

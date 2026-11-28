@@ -164,4 +164,16 @@ export const glossary = [
       ["temporal-model", "Temporal model", "A way to keep earlier facts meaningful.", "The model represents changing relationships using dated records such as class memberships (GPIS decision D-19)."],
     ],
   },
+  {
+    unit: "Unit 3.1 · HTML, CSS and a first Next.js site",
+    terms: [
+      ["landmark", "Landmark", "A named place on a page.", "A semantic region such as main or nav that assistive technology can navigate to."],
+      ["selector", "Selector", "A way to choose which things to style.", "A CSS expression matching elements to which declarations apply."],
+      ["flexbox", "Flexbox", "A way to line items up in a row or column.", "A one-dimensional CSS layout system for distributing items and space."],
+      ["breakpoint", "Breakpoint", "A width at which the layout changes.", "A threshold in a media query that activates additional style rules."],
+      ["component", "Component", "One reusable piece of a page.", "A React function that returns a description of the interface for its inputs."],
+      ["props", "Props", "Information handed to a page component.", "The inputs a parent passes to a React component."],
+      ["deployment", "Deployment", "A version of your work people can open.", "A built application served at an address for a particular revision."],
+    ],
+  },
 ] as const;

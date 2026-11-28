@@ -143,3 +143,11 @@ The debugging check repeats historic report cards for active and withdrawn pupil
 Applied the approved light and dark colours, locally served fonts, lesson reading width and glossary styling. Phones have four tabs and computers have a sidebar. The top bar and Me page share a device-saved theme switch. Every project level shows numbered steps. Half-guided and independent steps have individually folded hints. The public home describes nine core modules plus Python. Existing signup links to the home page now pass their code to the confirmation route and open the map after a successful exchange.
 
 Lint, typecheck and the production build succeeded. All 27 offline suites and all 13 browser suites passed. The screen audit covered 36 light and dark states. The shell test passed 12 checks and the project page passed 27. The auth test used a fake exchange client. The owner can verify delivery with a real confirmation email after deployment and should allow the site's /auth/confirm redirect in Supabase. T28 finished at fa8a8f1 with 24 separately verified checks. T29, T30 and T31 were already present. Next is module 3.
+
+## Module 3 · Unit 3.1 · HTML, CSS and a first Next.js site
+
+Published the portfolio lesson, notice-page example, quiz, three practice checks and review. The design lists eleven individually opened readings with word counts and estimated times. The school interface reference is GPIS AGENTS.md, Interface rules.
+
+On an empty portfolio, the files, README, history, server structure and address checks failed. Static checking skipped and the three page steps reported that the app was needed. The solved local portfolio passed all nine. The debugging lab went from two failures to two passes. The own-build check went from one prerequisite and one failure to two passes. The example reproduced sideways scrolling at 360px and then passed the keyboard and desktop checks. Its production build listed both / and /contact. The independent check of a public deployment belongs to the owner. The local fixture used a reserved example address.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. The preceding T33 commit is 6c55a6a.
