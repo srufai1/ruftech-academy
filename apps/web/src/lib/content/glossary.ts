@@ -185,4 +185,11 @@ export const glossary = [
       ["accessible-name", "Accessible name", "The name a screen reader gives a control.", "The text exposed to accessibility APIs, derived from a label, content or another naming mechanism."],
     ],
   },
+  {
+    unit: "Unit 3.3 · Server components and URL state",
+    terms: [
+      ["server-component", "Server Component", "A component that prepares its output on the server.", "React executes the component in the server environment and sends its rendered result to the client."],
+      ["query-string", "Query string", "The part of an address after the question mark.", "A URL component that can encode named values such as search terms, filters and the current page."],
+    ],
+  },
 ] as const;

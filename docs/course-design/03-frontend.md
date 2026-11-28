@@ -467,7 +467,18 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a bookmark that opens the register at the same search; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://nextjs.org/docs/app) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Where code runs — [Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components) (read · 2496 words · about 13 min)
+- Keep the list in the address — [URL search parameters](https://developer.mozilla.org/en-US/docs/Web/API/URL/searchParams) (read · 304 words · about 2 min)
+- Parse before looking up records — [App Router page parameters](https://nextjs.org/docs/app/api-reference/file-conventions/page) (read · 1036 words · about 6 min)
+- Write links and search forms — [Sending form data with GET](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data) (read · 3043 words · about 16 min)
+- Filter, order, then take a page — [Filter a collection without changing it](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) (read · 959 words · about 5 min)
+- Choose the right population — [Select related records with a predicate](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some) (read · 927 words · about 5 min)
+- Show the same facts on both screens — [Tables with one header row](https://www.w3.org/WAI/tutorials/tables/one-header/) (read · 231 words · about 2 min)
+- Calculate page boundaries — [Select one page with slice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice) (read · 1124 words · about 6 min)
+- Explain empty, loading and error states — [Loading UI and Streaming](https://nextjs.org/docs/app/api-reference/file-conventions/loading) (read · 1212 words · about 7 min)
+- Search the way people type names — [Check every query word](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every) (read · 717 words · about 4 min)
 
 
 | § | Section | Key ideas |

@@ -1,0 +1,22 @@
+id: m3-p3-own
+title: Own build · Classes by year
+version: 1.0.0
+unit: m3-u3
+requires:
+- wsl
+- node
+pass: all-required
+steps:
+- id: counts
+  kind: tests
+  title: Roster sizes and links for two years
+  required: true
+  files:
+  - tests/classes.test.mjs
+- id: comparison
+  kind: doc
+  title: Explain the two count rules
+  required: true
+  expect:
+    path: notes/unit-3-3.md
+    min_words: 15

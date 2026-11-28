@@ -159,3 +159,11 @@ Published the application-shell project, two-role variation and last-row debuggi
 The inherited project passed only the existing school-name, school-info and old-test checks. The completed school app passed all 13 main steps. Both extra checks failed before the repairs and passed afterward. I ran the club example, including shadcn setup. Chromium found five phone links and six desktop links, the correct current link and a keyboard path through the labelled form.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.1 is commit 8df6095.
+
+## Module 3 · Unit 3.3 · Server Components and URL state
+
+Published the searchable Students list, a broken paging exercise, class counts and a shared sample of 24 fictional pupils. Opened and measured the ten section readings. The inherited project failed the main and extra checks. The solved copies passed all 12 main steps, five debugging steps and two own-build steps.
+
+Chromium displayed the production search results with JavaScript on and off. In the book exercise, filtering, paging and empty-state recovery passed with JavaScript off. With JavaScript on, the deliberately slow streaming example also completed. The exercise runs these experiments separately because a streamed result can stay hidden without JavaScript.
+
+Content generation wrote 85 items and 45 checks. Lint, typecheck and production build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.2 is commit 93e01e1.

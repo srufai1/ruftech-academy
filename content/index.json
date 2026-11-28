@@ -802,6 +802,51 @@
       "title": "Own build · Two role menus",
       "guidance": "guided",
       "content_hash": "e6289334e237395f30037fe65a97f8f590cfe8891be6b746d247e6e815363bd5"
+    },
+    {
+      "slug": "m3-u3",
+      "kind": "unit",
+      "parent_slug": "m3",
+      "position": 3,
+      "title": "Server Components and the URL as state",
+      "guidance": "guided",
+      "content_hash": "af795602c1cb5de68fbac577a67d38f5b826283a45ed9a2e578c3c3bf1210de4"
+    },
+    {
+      "slug": "m3-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m3-u3",
+      "position": 1,
+      "title": "Shareable lists",
+      "guidance": "guided",
+      "content_hash": "1490d13bd4ad41464763be35733533b35df1b079a034c36b351a26b8b21ecfb3"
+    },
+    {
+      "slug": "m3-p3",
+      "kind": "project",
+      "parent_slug": "m3-u3",
+      "position": 2,
+      "title": "Students list",
+      "guidance": "guided",
+      "content_hash": "a8fadcc0475799090cb5513227cf1728da239d9771e4533451d1684835ab0f0a"
+    },
+    {
+      "slug": "m3-p3-debug",
+      "kind": "check",
+      "parent_slug": "m3-p3",
+      "position": 1,
+      "title": "Debugging lab · The filter that forgets",
+      "guidance": "guided",
+      "content_hash": "845ea1726bb54bc47edfc23d3baf74532e3d0bced1591c5d8e3b37ed71be7230"
+    },
+    {
+      "slug": "m3-p3-own",
+      "kind": "check",
+      "parent_slug": "m3-p3",
+      "position": 2,
+      "title": "Own build · Classes by year",
+      "guidance": "guided",
+      "content_hash": "7ca9aa14489da1d01d1534e8f657f958351728e2e376a419c3956a4cf448a6d2"
     }
   ]
 }

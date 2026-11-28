@@ -1,0 +1,75 @@
+id: m3-p3-debug
+title: Debugging lab · The filter that forgets
+version: 1.0.0
+unit: m3-u3
+requires:
+- wsl
+- node
+- playwright
+lab:
+  root: ~/academy-labs/m3-p3-debug/list-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: retained
+  kind: page
+  title: Next retains both active filters
+  required: true
+  url: http://localhost:3006/?q=pupil&class=basic-4
+  actions:
+  - click:
+      role: link
+      name: Next
+  - expect_url:
+      path: /
+      query:
+        q: pupil
+        class: basic-4
+        page: '2'
+  - expect_text: Page 2 of 2
+- id: invalid-zero
+  kind: page
+  title: Invalid zero
+  required: true
+  url: http://localhost:3006/?page=0
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Page 1 of 4
+- id: invalid-text
+  kind: page
+  title: Invalid text
+  required: true
+  url: http://localhost:3006/?page=abc
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Page 1 of 4
+- id: invalid-high
+  kind: page
+  title: Invalid high
+  required: true
+  url: http://localhost:3006/?page=999
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Page 4 of 4

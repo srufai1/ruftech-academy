@@ -1,0 +1,130 @@
+id: m3-p3
+title: Students list
+version: 1.0.0
+unit: m3-u3
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: sample-data
+  kind: files
+  title: The shared synthetic records are intact
+  required: true
+  expect:
+  - path: src/data/sample.ts
+    type: file
+    sha256_of: fixtures/sample.ts
+- id: state-files
+  kind: files
+  title: List logic and loading and error views
+  required: true
+  expect:
+  - glob: src/app/**/students/loading.tsx
+    type: file
+  - glob: src/app/**/students/error.tsx
+    type: file
+  - path: src/lib/student-list.ts
+    type: file
+- id: list-logic
+  kind: tests
+  title: Query parsing, order, filters, counts and paging
+  required: true
+  files:
+  - tests/logic.test.mjs
+- id: links-keep-filters
+  kind: tests
+  title: GET form and paging retain state
+  required: true
+  files:
+  - tests/links.test.mjs
+- id: list-default
+  kind: page
+  title: List default
+  required: true
+  url: http://localhost:3000/students
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: 20 students
+  - expect_text: Page 1 of 2
+  - expect_text: Abena Asante
+  - expect_text: Godfred Kofi Asante
+- id: list-search
+  kind: page
+  title: List search
+  required: true
+  url: http://localhost:3000/students?q=asante
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: 2 students
+  - expect_text: Abena Asante
+  - expect_text: Godfred Kofi Asante
+- id: list-class
+  kind: page
+  title: List class
+  required: true
+  url: http://localhost:3000/students?class=basic-3
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: 7 students
+  - expect_text: Ama Serwaa Birikran
+- id: list-status
+  kind: page
+  title: List status
+  required: true
+  url: http://localhost:3000/students?status=withdrawn
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: 3 students
+  - expect_text: Kofi Mensah
+- id: list-page-2
+  kind: page
+  title: List page 2
+  required: true
+  url: http://localhost:3000/students?page=2
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Page 2 of 2
+- id: list-empty
+  kind: page
+  title: List empty
+  required: true
+  url: http://localhost:3000/students?q=zzz
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: No students match
+  - expect_text: Clear filters
+- id: table-and-cards
+  kind: tests
+  title: Computer table and phone cards
+  required: true
+  files:
+  - tests/layout.test.mjs
+- id: static
+  kind: static
+  title: Lint, typecheck and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build

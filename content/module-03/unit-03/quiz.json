@@ -1,0 +1,143 @@
+{
+  "id": "m3-u3-quiz",
+  "title": "Shareable lists",
+  "pass_mark": 6,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A page reads a list and renders it without event handlers. Which component fits?",
+      "options": [
+        "A Client Component is mandatory",
+        "A Server Component",
+        "Two copies are required",
+        "A stylesheet reads the data"
+      ],
+      "answer": 1,
+      "why": "It can read data and render the list without a client event handler.",
+      "wrong": {
+        "0": "No browser-only state is needed.",
+        "2": "One page can render the result.",
+        "3": "CSS describes presentation."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What does storing search in the URL give the reader?",
+      "options": [
+        "Private search terms",
+        "Guaranteed faster responses",
+        "A replacement for access checks",
+        "Reload, Back and shared links restore the same query"
+      ],
+      "answer": 3,
+      "why": "The address carries the search state.",
+      "wrong": {
+        "0": "URL values can appear in history.",
+        "1": "Speed depends on the query and data.",
+        "2": "The server still controls access."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A new search finds four rows. You keep page 3 with an unchecked ten-row offset. What happens?",
+      "options": [
+        "The slice is empty",
+        "The first four appear",
+        "The browser resets page",
+        "The array grows"
+      ],
+      "answer": 0,
+      "why": "The offset starts beyond the four matching records.",
+      "wrong": {
+        "1": "That requires resetting or clamping the page.",
+        "2": "Navigation does not invent defaults.",
+        "3": "Slicing does not add elements."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Which pupils belong in the current class count (D-04, D-19)?",
+      "options": [
+        "Everyone ever admitted",
+        "Active status even without membership",
+        "Active pupils with the class’s open membership",
+        "Any pupil with an open record"
+      ],
+      "answer": 2,
+      "why": "Status and membership each establish part of the current roll.",
+      "wrong": {
+        "0": "That includes historical pupils.",
+        "1": "The class still needs a membership.",
+        "3": "Non-active pupils are excluded."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "How does GPIS AGENTS.md, Interface rules, handle a wide table on a phone?",
+      "options": [
+        "Drop the last three columns",
+        "Show cards with the same information",
+        "Shrink text until it fits",
+        "Force a desktop viewport"
+      ],
+      "answer": 1,
+      "why": "A smaller screen still needs every field.",
+      "wrong": {
+        "0": "That removes functionality.",
+        "2": "Tiny text harms readability.",
+        "3": "A phone user still has a narrow screen."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What is wrong with slicing from Number(params.page) directly?",
+      "options": [
+        "Invalid or negative values can produce wrong bounds",
+        "Slice requires text",
+        "The server cannot use Number",
+        "Every URL contains page"
+      ],
+      "answer": 0,
+      "why": "Parse and clamp the value before calculating offsets.",
+      "wrong": {
+        "1": "Slice accepts numeric offsets.",
+        "2": "Server JavaScript can convert types.",
+        "3": "A missing parameter needs a default."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Under D-247, what does birikran ama find?",
+      "options": [
+        "Nobody because the words are reversed",
+        "Every pupil called Ama",
+        "Only pupils without middle names",
+        "Ama Serwaa Birikran"
+      ],
+      "answer": 3,
+      "why": "Every query word appears in the name regardless of order.",
+      "wrong": {
+        "0": "Word order does not matter.",
+        "1": "Both words must match.",
+        "2": "Middle names are included in the search."
+      }
+    },
+    {
+      "id": "q8",
+      "prompt": "What should an empty search show?",
+      "options": [
+        "An unlabelled blank area",
+        "The complete roster without explanation",
+        "No students match, with a link to clear filters",
+        "A server error"
+      ],
+      "answer": 2,
+      "why": "It explains the result and gives a way to recover.",
+      "wrong": {
+        "0": "A blank area gives no feedback.",
+        "1": "Ignoring the query is misleading.",
+        "3": "The query succeeded."
+      }
+    }
+  ]
+}
