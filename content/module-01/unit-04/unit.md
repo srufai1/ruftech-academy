@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m1-u4
 title: "Git: a history you can trust"
 module: 1

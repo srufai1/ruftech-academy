@@ -10,14 +10,14 @@ adds: "And `git add notes/meeting.md` does nothing useful. Git says the path is 
 
 ## Start
 
-The lab from project 1.4 built this repository too. If you have not run it yet:
+Start a separate copy for this debugging lab:
 
 ```bash
-npx academy init m1-p4
+npx academy init m1-p4-debug
 ```
 
 ```bash
-cd ~/academy-labs/m1-p4/timetable
+cd ~/academy-labs/m1-p4-debug/timetable
 ```
 
 Set your name and email for this repository, as in the lab. Then do what she did:
@@ -50,8 +50,6 @@ Do not use `git add -f`, `git reset --hard` or `git branch -D`. Forcing hides th
 - The `.gitignore` change is committed.
 - Nothing was force-added, reset or deleted.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it yet. Compare your `diagnosis.md`
-with the five headings above, and ask yourself: did I write the cause **before** I changed
-anything?
+From `~/academy-labs/m1-p4-debug/timetable`, run `npx academy check m1-p4-debug`. Review your diagnosis separately. What observation ruled out your first guess?

@@ -61,6 +61,18 @@
       "unit": "m1-u4"
     },
     {
+      "id": "m1-p4-debug",
+      "version": "1.0.0",
+      "sha256": "0a24cd2cbe830b28ec8b0a9eff11057f4489c73ede79dd05bae9bd8596419796",
+      "unit": "m1-u4"
+    },
+    {
+      "id": "m1-p4-own",
+      "version": "1.0.0",
+      "sha256": "306e02c270eb778f8823851b9925ef4c34ffbc137d88c65668bf63875b1332ef",
+      "unit": "m1-u4"
+    },
+    {
       "id": "m1-p5",
       "version": "1.0.1",
       "sha256": "5adc33fb325338139ba311251dd97013648e8d7351f412e9104b997792218c9a",

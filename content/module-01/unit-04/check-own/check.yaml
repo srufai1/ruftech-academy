@@ -1,0 +1,21 @@
+id: m1-p4-own
+title: Own build · A project repository
+version: 1.0.0
+unit: m1-u4
+requires:
+- wsl
+pass: all-required
+steps:
+- id: repository
+  kind: tests
+  title: The branch, tracked work and ignore rules match the project
+  required: true
+  files:
+  - tests/repository.test.mjs
+- id: history
+  kind: doc
+  title: A graph and explanations of the commits
+  required: true
+  expect:
+    path: notes/unit-1-4.md
+    min_words: 15

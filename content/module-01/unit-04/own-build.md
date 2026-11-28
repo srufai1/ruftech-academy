@@ -19,10 +19,9 @@ Work in `~/projects/school-system`.
 6. `notes/unit-1-4.md` holds the graph (`git log --oneline --graph`), with one sentence per
    commit saying why it is a separate commit.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the six requirements one by one and run a
-command that proves each. For requirement 2, `git check-ignore -v` is your friend.
+From `~/projects/school-system`, run `npx academy check m1-p4-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

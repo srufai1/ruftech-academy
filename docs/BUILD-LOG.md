@@ -101,3 +101,7 @@ The checker reruns both address reports, including the spaced filename. The own-
 ## T28 · Unit 1.3 · Debugging and own-build checks
 
 The checker starts a disposable local app and verifies its stop script twice. The port checker identifies a live listener and reports the freed port. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.
+
+## T28 · Unit 1.4 · Debugging and own-build checks
+
+The checker reads the recovered timetable and tracked meeting notes. The own-build suite verifies ignored paths, committed scripts and the merged Git guide. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.

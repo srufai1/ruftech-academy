@@ -315,7 +315,7 @@
       "position": 4,
       "title": "Git: a history you can trust",
       "guidance": "guided",
-      "content_hash": "caf14cdb2bb3a20719aeda0825b6adeef46dc4d2096b47973924e05846f65991"
+      "content_hash": "4622b36926d61c2387d475cf3f583c6927cfa0d50535dc4f85f81f50ceab5063"
     },
     {
       "slug": "m1-u4-quiz",
@@ -333,7 +333,25 @@
       "position": 2,
       "title": "Git rescue",
       "guidance": "guided",
-      "content_hash": "f6b994f5e2086577b669afe2f27fd2dcffd41eda6553ed37937afe40f03aeb80"
+      "content_hash": "52e130b9fc5fffde0972c94b75fa26474971c21029144d7247a13aa5a0c1a6d4"
+    },
+    {
+      "slug": "m1-p4-debug",
+      "kind": "check",
+      "parent_slug": "m1-p4",
+      "position": 1,
+      "title": "Debugging lab · Recover the timetable",
+      "guidance": "guided",
+      "content_hash": "0a24cd2cbe830b28ec8b0a9eff11057f4489c73ede79dd05bae9bd8596419796"
+    },
+    {
+      "slug": "m1-p4-own",
+      "kind": "check",
+      "parent_slug": "m1-p4",
+      "position": 2,
+      "title": "Own build · A project repository",
+      "guidance": "guided",
+      "content_hash": "306e02c270eb778f8823851b9925ef4c34ffbc137d88c65668bf63875b1332ef"
     },
     {
       "slug": "m1-u5",
