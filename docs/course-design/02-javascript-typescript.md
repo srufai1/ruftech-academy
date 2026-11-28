@@ -257,7 +257,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with lining up runners who share a place; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- Arrays — [Reading an array by index](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#access_an_array_item_by_its_index) (read · 96 words · about 1 min)
+- Objects — [Reading object properties](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects#accessing_properties) (read · 475 words · about 3 min)
+- References — [How far a shallow copy goes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax#copying_an_array) (read · 131 words · about 1 min)
+- Loops — [Visiting each array item](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of#iterating_over_an_array) (read · 21 words · about 1 min)
+- Sorting — [Sorting records using a comparison](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#sorting_array_of_objects) (read · 98 words · about 1 min)
+- Ranking — [Why tied ranks leave a gap](https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql?view=sql-server-ver17#remarks) (read · 105 words · about 1 min)
+- Dense ranking, and why not — [Why dense ranks leave no gap](https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql?view=sql-server-ver17#remarks) (read · 149 words · about 1 min)
+- Keeping the order — [Transforming rows with map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map#using_map_to_reformat_objects_in_an_array) (read · 73 words · about 1 min)
+- Decimals — [Precision and equality](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON#testing_equality) (read · 449 words · about 3 min)
+- Missing values — [Giving a missing value a default](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing#assigning_a_default_value_to_a_variable) (read · 185 words · about 1 min)
+- In GPIS — [Filtering records in an array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter#filtering_invalid_objects_from_an_array_of_objects) (read · 98 words · about 1 min)
 
 
 | § | Section | Key ideas |

@@ -40,3 +40,11 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. `list.sort()` on the caller's array → the screen's order changes too → sort a copy.
+2. Default `sort()` on numbers → 100 comes before 9 → always pass a compare function.
+3. Position = index + 1 after sorting → tied pupils get different positions → count the
+   higher totals.
+4. Treating `null` as 0 → a pupil who missed a subject "scored nothing" → skip it in the sum.
+5. Ranking two classes in one call → positions mean nothing → one class per call.

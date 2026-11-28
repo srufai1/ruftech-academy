@@ -1,12 +1,12 @@
-// D-02: standard competition ranking, positions returned in the input's order.
+// Ties share a position (GPIS decision D-02). standard competition ranking, positions returned in the input's order.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadLib } from "./load.mjs";
 
 const { competitionRanks } = await loadLib("ranking");
 
-test("D-02: 90, 90, 80 gives 1, 1, 3", () => assert.deepEqual(competitionRanks([90, 90, 80]), [1, 1, 3]));
-test("D-02: 75, 70, 70, 65 gives 1, 2, 2, 4", () => assert.deepEqual(competitionRanks([75, 70, 70, 65]), [1, 2, 2, 4]));
+test("Ties share a position (GPIS decision D-02). 90, 90, 80 gives 1, 1, 3", () => assert.deepEqual(competitionRanks([90, 90, 80]), [1, 1, 3]));
+test("Ties share a position (GPIS decision D-02). 75, 70, 70, 65 gives 1, 2, 2, 4", () => assert.deepEqual(competitionRanks([75, 70, 70, 65]), [1, 2, 2, 4]));
 test("an empty class gives no positions", () => assert.deepEqual(competitionRanks([]), []));
 test("one student is 1st", () => assert.deepEqual(competitionRanks([42]), [1]));
 test("five equal totals all share 1st", () => assert.deepEqual(competitionRanks([70, 70, 70, 70, 70]), [1, 1, 1, 1, 1]));

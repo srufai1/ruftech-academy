@@ -1,10 +1,10 @@
 # Own build — A league table
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. `src/lib/league.mjs` exports `leagueTable(results)`. `results` is a list of
    `{ home, away, homeGoals, awayGoals }`. The output has one row per team: played, won,

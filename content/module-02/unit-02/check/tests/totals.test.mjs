@@ -1,4 +1,4 @@
-// Q-07: a missing subject (null) adds nothing; the total is rounded to two decimals.
+// GPIS decision D-10: a missing subject (null) adds nothing; the total is rounded to two decimals.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadLib } from "./load.mjs";

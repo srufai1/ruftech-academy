@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "q1",
-      "prompt": "GPIS D-02: totals 75, 70, 70, 65. What are the positions?",
+      "prompt": "GPIS Ties share a position (GPIS decision D-02). totals 75, 70, 70, 65. What are the positions?",
       "options": ["1, 2, 2, 3", "1, 2, 2, 4", "1, 2, 3, 4", "1, 3, 3, 4"],
       "answer": 1,
       "why": "65 has three pupils ahead of it, so it is 4th. The tie shares 2nd.",
@@ -17,7 +17,7 @@
     },
     {
       "id": "q2",
-      "prompt": "GPIS D-02: totals 88, 88, 88, 60. What is the position of 60?",
+      "prompt": "GPIS Ties share a position (GPIS decision D-02). totals 88, 88, 88, 60. What is the position of 60?",
       "options": ["2nd", "3rd", "1st", "4th"],
       "answer": 3,
       "why": "Three pupils have a higher total: 1 + 3 = 4th.",
@@ -53,14 +53,14 @@
     },
     {
       "id": "q5",
-      "prompt": "GPIS Q-07: subjects [80, null, 70]. Which total is used for ranking?",
+      "prompt": "GPIS GPIS decision D-10: subjects [80, null, 70]. Which total is used for ranking?",
       "options": ["75", "0", "The student is not ranked", "150"],
       "answer": 3,
       "why": "A missing subject adds nothing, and the student still gets a position.",
       "wrong": {
         "0": "That is an average. The rule ranks on the total.",
         "1": "A blank does not poison the total.",
-        "2": "Q-07 says the student still receives a position."
+        "2": "GPIS decision D-10 says the student still receives a position."
       }
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "id": "q8",
-      "prompt": "GPIS D-04: a withdrawn pupil has the highest total in the class data. What is the position of the best active pupil?",
+      "prompt": "GPIS Only active pupils enter the ranking pool (GPIS decision D-04). a withdrawn pupil has the highest total in the class data. What is the position of the best active pupil?",
       "options": [
         "2nd",
         "No position until the withdrawn pupil is deleted",

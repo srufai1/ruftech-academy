@@ -4,7 +4,7 @@ title: Arrays, objects and sorting
 module: 2
 position: 2
 guidance: guided
-minutes: 1020
+minutes: { min: 810, max: 1230 }
 project: m2-p2
 gpis_part: "Class positions on the report card: standard competition ranking (D-02, D-03)"
 requires: [wsl, node, git]

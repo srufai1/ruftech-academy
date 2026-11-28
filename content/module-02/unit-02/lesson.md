@@ -1,21 +1,38 @@
 # Arrays, objects and sorting
 
-This lesson has two parts. Part A is about lists and the things in them. Part B turns a list
-of totals into class positions.
+## 1. Arrays
 
-## Part A
+**In simple words**
 
-## A1. Arrays
+A row of lockers has a fixed order. You can point to the first locker or the third. Swapping their contents changes which item you find in each place.
 
-An **array** is a list: `const totals = [90, 90, 80];`
+**The technical way**
+
+An [array](/glossary#array) is a list: `const totals = [90, 90, 80];`
 
 - The first item is `totals[0]`; the index starts at 0. `totals.length` is 3.
 - `totals.push(70)` adds at the end. `totals.at(-1)` reads the last item.
 - `totals[10]` past the end gives `undefined`, not an error. Watch for it.
 
-## A2. Objects
+**See it**
 
-An **object** groups named values: `const pupil = { id: "s1", total: 150 };`
+```js
+const rows = ["Ama", "Yaw"]; console.log(rows[0]);
+```
+
+**Learn more (free)**
+
+[Reading an array by index](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#access_an_array_item_by_its_index) (read · 96 words · about 1 min)
+
+## 2. Objects
+
+**In simple words**
+
+An index card has a box for a name and a box for a phone number. Read the label before copying a value. The labels still tell you what each value means if someone rearranges the boxes.
+
+**The technical way**
+
+An [object](/glossary#object) groups named values: `const pupil = { id: "s1", total: 150 };`
 
 - `pupil.total` reads a property.
 - **Destructuring** takes properties out: `const { id, total } = pupil;`
@@ -24,7 +41,23 @@ An **object** groups named values: `const pupil = { id: "s1", total: 150 };`
 
 A class is an array of objects: `[{ id: "s1", total: 150 }, { id: "s2", total: 130 }]`.
 
-## A3. References
+**See it**
+
+```js
+const row = { name: "Ama", marks: 80 }; console.log(row.marks);
+```
+
+**Learn more (free)**
+
+[Reading object properties](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects#accessing_properties) (read · 475 words · about 3 min)
+
+## 3. References
+
+**In simple words**
+
+Two pupils may point at the same classroom chart. If one changes the chart, both see the change. A separate photocopy lets one pupil rearrange the rows for practice.
+
+**The technical way**
 
 ```js
 const a = [3, 1];
@@ -37,7 +70,23 @@ a[0];             // 1 — a changed too
 something safely, copy it first: `[...a]`, or use `a.toSorted(…)`, which returns a sorted
 copy.
 
-## A4. Loops
+**See it**
+
+```js
+const original = [2, 1]; const copy = [...original]; copy.reverse();
+```
+
+**Learn more (free)**
+
+[How far a shallow copy goes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax#copying_an_array) (read · 131 words · about 1 min)
+
+## 4. Loops
+
+**In simple words**
+
+A clerk walks along a shelf and counts every blue folder. Each folder gets one visit. The clerk stops after the last folder.
+
+**The technical way**
 
 | Tool | Gives | Example |
 | :--- | :--- | :--- |
@@ -48,7 +97,23 @@ copy.
 
 Choose the one that says what you mean. A `for…of` loop is always fine.
 
-## A5. Sorting
+**See it**
+
+```js
+for (const mark of [70, 80]) console.log(mark);
+```
+
+**Learn more (free)**
+
+[Visiting each array item](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of#iterating_over_an_array) (read · 21 words · about 1 min)
+
+## 5. Sorting
+
+**In simple words**
+
+Ordering house numbers as printed words can put 100 before 9. Ordering the numbers by size gives a different street list. Decide which order you need before arranging them.
+
+**The technical way**
 
 `list.sort(compare)` sorts **in place**: it changes `list`. The compare function gets two
 items and returns a negative number (a first), positive (b first) or 0 (keep their order):
@@ -62,13 +127,25 @@ Without a compare function, `sort()` compares **as text**: `[10, 9, 100].sort()`
 
 Sorting is **stable**: two equal items keep the order they had.
 
-Stop here. Do steps 1–4 of the guided example. Then read Part B.
+**See it**
 
-## Part B
+```js
+console.log([10, 9, 100].toSorted((a, b) => a - b));
+```
 
-## B1. Ranking
+**Learn more (free)**
 
-D-02: standard competition ranking. **My position = 1 + the number of pupils with a strictly
+[Sorting records using a comparison](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#sorting_array_of_objects) (read · 98 words · about 1 min)
+
+## 6. Ranking
+
+**In simple words**
+
+Two runners cross the line together before a third runner. Call both winners first. The last runner still has two people ahead and takes third.
+
+**The technical way**
+
+Ties share a position (GPIS decision D-02). standard competition ranking. **My position = 1 + the number of pupils with a strictly
 higher total.** Pupils with equal totals share a position, and the next position jumps.
 
 ```text
@@ -81,46 +158,122 @@ higher total.** Pupils with equal totals share a position, and the next position
   64       64          5                   3
 ```
 
-## B2. Dense ranking, and why not
+**See it**
+
+```text
+90, 90, 80 → 1st, 1st, 3rd (GPIS decision D-02)
+```
+
+**Learn more (free)**
+
+[Why tied ranks leave a gap](https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql?view=sql-server-ver17#remarks) (read · 105 words · about 1 min)
+
+## 7. Dense ranking, and why not
+
+**In simple words**
+
+A paint box has three red pencils and one blue pencil. Counting colours gives blue the second colour label. Counting individual pencils puts blue after three reds. The two counts answer different questions.
+
+**The technical way**
 
 Dense ranking gives 1, 1, 1, 2, 3, 3. It hides how many pupils are ahead: "2nd" would mean
 three pupils beat you. D-02 says it is wrong for GPIS.
 
-## B3. Keeping the order
+**See it**
+
+```text
+Distinct totals: 90, 80. Dense labels: 1, 1, 2.
+```
+
+**Learn more (free)**
+
+[Why dense ranks leave no gap](https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql?view=sql-server-ver17#remarks) (read · 149 words · about 1 min)
+
+## 8. Keeping the order
+
+**In simple words**
+
+A teacher gathers exercise books in seating order. She works out the scores on a separate sheet. Handing the books back in their original order keeps each score with the right pupil.
+
+**The technical way**
 
 A function that ranks must return the positions **in the order it was given**, so the caller
 can match row 3 to pupil 3. Two ways: count higher totals for each pupil in place, or rank a
 sorted **copy** and write each position back by its original index. Never sort the caller's
 array.
 
-## B4. Decimals
+**See it**
+
+```js
+console.log([3, 1].map(n => n * 2));
+```
+
+**Learn more (free)**
+
+[Transforming rows with map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map#using_map_to_reformat_objects_in_an_array) (read · 73 words · about 1 min)
+
+## 9. Decimals
+
+**In simple words**
+
+A ruler divided into thirds cannot mark every quarter exactly. A tiny gap can appear even when the arithmetic on paper looks tidy. Agree where to round before comparing totals.
+
+**The technical way**
 
 `0.1 + 0.2` is `0.30000000000000004`. Computers store most decimals almost, not exactly.
 Round a total to two places: `Math.round(x * 100) / 100`. Two totals that should be equal are
 then equal, and tie as they should.
 
-## B5. Missing values
+**See it**
 
-A pupil who missed a subject has `null` for it. Q-07: the missing subject adds **nothing**,
+```js
+console.log(Math.round((0.1 + 0.2) * 100) / 100);
+```
+
+**Learn more (free)**
+
+[Precision and equality](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON#testing_equality) (read · 449 words · about 3 min)
+
+## 10. Missing values
+
+**In simple words**
+
+A register can hold a written zero or an empty box. A written zero says a count was made. The empty box says the clerk still lacks a value.
+
+**The technical way**
+
+A pupil who missed a subject has `null` for it. GPIS decision D-10: the missing subject adds **nothing**,
 and the pupil still gets a position. `null` is not 0 — 0 means "scored nothing" — and it does
 not remove the pupil.
 
-## B6. In GPIS
+**See it**
 
-D-03: ranking is on total score, inside **one** class, never across classes. D-04: only
+```js
+console.log([70, null].filter(mark => mark !== null));
+```
+
+**Learn more (free)**
+
+[Giving a missing value a default](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing#assigning_a_default_value_to_a_variable) (read · 185 words · about 1 min)
+
+## 11. In GPIS
+
+**In simple words**
+
+A race official checks the list of entrants before handing out places. Someone who left before the race must not move a runner down a place. Decide who belongs in this race before comparing times.
+
+**The technical way**
+
+Rank within one class (GPIS decision D-03). ranking is on total score, inside **one** class, never across classes. Only active pupils enter the ranking pool (GPIS decision D-04). only
 pupils with an open membership **and** `status = 'active'` are ranked. A withdrawn pupil
 must not move anyone's position. The position word ("1st", "22nd") is made in one place.
 
-## Common mistakes
+**See it**
 
-1. `list.sort()` on the caller's array → the screen's order changes too → sort a copy.
-2. Default `sort()` on numbers → 100 comes before 9 → always pass a compare function.
-3. Position = index + 1 after sorting → tied pupils get different positions → count the
-   higher totals.
-4. Treating `null` as 0 → a pupil who missed a subject "scored nothing" → skip it in the sum.
-5. Ranking two classes in one call → positions mean nothing → one class per call.
+```text
+Active: 70, 60. Withdrawn: 90. Active positions: 1, 2 (GPIS decision D-04).
+```
 
-## Words to remember
+**Learn more (free)**
 
-array · index · object · property · destructuring · spread · reference · copy · `map` ·
-`filter` · `reduce` · compare function · stable sort · competition ranking · dense ranking
+[Filtering records in an array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter#filtering_invalid_objects_from_an_array_of_objects) (read · 98 words · about 1 min)

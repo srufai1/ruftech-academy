@@ -1,4 +1,4 @@
-// rankClass: D-02 positions, Q-07 missing subjects, D-04 active students only, input order kept.
+// rankClass: D-02 positions, GPIS decision D-10 missing subjects, D-04 active students only, input order kept.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadLib } from "./load.mjs";
@@ -23,6 +23,6 @@ const rows = (list) => rankClass(list).map(({ id, total, position, ordinal }) =>
 test("active students only, ties shared, a missing subject adds nothing, input order kept", () => {
   assert.deepEqual(rows(CLASS), EXPECTED);
 });
-test("D-04: a withdrawn student moves nobody's position", () => {
+test("Only active pupils enter the ranking pool (GPIS decision D-04). a withdrawn student moves nobody's position", () => {
   assert.deepEqual(rows(CLASS.filter((s) => s.id !== "s2")), EXPECTED);
 });

@@ -35,6 +35,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["function", "Function", "A named job you can ask for again.", "A function accepts arguments and may return a value."],
     ["argument", "Argument", "A value handed to a job.", "An argument is a value supplied when calling a function."],
   ] },
+  { unit: "Unit 2.2 · Arrays, objects and sorting", terms: [
+    ["array", "Array", "An ordered row of values.", "A JavaScript array is an indexed collection whose first index is zero."],
+    ["object", "Object", "A card with named fields.", "A JavaScript object associates property names or symbols with values."],
+  ] },
 ];
 
 export default function GlossaryPage() {

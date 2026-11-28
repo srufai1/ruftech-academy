@@ -44,7 +44,7 @@ node -e 'import("./src/race.mjs").then(({ RUNNERS }) => console.log(RUNNERS.filt
 ```
 
 Expected: `3`. Here a runner without a time is left out. **In the lab it is the other way**:
-a pupil with a missing subject is still ranked (Q-07).
+a pupil with a missing subject is still ranked (GPIS decision D-10).
 
 ## Step 3 — Sort a copy
 
@@ -68,7 +68,6 @@ node -e 'console.log([10, 9, 100].sort())'
 
 Expected: `[ 10, 100, 9 ]`. Without a compare function, numbers are sorted as text.
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 5 — Dense ranks, test first
 
