@@ -15,9 +15,12 @@ const unit = join(root, "module-01/unit-01");
 const read = file => readFileSync(file, "utf8");
 try {
   cpSync(source, root, { recursive: true });
-  const original = buildContent(root);
   const metaPath = join(unit, "unit.md");
-  const originalMeta = read(metaPath);
+  // Establish the original single-check unit before exercising each declaration.
+  for (const kind of ["debug", "own"]) rmSync(join(unit, `check-${kind}`), { recursive: true, force: true });
+  const originalMeta = read(metaPath).replace(/^extra_checks:.*\n/m, "");
+  writeFileSync(metaPath, originalMeta);
+  const original = buildContent(root);
   const declare = kinds => writeFileSync(metaPath, originalMeta.replace("---", `---\nextra_checks: [${kinds}]`));
   for (const kind of ["own", "debug"]) {
     const folder = join(unit, `check-${kind}`);

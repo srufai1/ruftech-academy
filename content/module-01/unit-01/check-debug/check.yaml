@@ -1,0 +1,51 @@
+id: m1-p1-debug
+title: Debugging lab · It worked yesterday
+version: 1.0.0
+unit: m1-u1
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m1-p1-debug/office
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: office
+  kind: files
+  title: The office note and original report contents are intact
+  required: true
+  expect:
+  - path: office.txt
+    type: file
+    sha256_of: fixtures/office.txt
+  - path: reports/term-2/report.txt
+    type: file
+    mode: '600'
+  - path: current
+    type: symlink
+    target: reports/term-2
+    resolves: true
+- id: read-report
+  kind: tests
+  title: The clerk can read the report
+  required: true
+  run:
+    command: cat current/report.txt
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+    expect_stdout: 'Term report ready
+
+      '

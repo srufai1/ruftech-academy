@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m1-u1
 title: The terminal and the filesystem
 module: 1

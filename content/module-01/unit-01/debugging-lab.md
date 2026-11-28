@@ -44,8 +44,7 @@ it as a new problem: observe again.
 npx academy check m1-p1-debug
 ```
 
-The checker confirms that `cat current/report.txt` works, that nothing else in the folder
-changed, and that `diagnosis.md` has the five headings.
+The checker confirms that `cat current/report.txt` works, that the report has private read and write permissions (600), that the office note is intact, and that `diagnosis.md` has the five headings.
 
 ## The habit to keep
 

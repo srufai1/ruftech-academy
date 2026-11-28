@@ -7,6 +7,18 @@
       "unit": "m1-u1"
     },
     {
+      "id": "m1-p1-debug",
+      "version": "1.0.0",
+      "sha256": "0232a9d6e8b9ff3dfeb5d627f3e1c5fe3fbc21d609d91b5e639a866346fbefe4",
+      "unit": "m1-u1"
+    },
+    {
+      "id": "m1-p1-own",
+      "version": "1.0.0",
+      "sha256": "fc13b5f8ef35d3e47ee0c506679afaa150f172e32b69225727e28bb918d34e8d",
+      "unit": "m1-u1"
+    },
+    {
       "id": "m1-p2",
       "version": "1.0.0",
       "sha256": "116cd56c3044fb116c8cdb75230bf46f6f744a91b081871eafbbdd8cc07e59d4",

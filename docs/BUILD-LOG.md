@@ -89,3 +89,7 @@ Seven of ten main-check steps failed on the seed. All ten passed after three fai
 The milestone names both implementation files and checks that the completed plan precedes their first changes. Eleven of thirteen checks failed on the inherited project. All thirteen passed on the solved copy. The worked example reproduced the invalid status, mixed-up IDs and unused TypeScript expectation before the final typecheck and tests passed.
 
 The twelve revised units cover 121 lesson sections. Their designs record section readings, word counts and estimated reading times. The glossary page and lesson links share 105 terms. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and task browser suites passed. The outstanding WSL walkthrough and fresh-state acceptance question are in OWNER-QUESTIONS.md. Unit 2.5 is commit cb57590. Next is T28.
+
+## T28 · Unit 1.1 · File repairs and a project folder
+
+The debugging and own-build checks use independent IDs. All three debugging steps and all five own-build steps failed on the start states and passed on the solved copies. The named-check regression suite builds its own single-check baseline. Content generation wrote 14 checks. Lint, typecheck and build succeeded and all 27 offline suites passed. The preceding unit 2.6 commit is 56fc624.

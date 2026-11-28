@@ -1,0 +1,70 @@
+id: m1-p1-own
+title: Own build · A home for your work
+version: 1.0.0
+unit: m1-u1
+requires:
+- wsl
+pass: all-required
+steps:
+- id: tree
+  kind: files
+  title: Project folders and script permissions
+  required: true
+  expect:
+  - path: docs
+    type: directory
+  - path: scripts
+    type: directory
+  - path: notes
+    type: directory
+    mode: '700'
+  - path: scripts/hello.sh
+    type: file
+    mode_any_of:
+    - '700'
+    - '701'
+    - '704'
+    - '705'
+    - '710'
+    - '711'
+    - '714'
+    - '715'
+    - '740'
+    - '741'
+    - '744'
+    - '745'
+    - '750'
+    - '751'
+    - '754'
+    - '755'
+- id: ready
+  kind: tests
+  title: The executable prints ready
+  required: true
+  run:
+    command: ./scripts/hello.sh
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+    expect_stdout: 'ready
+
+      '
+- id: notes
+  kind: doc
+  title: The command notes have examples
+  required: true
+  expect:
+    path: docs/commands.md
+    min_words: 20
+- id: commands
+  kind: tests
+  title: The notes cover ten different commands
+  required: true
+  files:
+  - tests/commands.test.mjs
+- id: shortcut
+  kind: tests
+  title: The shortcut leads back to this project
+  required: true
+  files:
+  - tests/shortcut.test.mjs

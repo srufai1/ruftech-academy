@@ -180,7 +180,7 @@
       "position": 1,
       "title": "The terminal and the filesystem",
       "guidance": "guided",
-      "content_hash": "fd2d0cac9b0b3419a5dd9f1cc658afd32e586227f0633fe97a73928a0553ab6d"
+      "content_hash": "7877bd9e1a3756b93e8ae3efdfcb5047a6495cd20784d95b52549d9a73e40e9c"
     },
     {
       "slug": "m1-u1-quiz",
@@ -198,7 +198,25 @@
       "position": 2,
       "title": "Find your way",
       "guidance": "guided",
-      "content_hash": "c99ffd9c1474e3083832ef6b973435b70675cfd27f1fbe2c80af177664529d97"
+      "content_hash": "54ec11018838f82f6cd61041830e4e62902124797e5f4547516aa8b34ee1dd6f"
+    },
+    {
+      "slug": "m1-p1-debug",
+      "kind": "check",
+      "parent_slug": "m1-p1",
+      "position": 1,
+      "title": "Debugging lab · It worked yesterday",
+      "guidance": "guided",
+      "content_hash": "0232a9d6e8b9ff3dfeb5d627f3e1c5fe3fbc21d609d91b5e639a866346fbefe4"
+    },
+    {
+      "slug": "m1-p1-own",
+      "kind": "check",
+      "parent_slug": "m1-p1",
+      "position": 2,
+      "title": "Own build · A home for your work",
+      "guidance": "guided",
+      "content_hash": "fc13b5f8ef35d3e47ee0c506679afaa150f172e32b69225727e28bb918d34e8d"
     },
     {
       "slug": "m1-u2",
