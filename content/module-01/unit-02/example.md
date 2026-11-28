@@ -109,8 +109,6 @@ Expected:
 `-k1,1nr` sorts by the count as a number, biggest first. `-k2,2` puts equal counts in address
 order.
 
-Stop here if you are between Part A and Part B of the lesson.
-
 ## Step 6 — Save it as a script
 
 ```bash

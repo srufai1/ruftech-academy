@@ -1,8 +1,8 @@
 # Own build — Top pages
 
-No steps and no hints this time. Build it your way, then compare.
+Build a report that measures which pages people visit most. Use the steps below to test the result.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
 ## Requirements
 

@@ -90,7 +90,18 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with sorting attendance slips into piles; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.gnu.org/software/bash/manual/bash.html) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each section with its reading:
+
+- One job per command — [How a pipe carries data](https://man7.org/linux/man-pages/man7/pipe.7.html#DESCRIPTION) (read · 1833 words · about 10 min)
+- Looking inside a file — [Reading the first lines](https://man7.org/linux/man-pages/man1/head.1.html#DESCRIPTION) (read · 183 words · about 1 min)
+- Choosing lines — [Choosing matching lines](https://man7.org/linux/man-pages/man1/grep.1.html#DESCRIPTION) (read · 82 words · about 1 min)
+- Choosing columns — [Selecting fields with cut](https://man7.org/linux/man-pages/man1/cut.1.html#DESCRIPTION) (read · 263 words · about 2 min)
+- Counting and ranking — [Counting neighbouring duplicates](https://man7.org/linux/man-pages/man1/uniq.1.html#DESCRIPTION) (read · 202 words · about 2 min)
+- A script is a saved pipeline — [How Bash runs a script](https://man7.org/linux/man-pages/man1/bash.1.html#INVOCATION) (read · 754 words · about 4 min)
+- Arguments and quoting — [Shell quoting rules](https://man7.org/linux/man-pages/man1/bash.1.html#QUOTING) (read · 625 words · about 4 min)
+- Exit codes — [Shell exit status](https://man7.org/linux/man-pages/man1/bash.1.html#EXIT_STATUS) (read · 252 words · about 2 min)
+- Tests for a script — [Comparing expected and actual output](https://man7.org/linux/man-pages/man1/diff.1.html#DESCRIPTION) (read · 659 words · about 4 min)
+- In GPIS — [How GitHub Actions interprets exit codes](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes#about-exit-codes) (read · 79 words · about 1 min)
 
 
 | § | Section | Key ideas |

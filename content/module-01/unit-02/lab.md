@@ -1,12 +1,16 @@
 # Lab — Project 1.2: Log report
 
-**Level:** guided. **Checker:** `m1-p2`. **Time:** about 255 minutes.
+**Level:** guided. **Time:** about 255 minutes.
+
+## What you are building and why
 
 The school's web server kept a log for one morning, 14 December 2026. The head of ICT wants
 to know which requests failed most. Write a script that answers, and that another program can
 trust.
 
 ## Start
+
+The checker uses `m1-p2` as the code for Project 1.2 · Log report.
 
 ```bash
 npx academy init m1-p2
@@ -61,28 +65,56 @@ For `term 1 access.log` the output is `3 404 /favicon.ico`, then `1 401 /login`.
 ## Steps (guided)
 
 1. Read `README.txt`. Then look at the first five lines of `access.log` with `head`.
+
+   **Hint.** Trace one row from the address to the status.
+
 2. On the command line, print only the failure lines.
+
+   **Hint.** In awk, $9 holds the status.
+
 3. Print only the status and the path of those lines.
+
+   **Hint.** The requested path is in column 7.
+
 4. Count each status-and-path pair, and rank them.
+
+   **Hint.** Group identical pairs before counting them.
+
 5. Keep the first five.
+
+   **Hint.** Read the help for head.
+
 6. Make each line exactly `COUNT STATUS PATH`, with one space between the parts.
+
+   **Hint.** Print each field with awk to remove alignment spaces.
+
 7. Save the pipeline as `report.sh`, with the shebang and `set -euo pipefail`. Make it
    executable.
+
+   **Hint.** Use chmod u+x on your script.
+
 8. Replace the file name with `"$1"`.
+
+   **Hint.** Keep the quotes around the name.
+
 9. Add the two refusals: no argument (exit 1) and a file you cannot read (exit 2). Messages
    go to standard error.
+
+   **Hint.** Read the exit code before running another command.
+
 10. Add the `no failures` case.
+
+   **Hint.** An empty result needs its own message.
+
 11. Run the script yourself on all five inputs: `access.log`, `"term 1 access.log"`,
     `empty.log`, `no-failures.log` and a name that does not exist. Run it once with no
     argument. Check `echo $?` after each.
+
+   **Hint.** Keep one expected output for each case.
+
 12. Fill in `answers.md`.
 
-## Hints
-
-- **a.** `awk` can compare a column with a number. Look up `$9 >= 400`.
-- **b.** `uniq -c` puts spaces before the count. One more `awk` can print the three columns
-  cleanly.
-- **c.** To test "is the output empty?", look up `[ -z "…" ]`, or count lines with `grep -c`.
+   **Hint.** Use a real input when explaining each stage.
 
 ## Questions for `answers.md`
 
@@ -94,16 +126,16 @@ Use these three headings exactly. At least 20 words each, in your own words.
 ## How I tested the awkward cases
 ```
 
-## Check your work
-
-```bash
-npx academy check m1-p2
-```
-
-Fix what fails and run it again. Every run is recorded; a failed run costs nothing.
-
 ## Compare with GPIS
 
 In your read-only copy of GPIS, run `ls scripts/`. Open one script with `less`. Find the line
 where it exits when something is wrong. Write one sentence at the end of `answers.md`: which
 exit code does it use, and who reads that code?
+
+## How to check your work
+
+```bash
+npx academy check m1-p2
+```
+
+Fix what fails and run it again. Every run is recorded; a failed run costs nothing. A pass confirms the report, the original log and your explanation.

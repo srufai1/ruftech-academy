@@ -41,3 +41,10 @@ today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Trace a wrong report
+
+- A pair appears in two places. Inspect the order of the input to `uniq`.
+- A path with spaces gives a usage error. Count the arguments before the script reads them.
+- A count looks wrong after sorting. Read the column chosen by each sort key.
+- A caller sees success after an error. Inspect the exit code and the stream carrying the message.

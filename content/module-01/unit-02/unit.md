@@ -4,7 +4,7 @@ title: Text, pipes and small scripts
 module: 1
 position: 2
 guidance: guided
-minutes: 840
+minutes: { min: 660, max: 1020 }
 project: m1-p2
 gpis_part: The scripts folder of GPIS, and how a server log is read after a failed sign-in
 requires: [wsl]
@@ -25,5 +25,5 @@ file, and save the answer as a script that another program can trust.
 | 6 Own build | `own-build.md` | 150 min |
 | 7 Review and 8 Mastery check | `review.md` | 105 min |
 
-**Before you start:** unit 1.1 is done: you have `~/projects/gpis-rebuild` and the read-only
+**Before you start:** unit 1.1 is done: you have `~/projects/school-system` and the read-only
 copy `~/reference/gpis-school-system`.

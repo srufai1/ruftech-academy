@@ -9,3 +9,11 @@ Updated the guided repair steps and the learner’s project path. Added the firs
 The main check failed all ten steps on the fresh office and passed all ten after repair. The content build produced 46 items and 12 checks. At 360px, all nine lesson assertions and all sixteen project-page assertions passed.
 
 Commit title: `Content: unit 1.1 the terminal and the filesystem`. Lint, TypeScript and the production build succeeded. The build reported two filesystem-tracing warnings. The offline suite finished with 27 passed and 0 failed. The lesson, project and review browser suites finished with 3 passed and 0 failed. The legacy single-duration test now uses an explicit fixture, so that behaviour stays covered when a published unit adopts a range.
+
+## T34 · Unit 1.2 · Text, pipes and small scripts
+
+Revised ten lesson sections and paired each with its own reading in the design. The glossary now explains pipelines and exit codes. The guided example produced the expected twelve-line log, counts and exit codes.
+
+Eight of nine checks failed before writing the report script. All nine passed after repair. Changing the input log then failed just its integrity check. The open guide question records why integrity passes on a fresh seed.
+
+For `Content: unit 1.2 text, pipes and small scripts`, the content build, lint, typecheck and production build succeeded. The offline suite reported 27 passed, 0 failed. The lesson and project browser suites reported 2 passed, 0 failed. Unit 1.1 is commit `38af23a`.
