@@ -4,7 +4,7 @@ title: A project home
 module: 1
 position: 6
 guidance: guided
-minutes: 960
+minutes: { min: 780, max: 1140 }
 project: m1-p6
 gpis_part: "How the GPIS repository is set up: README, AGENTS.md rules, lint, scripts, .env.example"
 requires: [wsl, git, node]

@@ -27,6 +27,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["dns", "Dns", "A directory that looks up names.", "The Domain Name System publishes records for hostnames."],
     ["ttl", "Ttl", "How long a copy can be kept.", "A DNS record\u2019s time to live limits the time a resolver may cache it."],
   ] },
+  { unit: "Unit 1.6 · A project home", terms: [
+    ["module", "Module", "A part you can use in more than one place.", "A JavaScript module can export bindings for other modules to import."],
+    ["remote", "Remote", "A saved address for another copy.", "A Git remote names another repository for fetch and push operations."],
+  ] },
 ];
 
 export default function GlossaryPage() {

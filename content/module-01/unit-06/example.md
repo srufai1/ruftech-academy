@@ -147,7 +147,6 @@ Expected: `'closes' is assigned a value but never used  no-unused-vars`, then
 
 Fix the code: delete the line. Run lint again: no problems.
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 6 — A verify script, wrong and right
 
@@ -227,3 +226,55 @@ to do one more thing, your README is missing a step: go back, add it, commit.
 
 `npm init` · `npm pkg set` · `npm install --save-dev` · `npm run` · ESLint · `export` /
 `import` · `set -euo pipefail` · `git clone`
+
+## A filled plan for a different project
+
+A library helper wants a command that lists open loans. Compare these three short plans before writing your own project-home plans.
+
+**requirements.md**
+
+```markdown
+## Problem
+The helper cannot tell which books are still out.
+## Users
+The helper at the return desk.
+## Must have
+List each open loan by its book ID.
+## Not now
+Renewals and fines can wait.
+## How we will know it works
+Returning one book removes that loan from the list.
+```
+
+**spec.md**
+
+```markdown
+## Screens or commands
+Run a list command and a return command.
+## Data
+Each loan has a book ID and a return date, which starts empty.
+## Rules
+For this practice library, list a loan while its return date is empty.
+## Edge cases
+Two books may have the same title.
+## Tests I will write
+Return one of two books with the same title. The other loan must still appear.
+```
+
+**decisions.md**
+
+```markdown
+## D-1: Identify books
+Context: Two books can share a title.
+Options: Use the title or the printed book ID.
+Choice: Use the book ID.
+Why: The return desk can identify the exact copy.
+
+## D-2: Record a return
+Context: The helper may need to explain yesterday’s return.
+Options: Delete the loan or save its return date.
+Choice: Save the return date.
+Why: The list can hide closed loans while keeping the history.
+```
+
+These D-numbers belong to the practice library’s decision log. A GPIS school rule uses the number in GPIS’s own decision book.

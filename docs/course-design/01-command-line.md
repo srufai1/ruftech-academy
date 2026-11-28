@@ -903,7 +903,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with labels on the shelves of a shared cupboard; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.gnu.org/software/bash/manual/bash.html) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- What a repository must tell a stranger — [What a README should explain](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes#about-readmes) (read · 253 words · about 2 min)
+- Rules you write down — [Why keep contributor guidelines](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors#about-contributing-guidelines) (read · 226 words · about 2 min)
+- `package.json` — [Naming commands in package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#scripts) (read · 49 words · about 1 min)
+- Lint — [What an ESLint rule checks](https://eslint.org/docs/latest/use/core-concepts/#rules) (read · 214 words · about 2 min)
+- Modules — [Importing a named value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#named_imports) (read · 309 words · about 2 min)
+- One command to check everything — [Running project scripts](https://docs.npmjs.com/cli/v11/using-npm/scripts#description) (read · 68 words · about 1 min)
+- Why exit codes matter again — [How npm handles a failing script](https://docs.npmjs.com/cli/v11/using-npm/scripts#exiting) (read · 77 words · about 1 min)
+- Environment files — [The format of an environment file](https://nodejs.org/api/environment_variables.html#env-files) (read · 533 words · about 3 min)
+- A remote — [Reading and updating a remote](https://git-scm.com/docs/git-remote#_examples) (read · 124 words · about 1 min)
+- In GPIS — [Checking with a shared ESLint configuration](https://eslint.org/docs/latest/use/core-concepts/#configuration-files) (read · 52 words · about 1 min)
+- Planning a project — [Breaking a project into testable pieces](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects#break-down-large-issues-into-smaller-issues) (read · 171 words · about 1 min)
 
 
 | § | Section | Key ideas |

@@ -41,3 +41,13 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. Committing `node_modules/` → thousands of files in history → ignore it before the first
+   `npm install`.
+2. Turning off a lint rule to get green → the mistake stays → fix the code.
+3. `verify.sh` joined with `;` → a failure in the middle is hidden → `set -e` or `&&`.
+4. The school name typed in three files → one is forgotten when it changes → one config
+   module.
+5. A README written once and never followed → the steps are wrong → follow it in a fresh
+   clone.

@@ -1,12 +1,12 @@
 # Own build — Publish and one helper
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
-1. A **private** GitHub repository `gpis-rebuild` exists, and `main` is pushed: `git status`
+1. A **private** GitHub repository `school-system` exists, and `main` is pushed: `git status`
    says "up to date with 'origin/main'".
 2. **Before** the push you ran `git log -p | grep -n "sb_secret\|PASSWORD\|TOKEN"` and wrote
    the result in `notes/unit-1-6.md`.

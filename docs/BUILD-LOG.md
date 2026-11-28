@@ -39,3 +39,11 @@ Revised eleven sections and replaced the design’s general reading with links f
 The fresh check failed nine of ten steps. Its privacy check had nothing to reject. All ten passed with a completed journey and real DNS, certificate and HTTP evidence. The public page returned HTTP 200. This environment uses a proxy. Direct TLS did not return a certificate, the proxy presented its own certificate, and the invalid hostname produced a proxy refusal instead of the direct DNS error shown for learners.
 
 For `Content: unit 1.5 request journey`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both affected browser suites passed. Unit 1.4 is commit `2ee7a6e`.
+
+## T34 · Unit 1.6 · Project home
+
+Added eleven section readings, a filled library-project plan, and the four exact implementation paths to the milestone instructions. Main check 1.1.0 validates the three current documents and checks Git ancestry. It accepted a complete prior plan and rejected a simultaneous plan, a late completion, and a plan on a separate branch merged after implementation.
+
+On an empty main branch the main check failed fourteen steps, passed two starting-state checks and skipped lint. All seventeen passed in the completed repository. The tuck-shop example produced the expected failing lint and showed the difference between the two verify scripts. The clean clone printed `verify ok`.
+
+For `Content: unit 1.6 project home`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both browser suites passed. Unit 1.5 is commit `8125d97`. Module 1 verification used a Linux workspace. A native WSL walkthrough is still outstanding.

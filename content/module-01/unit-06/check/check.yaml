@@ -1,9 +1,9 @@
 # Check for project 1.6 "Project home".
 # Any change in this folder needs a new version (docs/checker.md).
-# A repo project: no lab folder. Run it inside ~/projects/gpis-rebuild.
+# A repo project: no lab folder. Run it inside ~/projects/school-system.
 id: m1-p6
 title: Project home
-version: 1.0.0
+version: 1.1.0
 unit: m1-u6
 requires: [wsl, git, node]
 
@@ -11,6 +11,38 @@ requires: [wsl, git, node]
 pass: all-required
 
 steps:
+  - id: plan-requirements
+    kind: doc
+    title: The milestone requirements document is present
+    required: true
+    expect:
+      path: docs/plans/1.6/requirements.md
+      headings: ["## Problem", "## Users", "## Must have", "## Not now", "## How we will know it works"]
+      min_words_per_heading: 1
+
+  - id: plan-spec
+    kind: doc
+    title: The milestone spec document is present
+    required: true
+    expect:
+      path: docs/plans/1.6/spec.md
+      headings: ["## Screens or commands", "## Data", "## Rules", "## Edge cases", "## Tests I will write"]
+      min_words_per_heading: 1
+
+  - id: plan-decisions
+    kind: doc
+    title: The milestone decisions document is present
+    required: true
+    expect:
+      path: docs/plans/1.6/decisions.md
+      min_words: 1
+
+  - id: plan-first
+    kind: tests
+    title: A complete milestone plan precedes implementation
+    required: true
+    files: [tests/plan-before-code.test.mjs]
+
   - id: project-files
     kind: files
     title: The project's files exist, and verify.sh can be run
@@ -147,6 +179,10 @@ steps:
 
 # Shown to the learner when a step fails. Say what is wrong, not how to fix it.
 messages:
+  plan-first: "The complete plans and two decisions must be in the history before the milestone implementation files."
+  plan-requirements: "The milestone requirements are missing or incomplete."
+  plan-spec: "The milestone specification is missing or incomplete."
+  plan-decisions: "The milestone decision log is missing or empty."
   project-files: "A required file is missing, or scripts/verify.sh cannot be run."
   readme: "README.md is missing a heading, or a section is too short."
   rules: "RULES.md is missing a heading, or a section is too short."
