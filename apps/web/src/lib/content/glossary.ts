@@ -212,4 +212,11 @@ export const glossary = [
       ["page-box", "Page box", "The printable sheet with its margins and content area.", "In paged media, the CSS page box describes the dimensions and margins controlled by @page."],
     ],
   },
+  {
+    unit: "Unit 4.1 · Tables, keys and migrations",
+    terms: [
+      ["migration", "Migration", "A saved change to a database structure.", "A versioned file that changes the schema in a reproducible order."],
+      ["foreign-key", "Foreign key", "A reference from one record to another.", "A database constraint requiring a referenced key to exist in the target table."],
+    ],
+  },
 ] as const;

@@ -1,0 +1,57 @@
+id: m4-p1-own
+title: Houses and student constraints
+version: 1.0.0
+unit: m4-u1
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: houses
+  title: House names are unique and student house references are valid
+  kind: sql
+  required: true
+  queries:
+  - sql: insert into public.houses(id,name) values (900002,'ZZ House')
+    expect_error: true
+  - sql: update public.students set house_id=999999 where id=900001
+    expect_error: true
+  - sql: update public.students set house_id=900001 where id=900001 returning house_id::int as id
+    expect_rows:
+    - id: 900001
+  setup: insert into public.houses(id,name) values (900001,'ZZ House');insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+    values (900001,'ZZ/001','ZZ','Test','2015-01-01','female','active');
+- id: birth-date
+  title: Implausible practice birth dates are refused
+  kind: sql
+  required: true
+  queries:
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/002','ZZ','Test','1999-12-31','female','active')
+    expect_error: true
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/002','ZZ','Test',current_date+1,'female','active')
+    expect_error: true
+- id: phone
+  title: Invalid practice phone format is refused
+  kind: sql
+  required: true
+  queries:
+  - sql: update public.students set guardian_phone='letters' where id=900001
+    expect_error: true
+  - sql: update public.students set guardian_phone='+233 000 000 000' where id=900001 returning id::int
+      as id
+    expect_rows:
+    - id: 900001
+  setup: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+    values (900001,'ZZ/001','ZZ','Test','2015-01-01','female','active');
+- id: notes
+  kind: doc
+  title: Record a refused input for each constraint
+  required: true
+  expect:
+    path: notes/unit-4-1.md
+    min_words: 12

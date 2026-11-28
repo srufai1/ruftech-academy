@@ -982,6 +982,51 @@
       "title": "Batch student summaries",
       "guidance": "half",
       "content_hash": "27a9d48f6759c67b76877768eb43e6a412a6159ad4af4497621153f088af1fba"
+    },
+    {
+      "slug": "m4-u1",
+      "kind": "unit",
+      "parent_slug": "m4",
+      "position": 1,
+      "title": "Tables, keys and migrations",
+      "guidance": "half",
+      "content_hash": "8e4299cbc8728feaf0b755adf3e14e2012b2128ed56df4f5b8522d52ffe4a841"
+    },
+    {
+      "slug": "m4-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m4-u1",
+      "position": 1,
+      "title": "First schema and constraints",
+      "guidance": "half",
+      "content_hash": "b2a2a3c40e6de0768c6af769557cd889ea929982ef2edeca4ac6e8a0f0343cbc"
+    },
+    {
+      "slug": "m4-p1",
+      "kind": "project",
+      "parent_slug": "m4-u1",
+      "position": 2,
+      "title": "First schema",
+      "guidance": "half",
+      "content_hash": "239e3aca3f1931459c8e88aa717dad01a05ccd4501aeaa2a589234e66c4d8b3a"
+    },
+    {
+      "slug": "m4-p1-debug",
+      "kind": "check",
+      "parent_slug": "m4-p1",
+      "position": 1,
+      "title": "The class that exists twice",
+      "guidance": "half",
+      "content_hash": "3ff8a276f8d9a9de1bb1c8f7e6084735c546d4607e8acd3d0910519d093aad36"
+    },
+    {
+      "slug": "m4-p1-own",
+      "kind": "check",
+      "parent_slug": "m4-p1",
+      "position": 2,
+      "title": "Houses and student constraints",
+      "guidance": "half",
+      "content_hash": "d326c2d73ad84bcdbff31b728257dac198dde512db56063fe3ce7d730fe69bc5"
     }
   ]
 }

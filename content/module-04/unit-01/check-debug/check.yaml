@@ -1,0 +1,54 @@
+id: m4-p1-debug
+title: The class that exists twice
+version: 1.0.0
+unit: m4-u1
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+lab:
+  root: class-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: one-class
+  title: One canonical class represents all six pupils
+  kind: sql
+  required: true
+  queries:
+  - sql: select count(*)::int as n from debug_41.classes
+    expect_rows:
+    - n: 1
+  - sql: select count(*)::int as n from debug_41.pupils p join debug_41.classes c on c.id=p.class_id
+      where c.canonical_key='jhs3'
+    expect_rows:
+    - n: 6
+  - sql: insert into debug_41.classes(id,name) values (900001,'jhs-3')
+    expect_error: true
+- id: rename
+  title: Renaming a class preserves six pupil links
+  kind: sql
+  required: true
+  queries:
+  - sql: select count(*)::int as n from debug_41.pupils p join debug_41.classes c on c.id=p.class_id
+      where c.name='ZZ rename'
+    expect_rows:
+    - n: 6
+  - sql: update debug_41.pupils set class_id=999999 where id=1
+    expect_error: true
+  setup: update debug_41.classes set name='ZZ rename' where id=1;

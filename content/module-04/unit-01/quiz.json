@@ -1,0 +1,126 @@
+{
+  "id": "m4-u1-quiz",
+  "title": "First schema and constraints",
+  "pass_mark": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The schema needs a new column. Under GPIS AGENTS.md, security rule 4, what belongs in Git?",
+      "options": [
+        "A screenshot of a dashboard edit",
+        "A new migration file applied through the CLI",
+        "An edit to a previously applied migration",
+        "Application code that creates the column at startup"
+      ],
+      "answer": 1,
+      "why": "The same ordered change can be replayed on another database.",
+      "wrong": {
+        "0": "A screenshot cannot recreate the change.",
+        "2": "Earlier databases already ran the original file.",
+        "3": "Startup behaviour would take schema history outside the migration sequence."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What does DELETE FROM terms with no WHERE clause target?",
+      "options": [
+        "Only the first term",
+        "Nothing because WHERE is required",
+        "Nothing until a manual COMMIT in every case",
+        "Every row in terms"
+      ],
+      "answer": 3,
+      "why": "All rows match when there is no condition.",
+      "wrong": {
+        "0": "There is no implicit first-row limit.",
+        "1": "DELETE permits no WHERE clause.",
+        "2": "In autocommit mode the statement commits when it finishes."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Which constraint prevents two students sharing an admission number?",
+      "options": [
+        "UNIQUE",
+        "NOT NULL",
+        "A foreign key",
+        "A row-level date check"
+      ],
+      "answer": 0,
+      "why": "Uniqueness compares a proposed value with existing rows.",
+      "wrong": {
+        "1": "A required value can still be duplicated.",
+        "2": "A reference checks a related record exists.",
+        "3": "A date check does not compare admission numbers."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Under D-45, the class Basic 3 exists. What should a new class called basic-3 do?",
+      "options": [
+        "Create another class",
+        "Silently merge two rows",
+        "Fail because the canonical class key already exists",
+        "Create a row and show a warning"
+      ],
+      "answer": 2,
+      "why": "The spellings map to one comparison key.",
+      "wrong": {
+        "0": "That duplicates a real class.",
+        "1": "The constraint refuses the insert.",
+        "3": "A warning still permits the duplicate."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Why is text a poor type for date_of_birth?",
+      "options": [
+        "Text cannot be required",
+        "It accepts impossible calendar dates",
+        "A birthday always needs a timezone",
+        "Text cannot be indexed"
+      ],
+      "answer": 1,
+      "why": "A database date validates its calendar value.",
+      "wrong": {
+        "0": "Text can be NOT NULL.",
+        "2": "A birthday is a calendar date.",
+        "3": "PostgreSQL can index text."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "With RLS enabled and no policies, which ordinary application user can read table rows?",
+      "options": [
+        "None",
+        "Every signed-in user",
+        "Every administrator in the app",
+        "Anonymous visitors"
+      ],
+      "answer": 0,
+      "why": "No policy permits access for ordinary application roles.",
+      "wrong": {
+        "1": "Signing in does not create a policy.",
+        "2": "An application label does not grant owner rights.",
+        "3": "Deny by default applies to visitors too."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Why does the checker require the lab-purpose row?",
+      "options": [
+        "To authenticate the learner",
+        "To tell PostgreSQL how to index students",
+        "To count course completions",
+        "To refuse unmarked databases before running practice queries"
+      ],
+      "answer": 3,
+      "why": "It checks the declared purpose before starting its test transaction.",
+      "wrong": {
+        "0": "The marker is not a sign-in credential.",
+        "1": "It does not affect student indexes.",
+        "2": "It identifies a practice database, not progress."
+      }
+    }
+  ]
+}

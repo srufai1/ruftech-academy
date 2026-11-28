@@ -98,7 +98,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with one card per pupil in a filing cabinet; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.postgresql.org/docs/current/tutorial.html) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- One row for each thing — [Relational concepts](https://www.postgresql.org/docs/current/tutorial-concepts.html) (read · 170 words · about 1 min)
+- Give practice its own database — [Supabase database connections](https://supabase.com/docs/guides/database/connecting-to-postgres) (read · 1937 words · about 10 min)
+- Choose types that describe the fact — [PostgreSQL data types](https://www.postgresql.org/docs/current/datatype.html) (read · 902 words · about 5 min)
+- Identify a row after its name changes — [Identity columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html) (read · 501 words · about 3 min)
+- Let the table refuse a bad row — [Table constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) (read · 3651 words · about 19 min)
+- Read, add, change and remove — [Update rows using a condition](https://www.postgresql.org/docs/current/tutorial-update.html) (read · 81 words · about 1 min)
+- Compare class names by a stable key — [Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html) (read · 951 words · about 5 min)
+- Record each schema change — [Database migrations](https://supabase.com/docs/guides/deployment/database-migrations) (read · 1716 words · about 9 min)
+- Rebuild from an empty starting point — [Seed a database reproducibly](https://supabase.com/docs/guides/local-development/seeding-your-database) (read · 1070 words · about 6 min)
+- Start with rows private — [Row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) (read · 2383 words · about 12 min)
+- Keep a pupil separate from an enrolment — [Foreign keys link records](https://www.postgresql.org/docs/current/tutorial-fk.html) (read · 237 words · about 2 min)
 
 
 | § | Section | Key ideas |

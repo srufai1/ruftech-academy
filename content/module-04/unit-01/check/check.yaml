@@ -1,0 +1,174 @@
+id: m4-p1
+title: First schema
+version: 1.0.0
+unit: m4-u1
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: project-files
+  kind: files
+  title: Supabase project, seed, migrations and replay record
+  required: true
+  expect:
+  - path: supabase/config.toml
+    type: file
+  - path: supabase/seed.sql
+    type: file
+  - path: .env.example
+    type: file
+  - path: docs/db/replay.md
+    type: file
+  - glob: supabase/migrations/*.sql
+    type: file
+- id: env-safe
+  kind: tests
+  title: The local connection stays outside Git
+  required: true
+  files:
+  - tests/env.test.mjs
+- id: replay-doc
+  kind: doc
+  title: Two rebuilds are recorded
+  required: true
+  expect:
+    path: docs/db/replay.md
+    headings:
+    - '## First reset'
+    - '## Second reset'
+    - '## What this proves'
+    min_words_per_heading: 20
+- id: seed-file
+  kind: tests
+  title: Seeded year, terms and classes
+  required: true
+  files:
+  - tests/seed.test.mjs
+- id: history
+  kind: git
+  title: Meaningful commits with no secrets
+  required: true
+  expect:
+    min_commits: 3
+    message_min_chars: 15
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: tables-exist
+  title: Five public tables
+  kind: sql
+  required: true
+  queries:
+  - sql: select table_name from information_schema.tables where table_schema='public' and table_name
+      in ('academy_lab','academic_years','classes','students','terms') order by 1
+    expect_rows:
+    - table_name: academic_years
+    - table_name: academy_lab
+    - table_name: classes
+    - table_name: students
+    - table_name: terms
+- id: students-shape
+  title: Student columns and separation from membership
+  kind: sql
+  required: true
+  queries:
+  - sql: select column_name from information_schema.columns where table_schema='public' and table_name='students'
+      and column_name ~ '(class|term|year)'
+    expect_count: 0
+  - sql: select count(*)::int as n from information_schema.columns where table_schema='public' and
+      table_name='students' and column_name in ('id','admission_number','first_name','middle_name','last_name','date_of_birth','gender','guardian_phone','status','created_at')
+    expect_rows:
+    - n: 10
+- id: refuses-bad-rows
+  title: Invalid periods, references, duplicate numbers and student values
+  kind: sql
+  required: true
+  queries:
+  - sql: insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values (900002,900001,4,'2090-09-01','2090-12-20')
+    expect_error: true
+  - sql: insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values (900002,999999,2,'2090-09-01','2090-12-20')
+    expect_error: true
+  - sql: insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values (900002,900001,1,'2090-09-01','2090-12-20')
+    expect_error: true
+  - sql: insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values (900002,900001,2,'2091-05-01','2091-01-01')
+    expect_error: true
+  - sql: insert into public.academic_years(id,name,starts_on,ends_on) values(900002,'ZZ invalid year','2091-01-02','2091-01-01')
+    expect_error: true
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/001','ZZ','Test','2015-01-01','female','active')
+    expect_error: true
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/002','ZZ','Test','2015-01-01','female','inactive')
+    expect_error: true
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/002','ZZ','Test','2015-01-01','F','active')
+    expect_error: true
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/002','ZZ',null,'2015-01-01','female','active')
+    expect_error: true
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+      values (900002,'ZZ/002','ZZ','Test',null,'female','active')
+    expect_error: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values (900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values (900001,900001,1,''2090-09-01'',''2090-12-20'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender,status)
+    values (900001,''ZZ/001'',''ZZ'',''Test'',''2015-01-01'',''female'',''active'');'
+- id: class-key
+  title: A generated class key rejects duplicate spellings and invalid categories
+  kind: sql
+  required: true
+  queries:
+  - sql: select canonical_key from public.classes where id=900001
+    expect_rows:
+    - canonical_key: zzbasic9
+  - sql: insert into public.classes(id,name,category) values(900002,'zz basic-9','creche_jhs2')
+    expect_error: true
+  - sql: insert into public.classes(id,name,category) values(900002,'ZZ separate','primary')
+    expect_error: true
+  - sql: insert into public.classes(id,name,category,canonical_key) values(900002,'ZZ separate','jhs3','copied')
+    expect_error: true
+  setup: insert into public.classes(id,name,category) values(900001,'ZZ Basic 9','creche_jhs2');
+- id: defaults
+  title: An omitted student status defaults to active
+  kind: sql
+  required: true
+  queries:
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender)
+      values (900002,'ZZ/002','ZZ','Test','2015-01-01','female') returning status
+    expect_rows:
+    - status: active
+- id: rls-on
+  title: Every public table enables row-level security
+  kind: sql
+  required: true
+  queries:
+  - sql: select c.relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public'
+      and c.relkind='r' and not c.relrowsecurity
+    expect_count: 0
+- id: no-policy-yet
+  title: Initial tables have no policies
+  kind: sql
+  required: false
+  queries:
+  - sql: select count(*)::int as n from pg_policies where schemaname='public' and tablename in ('academic_years','terms','classes','students')
+    expect_rows:
+    - n: 0
+messages:
+  project-files: A project file, seed, migration or replay record is missing.
+  env-safe: The private environment file is tracked, or its example setting is missing or filled.
+  replay-doc: A replay section is missing or too short.
+  seed-file: The ordered migrations or practice seed are incomplete.
+  history: A commit message is too short or history contains a credential pattern.
+  tables-exist: A required table is missing.
+  students-shape: The student columns do not match the contract.
+  refuses-bad-rows: A constraint accepted an invalid row.
+  class-key: The canonical key or class category constraint is incorrect.
+  defaults: A new student did not default to active.
+  rls-on: Row-level security is disabled on a public table.
+  no-policy-yet: A policy already exists on an initial practice table.

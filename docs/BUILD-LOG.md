@@ -191,3 +191,11 @@ Published class lists, individual summaries, a seven-pupil batch and a broken 45
 The inherited main check passed only static checks. The solved app passed all ten main steps, including the optional print-media step, and all three own-build steps. The debugging exercise went from three failures to three passes. A PDF exposed an eighth blank sheet in the first batch. Breaking before adjacent summaries produced seven pupils on seven sheets. The repaired register kept its headings on four sheets. The notice example printed all 60 events on four A4 pages.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.5 is commit 0d611d4. The clean WSL walkthrough remains open in OWNER-QUESTIONS.md.
+
+## Module 4 · Unit 4.1 · Tables, keys and migrations
+
+Published the first schema, duplicate-class debugging lab and House constraints variation. Opened and measured eleven readings. With no schema, five main steps failed and seven reported the lab prerequisite. All twelve passed on each of two independently built in-memory databases. The four own-build steps and three debugging steps passed on solved copies. The seeded duplicate classes and broken name-based links failed both data checks.
+
+I used psql 17.12 against a disposable PGlite database to run the library example. The duplicate ISBN, invalid email and duplicate canonical title were refused. An unfiltered delete showed zero rows in the transaction and rollback restored two. The hosted project setup and linked resets still need a learner walkthrough, recorded in OWNER-QUESTIONS.md.
+
+Content generation wrote 105 items and 57 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.6 is commit a4eb4e0.
