@@ -1,0 +1,57 @@
+id: m3-p5-debug
+title: Reject the draft that should never come back
+version: 1.0.0
+unit: m3-u5
+requires:
+- wsl
+- node
+- git
+- playwright
+lab:
+  root: entry-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: invalid-reload
+  kind: page
+  title: Invalid reload
+  required: true
+  url: http://localhost:3035/
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - fill:
+      label: Mark
+      value: '15'
+  - fill:
+      label: Mark
+      value: '150'
+  - expect_text: Max 15
+  - expect_local_storage:
+      key: practice-mark
+      json: '15'
+  - reload: true
+  - expect_text: 'Draft: 15'
+  - expect_no_text: 'Draft: 150'
+- id: first-render
+  kind: tests
+  title: Initial HTML does not depend on a browser draft
+  required: true
+  files:
+  - tests/hydration.test.mjs

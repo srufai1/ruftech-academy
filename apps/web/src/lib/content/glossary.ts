@@ -199,4 +199,11 @@ export const glossary = [
       ["definition-list", "Definition list", "Pairs of labels and their descriptions.", "The HTML dl element groups terms (dt) and descriptions (dd)."],
     ],
   },
+  {
+    unit: "Unit 3.5 · Client Components and forms",
+    terms: [
+      ["controlled-input", "Controlled input", "A field whose visible value follows component state.", "React supplies the value prop and updates state from onChange."],
+      ["hydration-mismatch", "Hydration mismatch", "The browser’s first render disagrees with the server’s page.", "React detects a difference while attaching client behaviour to server-rendered HTML."],
+    ],
+  },
 ] as const;

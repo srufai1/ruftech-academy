@@ -1,0 +1,12 @@
+{
+  "name": "entry-bug",
+  "private": true,
+  "scripts": {
+    "dev": "next dev"
+  },
+  "dependencies": {
+    "next": "^16.2.0",
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

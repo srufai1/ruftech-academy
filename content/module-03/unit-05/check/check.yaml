@@ -1,0 +1,298 @@
+id: m3-p5
+title: Score entry
+version: 1.0.0
+unit: m3-u5
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: plan-requirements
+  kind: doc
+  title: The milestone requirements document is present
+  required: true
+  expect:
+    path: docs/plans/3.5/requirements.md
+    headings:
+    - '## Problem'
+    - '## Users'
+    - '## Must have'
+    - '## Not now'
+    - '## How we will know it works'
+    min_words_per_heading: 1
+- id: plan-spec
+  kind: doc
+  title: The milestone spec document is present
+  required: true
+  expect:
+    path: docs/plans/3.5/spec.md
+    headings:
+    - '## Screens or commands'
+    - '## Data'
+    - '## Rules'
+    - '## Edge cases'
+    - '## Tests I will write'
+    min_words_per_heading: 1
+- id: plan-decisions
+  kind: doc
+  title: The milestone decisions document is present
+  required: true
+  expect:
+    path: docs/plans/3.5/decisions.md
+    min_words: 1
+- id: plan-first
+  kind: tests
+  title: A complete milestone plan precedes implementation
+  required: true
+  files:
+  - tests/plan-before-code.test.mjs
+- id: bottom-action-logic
+  kind: tests
+  title: Bottom action and blank counts
+  required: true
+  files:
+  - tests/logic.test.mjs
+- id: client-files
+  kind: tests
+  title: The score pages stay on the server
+  required: true
+  files:
+  - tests/boundary.test.mjs
+- id: unknown-404
+  kind: tests
+  title: An unknown class, subject or part gives HTTP 404
+  required: true
+  files:
+  - tests/status.test.mjs
+- id: chips-html
+  kind: tests
+  title: Current part and named mark boxes in server HTML
+  required: true
+  files:
+  - tests/chips.test.mjs
+- id: entry-first-part
+  kind: page
+  title: Entry first part
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Mathematics
+  - expect_text: Basic 3
+  - expect_text: Draft
+  - expect_text: Ind Test 15
+  - expect_text: Exam 100
+  - expect_text: Class test auto
+  - expect_text: Godfred Kofi Asante
+  - expect_text: 'Next: Group Work'
+- id: entry-exam-part
+  kind: page
+  title: Entry exam part
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics?part=exam
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Submit Mathematics
+- id: typing
+  kind: page
+  title: Typing
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - fill:
+      label: Godfred Kofi Asante
+      value: '12'
+  - expect_no_text: Max 15
+  - fill:
+      label: Godfred Kofi Asante
+      value: '16'
+  - expect_text: Max 15
+  - expect_attribute:
+      label: Godfred Kofi Asante
+      name: aria-invalid
+      value: 'true'
+  - expect_attribute:
+      label: Godfred Kofi Asante
+      name: value
+      value: '16'
+  - fill:
+      label: Godfred Kofi Asante
+      value: abc
+  - expect_text: Numbers only
+  - fill:
+      label: Godfred Kofi Asante
+      value: '7.555'
+  - expect_text: 2 decimals max
+  - fill:
+      label: Godfred Kofi Asante
+      value: abs
+  - expect_no_text: Numbers only
+  - press:
+      key: Enter
+  - expect_focus:
+      label: Adwoa Baah
+- id: draft
+  kind: page
+  title: Draft
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - fill:
+      label: Godfred Kofi Asante
+      value: '12'
+  - fill:
+      label: Adwoa Baah
+      value: '0'
+  - fill:
+      label: Ama Serwaa Birikran
+      value: ABS
+  - fill:
+      label: Afia Danso
+      value: '16'
+  - expect_local_storage:
+      key: gpis-draft:basic-3:mathematics
+      json:
+        '1':
+          individual: 12
+        '7':
+          individual: 0
+        '2':
+          individual: ABS
+  - expect_text: ✓ Saved
+  - expect_no_text: Saving
+  - fill:
+      label: Afia Danso
+      value: ''
+  - reload: true
+  - expect_attribute:
+      label: Godfred Kofi Asante
+      name: value
+      value: '12'
+  - expect_attribute:
+      label: Adwoa Baah
+      name: value
+      value: '0'
+  - expect_attribute:
+      label: Ama Serwaa Birikran
+      name: value
+      value: ABS
+  - expect_attribute:
+      label: Akua Boakye
+      name: value
+      value: ''
+  - click:
+      role: link
+      name: Group Work 15
+  - click:
+      role: link
+      name: Ind Test 15
+  - expect_attribute:
+      label: Godfred Kofi Asante
+      name: value
+      value: '12'
+  - expect_attribute:
+      label: Adwoa Baah
+      name: value
+      value: '0'
+- id: bottom-button
+  kind: page
+  title: Bottom button
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - fill:
+      label: Godfred Kofi Asante
+      value: '16'
+  - click:
+      role: button
+      name: 1 mark to fix ↑
+  - expect_focus:
+      label: Godfred Kofi Asante
+  - fill:
+      label: Godfred Kofi Asante
+      value: '12'
+  - click:
+      role: link
+      name: 'Next: Group Work ›'
+  - expect_url:
+      path: /scores/basic-3/mathematics
+      query:
+        part: group
+  - click:
+      role: link
+      name: Exam 100
+  - click:
+      role: button
+      name: Submit Mathematics
+  - expect_text: Blank marks stay blank. They are not counted as 0.
+  - expect_text: Submitting is built in unit 5.4
+- id: leave-warning
+  kind: page
+  title: Leave warning
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - fill:
+      label: Godfred Kofi Asante
+      value: '16'
+  - expect_leave_warning: true
+  - fill:
+      label: Godfred Kofi Asante
+      value: '12'
+  - expect_leave_warning: false
+- id: static
+  kind: static
+  title: Lint, typecheck and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build
+messages:
+  plan-requirements: The milestone requirements are missing a section.
+  plan-spec: The milestone specification is missing a section.
+  plan-decisions: The milestone decisions document is missing or empty.
+  plan-first: The complete plan and two decisions must precede the first change to the listed implementation
+    files.
+  bottom-action-logic: The bottom action or per-part blank counts are incorrect.
+  client-files: A score route is missing or contains a client directive.
+  unknown-404: An unknown class, subject or part did not return HTTP 404.
+  chips-html: The part chips or labelled mark boxes are incomplete.
+  entry-first-part: The first part is missing a header, chip, student or bottom action at 360px.
+  entry-exam-part: The last part is missing its submit action.
+  typing: A mark was wrongly accepted or refused, its reason is missing, or Enter did not advance
+    focus.
+  draft: A draft value was saved or restored incorrectly.
+  bottom-button: The bottom action did not follow the required priority or confirmation.
+  leave-warning: The leave warning did not match the unsaved state.
+  static: Lint, typecheck or build reported a problem.

@@ -175,3 +175,11 @@ Published the profile, history and documents project, the class-roster variation
 The inherited main check passed static checks only. The solved project passed all ten main and four own-build steps. The seeded bug failed all three debugging steps and passed after repair. Chromium verified the book exercise’s keyboard navigation, shared tabs, loan order, empty reviews, phone and desktop layouts and both missing-book responses.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.3 is commit c44ef3e.
+
+## Module 3 · Unit 3.5 · Client Components and forms
+
+Published the local score draft, desktop variation and broken-draft exercise. Eleven readings were opened and measured. The milestone check requires the plan before any commit that changes the four named implementation files.
+
+The inherited app passed only the static step. The solved copies passed all 15 main steps, three desktop-variation steps and three debugging steps. The seeded bug failed all three. At 360px the attendance example restored a valid note, refused an oversized one, warned only during an invalid edit and moved keyboard focus to the next pupil.
+
+Content generation wrote 95 items and 51 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.4 is commit 1073294.

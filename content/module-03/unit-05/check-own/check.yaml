@@ -1,0 +1,60 @@
+id: m3-p5-own
+title: Desktop score grid
+version: 1.0.0
+unit: m3-u5
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: grid-draft
+  kind: page
+  title: Grid draft
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics?view=grid
+  viewport: computer
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Total
+  - fill:
+      label: Godfred Kofi Asante · Individual Test
+      value: '13'
+  - click:
+      role: link
+      name: One part
+  - expect_attribute:
+      label: Godfred Kofi Asante
+      name: value
+      value: '13'
+- id: phone
+  kind: page
+  title: Phone
+  required: true
+  url: http://localhost:3000/scores/basic-3/mathematics?view=grid
+  viewport: phone
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Ind Test 15
+  - expect_no_text: Full grid totals
+  - fill:
+      label: Godfred Kofi Asante
+      value: '11'
+  - expect_attribute:
+      label: Godfred Kofi Asante
+      name: value
+      value: '11'
+- id: comparison
+  kind: doc
+  title: Which code is shared between views
+  required: true
+  expect:
+    path: notes/unit-3-5.md
+    min_words: 12

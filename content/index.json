@@ -892,6 +892,51 @@
       "title": "Class page and historical roster",
       "guidance": "half",
       "content_hash": "a90faf9556a658def20f8f312f46b7d2785a52e2359b685786eaa8f8067200ac"
+    },
+    {
+      "slug": "m3-u5",
+      "kind": "unit",
+      "parent_slug": "m3",
+      "position": 5,
+      "title": "Client Components and forms",
+      "guidance": "half",
+      "content_hash": "a3d1d1ec25ddbc6095f52739f9948ba75e3ded6c410338b3dc2637bc3ac45dca"
+    },
+    {
+      "slug": "m3-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "m3-u5",
+      "position": 1,
+      "title": "Valid marks and local drafts",
+      "guidance": "half",
+      "content_hash": "932f47f965b80386d64f280883e41c71d2557efb039b30032c63521d0b068810"
+    },
+    {
+      "slug": "m3-p5",
+      "kind": "project",
+      "parent_slug": "m3-u5",
+      "position": 2,
+      "title": "Score entry",
+      "guidance": "half",
+      "content_hash": "f52adc3ccbca4d4d27b03742aa355e98eb11ad7d6b9ec78d1c7c0228f6ab80cd"
+    },
+    {
+      "slug": "m3-p5-debug",
+      "kind": "check",
+      "parent_slug": "m3-p5",
+      "position": 1,
+      "title": "Reject the draft that should never come back",
+      "guidance": "half",
+      "content_hash": "a8b3737e9ca03c2623f9b780daba66dfb84c4b2c4db9bc4e9e08ba25d454f7af"
+    },
+    {
+      "slug": "m3-p5-own",
+      "kind": "check",
+      "parent_slug": "m3-p5",
+      "position": 2,
+      "title": "Desktop score grid",
+      "guidance": "half",
+      "content_hash": "20db2c4c2c3a508a366442d4d03cd1cb988b15e85ca987cd6584522c17d23fbf"
     }
   ]
 }

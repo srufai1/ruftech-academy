@@ -825,7 +825,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a teacher writing one mark and keeping a draft; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://nextjs.org/docs/app) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Let the browser react — [Client entry points](https://nextjs.org/docs/app/api-reference/directives/use-client) (read · 517 words · about 3 min)
+- Pass only the roster — [Pass data to Client Components](https://react.dev/reference/rsc/use-client) (read · 2087 words · about 11 min)
+- Remember a change — [Store component state with useState](https://react.dev/reference/react/useState) (read · 3411 words · about 18 min)
+- Keep the typed text — [Control a text input](https://react.dev/reference/react-dom/components/input) (read · 2784 words · about 14 min)
+- Attach the error to the field — [Identify invalid fields](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid) (read · 871 words · about 5 min)
+- Restore a local draft — [Persist a local draft](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) (read · 540 words · about 3 min)
+- Earn the saved tick — [Announce a status update](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role) (read · 356 words · about 2 min)
+- Choose the bottom action — [Choose output from state](https://react.dev/learn/conditional-rendering) (read · 1619 words · about 9 min)
+- Warn only about unsaved work — [Warn before leaving a document](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event) (read · 793 words · about 4 min)
+- Move between pupils on a phone — [Choose the phone keyboard with inputmode](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode) (read · 394 words · about 2 min)
+- Keep blank, zero and absence distinct — [Distinguish null from zero](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) (read · 779 words · about 4 min)
 
 
 | § | Section | Key ideas |

@@ -1,0 +1,143 @@
+{
+  "id": "m3-u5-quiz",
+  "title": "Valid marks and local drafts",
+  "pass_mark": 6,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which interaction needs a Client Component?",
+      "options": [
+        "Read students on the server",
+        "Show Max 15 while someone types",
+        "Link to the next page",
+        "Show a configured heading"
+      ],
+      "answer": 1,
+      "why": "A change handler needs browser state.",
+      "wrong": {
+        "0": "The server can load the data.",
+        "2": "An ordinary anchor works.",
+        "3": "Static text needs no event handler."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Under D-257, how many main actions belong at the bottom?",
+      "options": [
+        "Save and Next",
+        "Save, Next and Submit",
+        "None until the teacher leaves",
+        "One action chosen from the state"
+      ],
+      "answer": 3,
+      "why": "The state decides the next useful action.",
+      "wrong": {
+        "0": "Valid edits already save.",
+        "1": "All three do not apply together.",
+        "2": "The teacher still needs a next or submit action."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Two Individual Test marks are invalid and Group Work follows. What is the bottom label (D-257)?",
+      "options": [
+        "2 marks to fix ↑",
+        "Next: Group Work ›",
+        "Submit Mathematics",
+        "Save"
+      ],
+      "answer": 0,
+      "why": "Fixing errors comes before moving on.",
+      "wrong": {
+        "1": "Next would leave errors behind.",
+        "2": "Submit comes later.",
+        "3": "An invalid value cannot be saved."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "A teacher clears a previously filled box. What does the draft store under D-162?",
+      "options": [
+        "Zero",
+        "ABS",
+        "null",
+        "The previous number"
+      ],
+      "answer": 2,
+      "why": "Clearing returns the box to blank.",
+      "wrong": {
+        "0": "Zero is an earned mark.",
+        "1": "Absence is explicit.",
+        "3": "The teacher deliberately removed that value."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "State stores Number(text). A teacher enters 12 followed by a dot. What shows?",
+      "options": [
+        "12.",
+        "12",
+        "NaN",
+        "An exception"
+      ],
+      "answer": 1,
+      "why": "The number representation drops the trailing dot.",
+      "wrong": {
+        "0": "Keeping the raw string would preserve it.",
+        "2": "12. parses as a number.",
+        "3": "Numeric conversion does not throw for this input."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why can reading localStorage in the first render fail?",
+      "options": [
+        "The server has no localStorage, and the first renders can disagree",
+        "JSON.parse cannot run in React",
+        "State cannot hold objects",
+        "The key must be a number"
+      ],
+      "answer": 0,
+      "why": "Read the draft after mounting.",
+      "wrong": {
+        "1": "JSON parsing is supported.",
+        "2": "Objects can be state.",
+        "3": "Storage keys are strings."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Under D-257, what must the submit confirmation explain?",
+      "options": [
+        "Blanks will become zero",
+        "Nothing, submit immediately",
+        "All blanks prevent submission",
+        "Blank marks stay blank, with the blank counts"
+      ],
+      "answer": 3,
+      "why": "The teacher can check missing entries before submission.",
+      "wrong": {
+        "0": "That changes the meaning of the score.",
+        "1": "The teacher needs the confirmation.",
+        "2": "The rule distinguishes blanks from zero."
+      }
+    },
+    {
+      "id": "q8",
+      "prompt": "When should this practice screen warn before leaving?",
+      "options": [
+        "Always",
+        "Never",
+        "While a typed mark remains unsaved",
+        "Only on a phone"
+      ],
+      "answer": 2,
+      "why": "Correcting the last invalid entry removes the warning.",
+      "wrong": {
+        "0": "Routine warnings lose meaning.",
+        "1": "Invalid unsaved text would disappear.",
+        "3": "The risk concerns edits on either device."
+      }
+    }
+  ]
+}
