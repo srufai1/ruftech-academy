@@ -1,0 +1,41 @@
+id: m1-p2-debug
+title: Debugging lab · The numbers do not add up
+version: 1.0.0
+unit: m1-u2
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m1-p2-debug/logs
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: inputs
+  kind: files
+  title: Both original logs are intact
+  required: true
+  expect:
+  - path: access.log
+    type: file
+    sha256_of: fixtures/access.log
+  - path: term 1 access.log
+    type: file
+    sha256_of: fixtures/term-1-access.log
+- id: counts
+  kind: tests
+  title: Each failed request is counted under its address
+  required: true
+  files:
+  - tests/counts.test.mjs

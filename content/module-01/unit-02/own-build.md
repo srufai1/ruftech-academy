@@ -19,10 +19,9 @@ Work in `~/projects/school-system`.
 
 You can test it on the logs in `~/academy-labs/m1-p2/logs`. Copy them; do not change them.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the six requirements one by one and run a
-command that proves each.
+From `~/projects/school-system`, run `npx academy check m1-p2-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

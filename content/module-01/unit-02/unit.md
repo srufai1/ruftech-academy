@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m1-u2
 title: Text, pipes and small scripts
 module: 1

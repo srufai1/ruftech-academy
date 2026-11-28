@@ -25,6 +25,18 @@
       "unit": "m1-u2"
     },
     {
+      "id": "m1-p2-debug",
+      "version": "1.0.0",
+      "sha256": "51acb506fe8f889a6091ab9d584fea791d98659591080ab64186aa9ce218e2f8",
+      "unit": "m1-u2"
+    },
+    {
+      "id": "m1-p2-own",
+      "version": "1.0.0",
+      "sha256": "4675c9da4bde8658232312fd6bdc55555651934f8decf0b56f24538fd91a8b4f",
+      "unit": "m1-u2"
+    },
+    {
       "id": "m1-p3",
       "version": "1.0.0",
       "sha256": "4115a2bbe2e35bd251634446f6e800dc488adb7fe5164a296f500faae06f3353",

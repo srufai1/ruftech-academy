@@ -1,0 +1,28 @@
+id: m1-p2-own
+title: Own build · Top pages
+version: 1.0.0
+unit: m1-u2
+requires:
+- wsl
+pass: all-required
+steps:
+- id: report
+  kind: tests
+  title: The report handles the documented inputs and errors
+  required: true
+  files:
+  - tests/report.test.mjs
+- id: commands
+  kind: doc
+  title: The command notes explain the new tools
+  required: true
+  expect:
+    path: docs/commands.md
+    min_words: 25
+- id: cases
+  kind: doc
+  title: The notes record three tested inputs
+  required: true
+  expect:
+    path: notes/unit-1-2.md
+    min_words: 15

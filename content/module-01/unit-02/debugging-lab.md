@@ -11,14 +11,14 @@ are small. There were 26 failures. The numbers do not add up."
 
 ## Start
 
-The lab from project 1.2 already has the files. If you have not run it yet:
+Start a separate copy for this debugging lab:
 
 ```bash
-npx academy init m1-p2
+npx academy init m1-p2-debug
 ```
 
 ```bash
-cd ~/academy-labs/m1-p2/logs/debug
+cd ~/academy-labs/m1-p2-debug/logs
 ```
 
 She runs this:
@@ -62,8 +62,6 @@ Check the totals yourself:
 ./by-address.sh access.log | awk '{sum += $1} END {print sum}'
 ```
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it yet. Compare your `diagnosis.md`
-with the five headings above, and ask yourself: did I write the cause **before** I changed
-the script?
+From `~/academy-labs/m1-p2-debug/logs`, run `npx academy check m1-p2-debug`. Review your diagnosis separately. What observation ruled out your first guess?

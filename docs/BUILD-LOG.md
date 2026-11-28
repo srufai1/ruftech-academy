@@ -93,3 +93,7 @@ The twelve revised units cover 121 lesson sections. Their designs record section
 ## T28 · Unit 1.1 · File repairs and a project folder
 
 The debugging and own-build checks use independent IDs. All three debugging steps and all five own-build steps failed on the start states and passed on the solved copies. The named-check regression suite builds its own single-check baseline. Content generation wrote 14 checks. Lint, typecheck and build succeeded and all 27 offline suites passed. The preceding unit 2.6 commit is 56fc624.
+
+## T28 · Unit 1.2 · Debugging and own-build checks
+
+The checker reruns both address reports, including the spaced filename. The own-build suite covers tied paths, limits, errors and an empty success list. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.

@@ -225,7 +225,7 @@
       "position": 2,
       "title": "Text, pipes and small scripts",
       "guidance": "guided",
-      "content_hash": "f727dd28cd8163025f2e908ffc19526ee78714124d925f0d754f02c92b1abe86"
+      "content_hash": "ede6ee72d8161fbefd3f29821a3e7bac9d1fe553988d68ec4d7a4352a85e186e"
     },
     {
       "slug": "m1-u2-quiz",
@@ -243,7 +243,25 @@
       "position": 2,
       "title": "Log report",
       "guidance": "guided",
-      "content_hash": "6b66ccf31fc8fcb305a68ebc1381f1ed9ae7843ea804034bf5c6c63f4321009d"
+      "content_hash": "31e26c40953b221618e6d0cf24fb3f7c6522f90082c4c253c95855cbc290c3c7"
+    },
+    {
+      "slug": "m1-p2-debug",
+      "kind": "check",
+      "parent_slug": "m1-p2",
+      "position": 1,
+      "title": "Debugging lab · The numbers do not add up",
+      "guidance": "guided",
+      "content_hash": "51acb506fe8f889a6091ab9d584fea791d98659591080ab64186aa9ce218e2f8"
+    },
+    {
+      "slug": "m1-p2-own",
+      "kind": "check",
+      "parent_slug": "m1-p2",
+      "position": 2,
+      "title": "Own build · Top pages",
+      "guidance": "guided",
+      "content_hash": "4675c9da4bde8658232312fd6bdc55555651934f8decf0b56f24538fd91a8b4f"
     },
     {
       "slug": "m1-u3",
