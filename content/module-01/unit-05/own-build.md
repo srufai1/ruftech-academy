@@ -14,10 +14,9 @@ Use the numbered requirements below as your build steps.
 5. Add a second route `/logo` with `cache-control: max-age=3600`. Show with two `curl -sI` runs
    how you would know whether a cache answered.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the five requirements one by one and run a
-command that proves each.
+Keep the local server running on the port recorded in your verbose trace. From `~/projects/school-system`, run `npx academy check m1-p5-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

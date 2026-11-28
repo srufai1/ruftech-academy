@@ -360,7 +360,7 @@
       "position": 5,
       "title": "How the web works: one request's journey",
       "guidance": "guided",
-      "content_hash": "9fa0453db9831ead0709648ce7e8922a7cec60510b8b02f57a136ba3872adfc0"
+      "content_hash": "48d453f517e337c4f1ff0bb5a1703541237875d2f9a81f92c82b9727f2f6bafe"
     },
     {
       "slug": "m1-u5-quiz",
@@ -378,7 +378,25 @@
       "position": 2,
       "title": "Request journey",
       "guidance": "guided",
-      "content_hash": "00bcb57cb9a3e8727718bf2c6c7a5e303e1f3c7f58485889853c63b1bbbce6d8"
+      "content_hash": "0bdf1bc818db693e615de34b9c74288a093bbc0866ec2a88195c153efb797da3"
+    },
+    {
+      "slug": "m1-p5-debug",
+      "kind": "check",
+      "parent_slug": "m1-p5",
+      "position": 1,
+      "title": "Debugging lab · Which hop broke?",
+      "guidance": "guided",
+      "content_hash": "4ae87c8fff862607e8fbea506977b7b48cdb2e2a1b0ebcbad7ae66b60c672e08"
+    },
+    {
+      "slug": "m1-p5-own",
+      "kind": "check",
+      "parent_slug": "m1-p5",
+      "position": 2,
+      "title": "Own build · Local against deployed",
+      "guidance": "guided",
+      "content_hash": "8db2698e190b2a3aa99a2777ebebf2258b531125c5835b0f956f4b30a0b1f3d5"
     },
     {
       "slug": "m1-u6",

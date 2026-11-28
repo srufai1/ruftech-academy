@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m1-u5
 title: "How the web works: one request's journey"
 module: 1

@@ -1,0 +1,30 @@
+id: m1-p5-debug
+title: Debugging lab · Which hop broke?
+version: 1.0.0
+unit: m1-u5
+requires:
+- wsl
+lab:
+  root: ~/academy-labs/m1-p5-debug/requests
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: cases
+  kind: tests
+  title: Each report has the matching observation and failing hop
+  required: true
+  files:
+  - tests/cases.test.mjs

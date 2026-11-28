@@ -50,21 +50,21 @@ x-vercel-cache: HIT
 
 ## Start
 
-There is nothing to install. Make a folder for your notes:
+Prepare a separate folder for your diagnosis:
 
 ```bash
-mkdir -p ~/academy-labs/scratch/u1-5-debug
+npx academy init m1-p5-debug
 ```
 
 ```bash
-cd ~/academy-labs/scratch/u1-5-debug
+cd ~/academy-labs/m1-p5-debug/requests
 ```
 
-Make `diagnosis.md` with the five headings below.
+Fill in `diagnosis.md` with the five headings below.
 
 ## Your work
 
-Under **each** heading, write four short entries: A, B, C and D.
+Under **each** heading, write four short entries, one per line. Start each line with A:, B:, C: or D:.
 
 | Heading | What to write for each case |
 | :--- | :--- |
@@ -79,7 +79,6 @@ Under **each** heading, write four short entries: A, B, C and D.
 There is nothing to repair here. You are done when all four hops are named, each with its
 `Observe` line as evidence.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The answer key is at the very end of `review.md`. Read it only
-after your `diagnosis.md` is finished.
+From `~/academy-labs/m1-p5-debug/requests`, run `npx academy check m1-p5-debug`. Review your diagnosis separately. What observation ruled out your first guess?

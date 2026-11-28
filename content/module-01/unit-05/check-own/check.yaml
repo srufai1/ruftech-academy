@@ -1,0 +1,21 @@
+id: m1-p5-own
+title: Own build · Local against deployed
+version: 1.0.0
+unit: m1-u5
+requires:
+- wsl
+pass: all-required
+steps:
+- id: headers
+  kind: tests
+  title: The local server agrees with the captured response
+  required: true
+  files:
+  - tests/headers.test.mjs
+- id: comparison
+  kind: doc
+  title: The notes compare the deployed and local journeys
+  required: true
+  expect:
+    path: notes/unit-1-5.md
+    min_words: 25
