@@ -26,12 +26,12 @@ function commitLine(run: ShownRun): string {
 export function Results({ runs }: { runs: ShownRun[] }) {
   const [last, ...earlier] = runs;
   if (!last) {
-    return <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground shadow-sm">No result yet. Run the command in your terminal.</p>;
+    return <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">No result yet. Run the command in your terminal.</p>;
   }
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">{last.when} · check v{last.version}</p>
-      <div className="min-w-0 space-y-3 rounded-xl border bg-card p-4 shadow-sm">
+      <div className="min-w-0 space-y-3 rounded-xl border bg-card p-4">
         <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span className={cn("inline-flex items-center gap-1.5 font-semibold", last.passed && last.currentVersion ? "text-success" : last.passed ? "" : "text-destructive")}>
             {last.passed ? <Check aria-hidden="true" className="size-4" /> : <X aria-hidden="true" className="size-4" />}
@@ -66,7 +66,7 @@ export function Results({ runs }: { runs: ShownRun[] }) {
         </ul>
       </div>
       {earlier.length > 0 ? (
-        <details className="rounded-xl border bg-card shadow-sm">
+        <details className="rounded-xl border bg-card">
           <summary className="flex min-h-11 cursor-pointer items-center px-4 font-medium">Earlier results · {earlier.length}</summary>
           <ul className="space-y-1 px-4 pb-4 text-sm">
             {earlier.map((run) => (

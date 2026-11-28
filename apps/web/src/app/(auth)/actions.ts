@@ -23,10 +23,15 @@ export async function signUp(_state: AuthFormState, form: FormData): Promise<Aut
   if (!input.ok) return { error: input.error };
   const supabase = await createClient();
   if (!supabase) return { error: AUTH_MESSAGES.notConfigured };
-  const { data, error } = await supabase.auth.signUp({ email: input.email, password: input.password });
+  const origin = await siteOrigin();
+  if (!origin) return { error: AUTH_MESSAGES.notConfigured };
+  const { data, error } = await supabase.auth.signUp({
+    email: input.email, password: input.password,
+    options: { emailRedirectTo: `${origin}/auth/confirm?next=/map` },
+  });
   if (error) return { error: authErrorMessage(error) };
   // With email confirmation on, there is no session until the link is opened.
-  if (!data.session) return { notice: "Check your email and open the link to confirm your account. Then sign in." };
+  if (!data.session) return { notice: "Check your email and open the link to confirm your account and open your map." };
   redirect(HOME_PATH);
 }
 

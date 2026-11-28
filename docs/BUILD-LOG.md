@@ -137,3 +137,9 @@ Both checks replay the learner’s regression against consecutive commits in dis
 ## T28 · Unit 2.6 · Debugging and own-build checks
 
 The debugging check repeats historic report cards for active and withdrawn pupils. The own-build check exercises sorted membership history, gaps and an open placement. The seeded debugging and empty project checks failed and both solved copies passed. Content generation, lint, typecheck and build succeeded. All 27 offline suites passed.
+
+## T33 · Academy screens and signup confirmation
+
+Applied the approved light and dark colours, locally served fonts, lesson reading width and glossary styling. Phones have four tabs and computers have a sidebar. The top bar and Me page share a device-saved theme switch. Every project level shows numbered steps. Half-guided and independent steps have individually folded hints. The public home describes nine core modules plus Python. Existing signup links to the home page now pass their code to the confirmation route and open the map after a successful exchange.
+
+Lint, typecheck and the production build succeeded. All 27 offline suites and all 13 browser suites passed. The screen audit covered 36 light and dark states. The shell test passed 12 checks and the project page passed 27. The auth test used a fake exchange client. The owner can verify delivery with a real confirmation email after deployment and should allow the site's /auth/confirm redirect in Supabase. T28 finished at fa8a8f1 with 24 separately verified checks. T29, T30 and T31 were already present. Next is module 3.

@@ -19,7 +19,7 @@ export function ProgressView({ modules, projectsDone, quizzesPassed, next }: {
       <h1 className="text-xl font-semibold">Progress</h1>
       <dl className="grid grid-cols-2 gap-2">
         {[[projectsDone, "projects done"], [quizzesPassed, "quizzes passed"]].map(([n, label]) => (
-          <div key={label} className="rounded-xl border bg-card p-3 text-center shadow-sm">
+          <div key={label} className="rounded-xl border bg-card p-3 text-center">
             <dt className="sr-only">{label}</dt>
             <dd className="text-2xl font-semibold">{n}</dd>
             <dd aria-hidden="true" className="text-xs text-muted-foreground">{label}</dd>
@@ -30,7 +30,7 @@ export function ProgressView({ modules, projectsDone, quizzesPassed, next }: {
       {modules.map((m) => (
         <section key={m.slug} aria-labelledby={`p-${m.slug}`} className="space-y-2">
           <h2 id={`p-${m.slug}`} className="font-semibold">Module {m.label} · {m.title}</h2>
-          <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
+          <div className="overflow-x-auto rounded-xl border bg-card">
             <table className="w-full min-w-[20rem] text-sm">
               <thead className="text-left text-muted-foreground">
                 <tr><th className="px-3 py-2 font-medium">Project</th><th className="px-2 py-2 text-center font-medium">Done</th><th className="px-2 py-2 text-center font-medium">Check</th><th className="px-2 py-2 text-center font-medium">Review</th><th className="px-2 py-2 text-center font-medium">Due</th></tr>

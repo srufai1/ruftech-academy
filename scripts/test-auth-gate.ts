@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { confirmEmailLink } from "../apps/web/src/lib/auth/confirm.ts";
 import { decideGate, HOME_PATH, SIGN_IN_PATH } from "../apps/web/src/lib/auth/gate.ts";
 import { createClaimsLoader } from "../apps/web/src/lib/auth/claims.ts";
 import { AUTH_MESSAGES, authErrorMessage, readCredentials, readEmail, readNewPassword, safeNext } from "../apps/web/src/lib/auth/messages.ts";
@@ -12,6 +13,17 @@ import { isValidSupabaseUrl } from "../apps/web/src/lib/supabase/env.ts";
 let checks = 0;
 const ok = (value: unknown, label: string) => { assert.ok(value, label); checks++; };
 const same = (a: unknown, b: unknown, label: string) => { assert.deepEqual(a, b, label); checks++; };
+
+// Signup links and password-recovery links exchange the code before entering a protected page.
+const exchanged: string[] = [];
+const auth = {
+  async exchangeCodeForSession(code: string) { exchanged.push(code); return { error: code === "expired" }; },
+  async verifyOtp() { return { error: null }; },
+};
+same(await confirmEmailLink(new URLSearchParams("code=signup-test&next=/map"), auth), "/map", "signup exchange opens the map");
+same(exchanged, ["signup-test"], "the signup code was exchanged once");
+same(await confirmEmailLink(new URLSearchParams("code=expired&next=/map"), auth), "/forgot-password?link=expired", "a failed exchange cannot open the map");
+same(await confirmEmailLink(new URLSearchParams("type=recovery&token_hash=example"), auth), "/reset-password", "recovery keeps its original destination");
 
 // The four gate cases.
 same(decideGate("/map", false), { kind: "redirect", to: SIGN_IN_PATH }, "signed out: /map goes to /sign-in");

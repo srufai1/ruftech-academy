@@ -1,7 +1,7 @@
 /**
  * Splits a lab's Markdown into its "## " sections and decides what each guidance
  * level shows (T10). Pure. "## " lines inside code fences are not headings.
- * Rules: "Steps" shows only in guided projects; "Hints" in guided and half-guided ones.
+ * Every level shows its steps. Guidance controls how the hints are presented.
  */
 export type Guidance = "guided" | "half" | "independent";
 export type Section = { heading: string; body: string };
@@ -29,7 +29,7 @@ export function countItems(body: string): number {
   return body.split(/\r?\n/).filter((l) => /^(\d+\.|[-*]) /.test(l)).length;
 }
 
-export function projectParts(lab: string, guidance: Guidance) {
+export function projectParts(lab: string) {
   const { intro, sections } = splitSections(stripTitle(lab));
   const steps = sections.find(isSteps) ?? null;
   const hints = sections.find(isHints) ?? null;
@@ -37,8 +37,8 @@ export function projectParts(lab: string, guidance: Guidance) {
   return {
     intro,
     task,
-    steps: guidance === "guided" ? steps : null,
-    hints: guidance === "guided" || guidance === "half" ? hints : null,
+    steps,
+    hints,
   };
 }
 

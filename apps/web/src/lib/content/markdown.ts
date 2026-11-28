@@ -65,5 +65,37 @@ md.core.ruler.after("inline", "lesson_glossary", state => {
 });
 
 export function renderLessonMarkdown(source: string): string {
-  return md.render(source, { lessonGlossary: true });
+  const env = { lessonGlossary: true };
+  const tokens = md.parse(source, env);
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i]?.type !== "paragraph_open" || tokens[i+1]?.content !== "**In simple words**") continue;
+    tokens[i]!.attrJoin("class", "simple-label");
+    if (tokens[i+3]?.type === "paragraph_open") tokens[i+3]!.attrJoin("class", "simple-picture");
+  }
+  return md.renderer.render(tokens, md.options, env);
+}
+
+/** Build disclosures from Markdown tokens so lesson input is escaped by the same renderer. */
+export function renderSteps(source: string, foldHints: boolean): string {
+  // Two-digit Markdown markers need an extra space to keep a following hint inside the item.
+  let indent = 0;
+  source = source.split("\n").map(line => {
+    const step = /^(\d+\. )/.exec(line);
+    if (step) indent = step[1]!.length;
+    if (/^ +\*\*Hint\.\*\*/.test(line)) return " ".repeat(indent) + line.trimStart();
+    return line;
+  }).join("\n");
+  if (!foldHints) return renderMarkdown(source);
+  const env = {};
+  const tokens = md.parse(source, env);
+  for (let i = 1; i < tokens.length - 1; i++) {
+    const inline = tokens[i]!;
+    if (inline.type !== "inline" || !inline.content.startsWith("**Hint.** ") || tokens[i-1]?.type !== "paragraph_open") continue;
+    tokens[i-1]!.type = "html_block";
+    tokens[i-1]!.content = '<details class="hint-fold"><summary>Show a hint</summary><p>';
+    inline.children = inline.children?.slice(3) ?? [];
+    tokens[i+1]!.type = "html_block";
+    tokens[i+1]!.content = "</p></details>";
+  }
+  return md.renderer.render(tokens, md.options, env);
 }

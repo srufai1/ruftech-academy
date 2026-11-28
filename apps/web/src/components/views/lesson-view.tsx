@@ -32,9 +32,9 @@ export function LessonView(props: LessonViewProps) {
         <p className="text-sm text-muted-foreground">Lesson{props.read ? " · read" : ""} · Unit {unitEstimate(props.minutes)}</p>
         <Link href="/glossary" className="inline-flex min-h-11 items-center text-sm underline">Course glossary</Link>
       </header>
-      <section aria-label="Lesson" className="md" dangerouslySetInnerHTML={{ __html: props.lessonHtml }} />
-      <section aria-label="Guided example" className="md border-t pt-6" dangerouslySetInnerHTML={{ __html: props.exampleHtml }} />
-      <details className="rounded-xl border bg-card px-4 shadow-sm">
+      <section aria-label="Lesson" className="md lesson-reading" dangerouslySetInnerHTML={{ __html: props.lessonHtml }} />
+      <section aria-label="Guided example" className="md lesson-reading border-t pt-6" dangerouslySetInnerHTML={{ __html: props.exampleHtml }} />
+      <details className="rounded-xl border bg-card px-4">
         <summary className="flex min-h-11 cursor-pointer items-center font-medium">In GPIS</summary>
         <p className="pb-4 text-sm text-muted-foreground">{props.gpisPart}. Open it after your own attempt.</p>
       </details>

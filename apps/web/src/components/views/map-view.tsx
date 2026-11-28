@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import type { CourseItem, ModuleRow } from "@/lib/progress/summary";
 
 const STATUS_ICON = {
-  done: <CheckCircle2 className="size-5 text-primary" />,
-  active: <CircleDot className="size-5 text-primary" />,
+  done: <CheckCircle2 className="size-5 text-success" />,
+  active: <CircleDot className="size-5 text-[var(--acc)]" />,
   "not-started": <Circle className="size-5 text-muted-foreground" />,
 } as const;
 
@@ -25,22 +25,22 @@ export function MapView({ next, nextLine, modules, isNew }: {
     <div className="mx-auto w-full min-w-0 max-w-3xl space-y-6">
       <h1 className="text-xl font-semibold">Course map</h1>
       {isNew && next ? (
-        <section className="space-y-3 rounded-xl border bg-card p-4 shadow-sm">
+        <section className="space-y-3 rounded-xl border bg-card p-4">
           <p className="font-medium">Start with Module 1</p>
           <Button asChild size="lg" className="w-full sm:w-auto"><Link href={next.href}>Start</Link></Button>
         </section>
       ) : next ? (
         <section aria-labelledby="continue" className="space-y-2">
           <h2 id="continue" className="text-sm font-semibold text-muted-foreground">Continue</h2>
-          <RaisedRow href={next.href} title={`${next.label} ${next.title}`} line={nextLine} className="border-primary/40" />
+          <RaisedRow href={next.href} title={`${next.label} ${next.title}`} line={nextLine} className="border-[var(--acc)]" />
         </section>
       ) : (
-        <p className="rounded-xl border bg-card p-4 shadow-sm">You have finished every item written so far.</p>
+        <p className="rounded-xl border bg-card p-4">You have finished every item written so far.</p>
       )}
-      <ul aria-label="Modules" className="grid grid-cols-1 gap-2">
+      <ul aria-label="Modules" className="divide-y rounded-xl border bg-card">
         {modules.map((row) => (
           <li key={row.slug}>
-            <RaisedRow href={`/map/${row.slug}`} title={`${row.label}  ${row.title}`} line={[moduleLine(row), moduleEstimate(row.units)].filter(Boolean).join(" · ")} icon={STATUS_ICON[row.status]}>
+            <RaisedRow href={`/map/${row.slug}`} title={`${row.label}  ${row.title}`} className="rounded-none border-0 bg-transparent" line={[moduleLine(row), moduleEstimate(row.units)].filter(Boolean).join(" · ")} icon={STATUS_ICON[row.status]}>
               {row.status === "active" && row.projectsTotal > 0 ? (
                 <span className="mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-muted" role="progressbar"
                   aria-label={`${row.projectsDone} of ${row.projectsTotal} projects`} aria-valuemin={0} aria-valuemax={row.projectsTotal} aria-valuenow={row.projectsDone}>

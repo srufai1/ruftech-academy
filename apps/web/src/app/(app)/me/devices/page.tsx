@@ -30,7 +30,7 @@ export default async function DevicesPage() {
       ) : (
         <ul className="space-y-2">
           {devices.map((d) => (
-            <li key={d.id} className="flex min-w-0 items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-sm">
+            <li key={d.id} className="flex min-w-0 items-center gap-3 rounded-xl border bg-card px-4 py-3">
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{d.label || "Unnamed device"}</span>
                 <span className="block text-sm text-muted-foreground">

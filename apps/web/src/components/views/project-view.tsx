@@ -46,13 +46,19 @@ export function ProjectView(p: ProjectViewProps) {
 
       {p.steps || p.hints ? (
         <div className="space-y-2">
-          {p.steps ? <Fold title={`Steps (${p.steps.count})`} html={p.steps.html} /> : null}
+          {p.steps ? (
+            <section aria-label="Steps" className="space-y-3">
+              <h2 className="font-semibold">Steps ({p.steps.count})</h2>
+              {p.guidanceLabel === "Independent" ? <p className="text-sm text-muted-foreground">{SITE.independentHint}</p> : null}
+              <div className="md" dangerouslySetInnerHTML={{ __html: p.steps.html }} />
+            </section>
+          ) : null}
           {p.hints ? <Fold title={`Hints (${p.hints.count})`} html={p.hints.html} /> : null}
         </div>
       ) : null}
 
       {p.checks.map(({ id, kind, runs }) => (
-        <section key={id} aria-labelledby={`run-${id}`} className="space-y-2">
+        <section key={id} aria-labelledby={`run-${id}`} className="space-y-3 rounded-xl border bg-card p-4">
           <h2 id={`run-${id}`} className="font-semibold">{p.checks.length === 1 ? "Run in your terminal" : SITE.checkLabels[kind]}</h2>
           <CopyCommand command={`npx academy check ${id}`} quiet={p.passedNow || kind !== "main"} />
           <h3 className="font-semibold">Last result</h3>
@@ -77,7 +83,7 @@ export function ProjectView(p: ProjectViewProps) {
 
 function Fold({ title, html }: { title: string; html: string }) {
   return (
-    <details className="rounded-xl border bg-card px-4 shadow-sm">
+    <details className="rounded-xl border bg-card px-4">
       <summary className="flex min-h-11 cursor-pointer items-center font-medium">{title}</summary>
       <div className="md pb-4" dangerouslySetInnerHTML={{ __html: html }} />
     </details>

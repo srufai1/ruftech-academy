@@ -38,7 +38,7 @@ export function ReviewView(p: ReviewViewProps) {
       {p.open ? (
         <div data-slot="review-form">{p.form}</div>
       ) : (
-        <section className="space-y-2 rounded-xl border bg-card p-4 shadow-sm">
+        <section className="space-y-2 rounded-xl border bg-card p-4">
           <h2 className="font-semibold">Opens after a pass</h2>
           <p className="text-sm text-muted-foreground">
             The self-review opens when your work passes the current check (v{p.version}). Run <code>{p.command}</code> in your terminal.
@@ -57,7 +57,7 @@ export function ReviewView(p: ReviewViewProps) {
           <ul className="space-y-2">
             {p.revisions.map((r) => (
               <li key={r.revision}>
-                <details className="rounded-xl border bg-card shadow-sm">
+                <details className="rounded-xl border bg-card">
                   <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 px-4 py-2 font-medium">
                     Revision {r.revision} <span className="text-sm font-normal text-muted-foreground">· {r.when}</span>
                   </summary>
@@ -84,7 +84,7 @@ export function ReviewView(p: ReviewViewProps) {
 
 function Fold({ title, html }: { title: string; html: string }) {
   return (
-    <details className="rounded-xl border bg-card shadow-sm">
+    <details className="rounded-xl border bg-card">
       <summary className="flex min-h-11 cursor-pointer items-center px-4 font-medium">{title}</summary>
       <div className="md space-y-3 px-4 pb-4" dangerouslySetInnerHTML={{ __html: html }} />
     </details>

@@ -16,7 +16,7 @@ export function ModuleView({ module, progress }: { module: OutlineModule; progre
         <p className="text-sm text-muted-foreground">{module.guidanceLabel} · {module.weeks} weeks{module.units.length > 0 && ` · ${moduleEstimate(module.units)}`}</p>
       </div>
       {module.units.length === 0 ? (
-        <p className="rounded-xl border bg-card p-4 shadow-sm">This module&apos;s units are not written yet. You can read the plan in the curriculum.</p>
+        <p className="rounded-xl border bg-card p-4">This module&apos;s units are not written yet. You can read the plan in the curriculum.</p>
       ) : module.units.map((unit) => (
         <section key={unit.id} aria-labelledby={`unit-${unit.id}`} className="space-y-2">
           <h2 id={`unit-${unit.id}`} className="text-sm font-semibold text-muted-foreground">{unit.label} {unit.title} · {unitEstimate(unit.minutes)}</h2>

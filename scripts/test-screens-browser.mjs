@@ -43,7 +43,7 @@ const steps = [
 const run = (id, passed) => ({ id, passed, commit_sha: "a1b2c3d4", tree_clean: true, checker_version: "0.1.0", created_at: "2026-11-13T20:59:00Z",
   results: { steps: passed ? steps.map((s) => ({ ...s, outcome: "pass", reasons: [] })) : steps }, check_definitions: { item_slug: "m1-p1", version: "1.0.0" } });
 async function project(runs, revisions) {
-  const p = projectParts(read("lab.md"), "guided");
+  const p = projectParts(read("lab.md"));
   const fold = (s) => (s ? { count: countItems(s.body), html: renderMarkdown(s.body) } : null);
   const shown = toRunViews(runs, new Map([["m1-p1", "1.0.0"]])).map((r) => ({ ...r, when: formatWhen(r.recordedAt, "Africa/Accra") }));
   const passed = shown.some((r) => r.passed && r.currentVersion);
@@ -112,7 +112,7 @@ await withPhone(async (page) => {
   for (const scheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: scheme });
     for (const [label, render, main] of SCREENS) {
-      await page.setContent(await render());
+      await page.setContent((await render()).replace("<html ", `<html data-mode="${scheme}" `));
       problems.push(...(await audit(page, `${label} (${scheme})`, { main })));
       audited++;
     }

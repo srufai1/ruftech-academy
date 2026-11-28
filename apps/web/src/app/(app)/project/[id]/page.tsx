@@ -4,7 +4,7 @@ import { PageError } from "@/components/page-error";
 import { ProjectView } from "@/components/views/project-view";
 import { requireLearner } from "@/lib/auth/learner";
 import { getUnitByProject, moduleOfUnit } from "@/lib/content/load";
-import { renderMarkdown } from "@/lib/content/markdown";
+import { renderMarkdown, renderSteps } from "@/lib/content/markdown";
 import { countItems, projectParts } from "@/lib/content/sections";
 import { formatWhen, readRuns, toRunViews } from "@/lib/check-runs/read";
 import { Deployments } from "./deployments";
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
     runs: toRunViews(runRows[i]!, versions).map(r => ({ ...r, when: formatWhen(r.recordedAt, timeZone) })),
   }));
   const mod = moduleOfUnit(unit);
-  const parts = projectParts(unit.lab, unit.meta.guidance);
+  const parts = projectParts(unit.lab);
   const fold = (s: { body: string } | null) => (s ? { count: countItems(s.body), html: renderMarkdown(s.body) } : null);
   // Mockup 04: after a pass of the current version, the self-review is the main action.
   const passedNow = checks[0]!.runs.some((r) => r.passed && r.currentVersion);
@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
       guidanceLabel={GUIDANCE_LABEL[unit.meta.guidance]}
       introHtml={renderMarkdown(parts.intro)}
       task={parts.task.map((s) => ({ heading: s.heading, html: renderMarkdown(s.body) }))}
-      steps={fold(parts.steps)}
+      steps={parts.steps ? { count: countItems(parts.steps.body), html: renderSteps(parts.steps.body, unit.meta.guidance !== "guided") } : null}
       hints={fold(parts.hints)}
       debuggingHtml={renderMarkdown(unit.debuggingLab)}
       ownBuildHtml={renderMarkdown(unit.ownBuild)}

@@ -1,3 +1,4 @@
+import { ThemeSwitch } from "@/components/theme-switch";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/config/site";
@@ -9,9 +10,9 @@ export default function LandingPage() {
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
       <header className="flex items-center justify-between gap-4 border-b px-4 py-2">
         <span className="font-semibold">{SITE.name}</span>
-        <Button asChild variant="ghost">
+        <div className="flex items-center gap-1"><ThemeSwitch /><Button asChild variant="ghost">
           <Link href="/sign-in">Sign in</Link>
-        </Button>
+        </Button></div>
       </header>
       <main className="flex flex-1 flex-col divide-y">
         <section className="space-y-6 px-4 py-10">
