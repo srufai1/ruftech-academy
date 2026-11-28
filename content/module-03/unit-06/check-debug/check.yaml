@@ -1,0 +1,37 @@
+id: m3-p6-debug
+title: Repair the multi-page register
+version: 1.0.0
+unit: m3-u6
+requires:
+- wsl
+- node
+lab:
+  root: print-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: headings
+  kind: tests
+  title: A semantic header and 45 rows
+  required: true
+  files:
+  - tests/headings.test.mjs
+- id: paper
+  kind: tests
+  title: One portrait rule and unbroken rows
+  required: true
+  files:
+  - tests/paper.test.mjs

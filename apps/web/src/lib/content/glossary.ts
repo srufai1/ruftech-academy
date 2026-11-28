@@ -206,4 +206,10 @@ export const glossary = [
       ["hydration-mismatch", "Hydration mismatch", "The browser’s first render disagrees with the server’s page.", "React detects a difference while attaching client behaviour to server-rendered HTML."],
     ],
   },
+  {
+    unit: "Unit 3.6 · Printing",
+    terms: [
+      ["page-box", "Page box", "The printable sheet with its margins and content area.", "In paged media, the CSS page box describes the dimensions and margins controlled by @page."],
+    ],
+  },
 ] as const;

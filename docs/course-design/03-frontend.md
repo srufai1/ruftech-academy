@@ -1036,7 +1036,16 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a report laid on A4 paper; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://nextjs.org/docs/app) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Try paper as a second view — [Styles for printed pages](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing) (read · 508 words · about 3 min)
+- Set the page box once — [Set paper size and margins with @page](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@page) (read · 999 words · about 5 min)
+- Remove the controls from paper — [Hide screen controls in print media](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media) (read · 1713 words · about 9 min)
+- Give documents one letterhead — [Pass document content as children](https://react.dev/learn/passing-props-to-a-component) (read · 1520 words · about 8 min)
+- Keep a row together — [Keep rows together with break-inside](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/break-inside) (read · 889 words · about 5 min)
+- Make meaning survive black ink — [Use of colour in accessible documents](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) (read · 1692 words · about 9 min)
+- Leave missing values empty — [Preserve a zero with nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) (read · 779 words · about 4 min)
+- Know which document you are printing — [Print the current document](https://developer.mozilla.org/en-US/docs/Web/API/Window/print) (read · 125 words · about 1 min)
 
 
 | § | Section | Key ideas |
@@ -1155,8 +1164,7 @@ tiny Client Component.
 | `print-media` (T35) | page | no | Open the Basic 3 class list with `media: print`. Use `expect_text` for the school name and class title. Mark each shell area and each screen-only control (including Print and Back) with `data-testid="screen-only"`; `expect_count: { testid: screen-only, count: 0 }` checks visibility. Repeat on the student summary with `goto`. Keep the HTML coverage check for all buttons and the CSS assertion for A4 portrait. |
 | `static` | static | yes | `run: [lint, tsc, build]` |
 
-The sample data contract gains one fact for this unit: student 7 has `middleName: null` and
-`guardianPhone: null`.
+Use student 3 from the shared unit 3.3 fixture for the empty-cell check. This record already has both `middleName: null` and `guardianPhone: null`.
 
 Messages: `one-header` "School details are read in more than one print file. Only the
 shared print page may draw the letterhead." `one-page-rule` "There must be exactly one

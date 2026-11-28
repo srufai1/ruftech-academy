@@ -183,3 +183,11 @@ Published the local score draft, desktop variation and broken-draft exercise. El
 The inherited app passed only the static step. The solved copies passed all 15 main steps, three desktop-variation steps and three debugging steps. The seeded bug failed all three. At 360px the attendance example restored a valid note, refused an oversized one, warned only during an invalid edit and moved keyboard focus to the next pupil.
 
 Content generation wrote 95 items and 51 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.4 is commit 1073294.
+
+## Module 3 · Unit 3.6 · Printing
+
+Published class lists, individual summaries, a seven-pupil batch and a broken 45-row register. The empty-cell check uses student 3, who already has both missing fields in the protected unit 3.3 fixture. Eight section readings were opened and measured. The lesson distinguishes the desktop print exercise from the live phone PDF workflow under D-190.
+
+The inherited main check passed only static checks. The solved app passed all ten main steps, including the optional print-media step, and all three own-build steps. The debugging exercise went from three failures to three passes. A PDF exposed an eighth blank sheet in the first batch. Breaking before adjacent summaries produced seven pupils on seven sheets. The repaired register kept its headings on four sheets. The notice example printed all 60 events on four A4 pages.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.5 is commit 0d611d4. The clean WSL walkthrough remains open in OWNER-QUESTIONS.md.

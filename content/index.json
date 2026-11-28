@@ -937,6 +937,51 @@
       "title": "Desktop score grid",
       "guidance": "half",
       "content_hash": "20db2c4c2c3a508a366442d4d03cd1cb988b15e85ca987cd6584522c17d23fbf"
+    },
+    {
+      "slug": "m3-u6",
+      "kind": "unit",
+      "parent_slug": "m3",
+      "position": 6,
+      "title": "Printing",
+      "guidance": "half",
+      "content_hash": "28ced959afa5590080afe9a4868d775231f39919a5eb97b5a6ecfce1d30f951d"
+    },
+    {
+      "slug": "m3-u6-quiz",
+      "kind": "quiz",
+      "parent_slug": "m3-u6",
+      "position": 1,
+      "title": "Printing a shared document",
+      "guidance": "half",
+      "content_hash": "2690ec6a00dace449afcd6145938a442dddd98dd49adea86c8f157783d9f05eb"
+    },
+    {
+      "slug": "m3-p6",
+      "kind": "project",
+      "parent_slug": "m3-u6",
+      "position": 2,
+      "title": "Print layer",
+      "guidance": "half",
+      "content_hash": "d36869ad0484e84876fea50f2ae25e3f9483a6ab764ce2504e89d21edd5faf4c"
+    },
+    {
+      "slug": "m3-p6-debug",
+      "kind": "check",
+      "parent_slug": "m3-p6",
+      "position": 1,
+      "title": "Repair the multi-page register",
+      "guidance": "half",
+      "content_hash": "f68ddfe651cb9d3eba82d36754f37bb1a3a6b223e891cc34b670e6327d976e15"
+    },
+    {
+      "slug": "m3-p6-own",
+      "kind": "check",
+      "parent_slug": "m3-p6",
+      "position": 2,
+      "title": "Batch student summaries",
+      "guidance": "half",
+      "content_hash": "27a9d48f6759c67b76877768eb43e6a412a6159ad4af4497621153f088af1fba"
     }
   ]
 }

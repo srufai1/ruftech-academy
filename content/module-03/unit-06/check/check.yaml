@@ -1,0 +1,115 @@
+id: m3-p6
+title: Print layer
+version: 1.0.0
+unit: m3-u6
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: one-header
+  kind: tests
+  title: One shared header reads the school details
+  required: true
+  files:
+  - tests/header.test.mjs
+- id: one-page-rule
+  kind: tests
+  title: One portrait paper-size rule
+  required: true
+  files:
+  - tests/paper.test.mjs
+- id: unknown-404
+  kind: tests
+  title: Unknown records return 404
+  required: true
+  files:
+  - tests/status.test.mjs
+- id: class-list-html
+  kind: tests
+  title: Numbered roll in register order
+  required: true
+  files:
+  - tests/register.test.mjs
+- id: print-hidden-html
+  kind: tests
+  title: Screen-only controls and document links
+  required: true
+  files:
+  - tests/controls.test.mjs
+- id: blank-is-blank
+  kind: tests
+  title: Missing student details are empty cells
+  required: true
+  files:
+  - tests/blank.test.mjs
+- id: class-list
+  kind: page
+  title: Class list
+  required: true
+  url: http://localhost:3000/print/class-list/basic-3
+  expect:
+    status: 200
+    no_sideways_scroll: true
+  actions:
+  - expect_text: Great Pakyiman International School
+  - expect_text: Class list — Basic 3
+  - expect_text: 'On roll: 7'
+  - expect_text: Godfred Kofi Asante
+  - expect_text: Printed
+- id: student-summary
+  kind: page
+  title: Student summary
+  required: true
+  url: http://localhost:3000/print/student/2
+  expect:
+    status: 200
+    no_sideways_scroll: true
+  actions:
+  - expect_text: Great Pakyiman International School
+  - expect_text: Ama Serwaa Birikran
+  - expect_text: Basic 2
+  - expect_text: Basic 3
+  - expect_text: Printed
+- id: print-media
+  kind: page
+  title: Print media
+  required: false
+  url: http://localhost:3000/print/class-list/basic-3
+  expect:
+    status: 200
+    no_sideways_scroll: true
+  actions:
+  - expect_text: Great Pakyiman International School
+  - expect_text: Class list — Basic 3
+  - expect_count:
+      testid: screen-only
+      count: 0
+  - goto: /print/student/2
+  - expect_text: Ama Serwaa Birikran
+  - expect_text: Printed
+  - expect_count:
+      testid: screen-only
+      count: 0
+  media: print
+- id: static
+  kind: static
+  title: Lint, typecheck and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build
+messages:
+  one-header: School details are missing from the shared letterhead or read in another print file.
+  one-page-rule: The project needs one A4 portrait rule with margins.
+  unknown-404: An unknown class or student did not return 404.
+  class-list-html: The numbered roll is missing a heading, name or correctly ordered pupil.
+  print-hidden-html: A screen control would print or a document link is missing.
+  blank-is-blank: A missing value is shown as something other than an empty cell.
+  class-list: The class list is missing expected content or scrolls sideways.
+  student-summary: The summary is missing expected content or scrolls sideways.
+  print-media: The letterhead or screen-only controls have the wrong print visibility.
+  static: Lint, typecheck or build reported a problem.

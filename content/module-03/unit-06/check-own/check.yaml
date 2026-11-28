@@ -1,0 +1,41 @@
+id: m3-p6-own
+title: Batch student summaries
+version: 1.0.0
+unit: m3-u6
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: batch-print
+  kind: page
+  title: Batch print
+  required: true
+  url: http://localhost:3000/print/class-summaries/basic-3
+  expect:
+    status: 200
+    no_sideways_scroll: true
+  actions:
+  - expect_text: Basic 3
+  - expect_text: '7'
+  - expect_text: Godfred Kofi Asante
+  - expect_text: Nana Frimpong
+  - expect_count:
+      testid: batch-summary
+      count: 7
+  media: print
+- id: breaks
+  kind: tests
+  title: Each summary starts a new sheet except after the final pupil
+  required: true
+  files:
+  - tests/breaks.test.mjs
+- id: comparison
+  kind: doc
+  title: Explain the paper and ID card choices
+  required: true
+  expect:
+    path: notes/unit-3-6.md
+    min_words: 12

@@ -1,0 +1,109 @@
+{
+  "id": "m3-u6-quiz",
+  "title": "Printing a shared document",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "For the desktop browser document in D-07, which layout applies?",
+      "options": [
+        "Landscape for a wide table",
+        "An image of each screen",
+        "Browser printing with A4 portrait print styles",
+        "A separate layout for every printer"
+      ],
+      "answer": 2,
+      "why": "D-07 selects one portrait layout; D-190 separately explains phone PDF delivery.",
+      "wrong": {
+        "0": "The document keeps its portrait orientation.",
+        "1": "A screen image loses semantic text.",
+        "3": "D-33 uses a shared print layer."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Under D-33, what is built first?",
+      "options": [
+        "The shared print layer",
+        "The first report card",
+        "One private header per document",
+        "A standalone ID card route"
+      ],
+      "answer": 0,
+      "why": "Later documents reuse the same header and paper rules.",
+      "wrong": {
+        "1": "The report card consumes the shared layer.",
+        "2": "Copies can drift apart.",
+        "3": "One route cannot establish the shared layer by itself."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A visible Back link gets print:hidden. What happens?",
+      "options": [
+        "It disappears everywhere",
+        "It appears only on paper",
+        "It requires a click handler to disappear",
+        "It stays on screen and disappears on paper"
+      ],
+      "answer": 3,
+      "why": "The print media variant applies when printing.",
+      "wrong": {
+        "0": "The screen style is unaffected.",
+        "1": "The variant hides it during printing.",
+        "2": "CSS selects the media directly."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "A pupil has no Science score. Under D-10, what prints in the score cell?",
+      "options": [
+        "0",
+        "An empty cell",
+        "N/A",
+        "A dash"
+      ],
+      "answer": 1,
+      "why": "A missing assessment is different from an earned zero.",
+      "wrong": {
+        "0": "Zero records an assessed score.",
+        "2": "D-10 specifies blank.",
+        "3": "A dash adds a printed mark."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Two document routes contain the same literal school name. What problem will an address or branding change expose?",
+      "options": [
+        "The letterheads can drift apart",
+        "A heading cannot be printed",
+        "Only one route may have a header",
+        "Every route needs a separate logo"
+      ],
+      "answer": 0,
+      "why": "Both documents should use the shared component and configuration.",
+      "wrong": {
+        "1": "Headings are valid print content.",
+        "2": "Many routes can reuse one header.",
+        "3": "The configured logo can be shared."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Which declaration helps keep a register row together?",
+      "options": [
+        "overflow: hidden",
+        "position: fixed",
+        "break-inside: avoid",
+        "font-weight: bold"
+      ],
+      "answer": 2,
+      "why": "It requests a break outside the row when the row fits on a page.",
+      "wrong": {
+        "0": "Clipping can hide data.",
+        "1": "Fixed positioning does not keep the row together.",
+        "3": "Font weight controls appearance."
+      }
+    }
+  ]
+}
