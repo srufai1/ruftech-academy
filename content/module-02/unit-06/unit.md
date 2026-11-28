@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m2-u6
 title: Types that model the school
 module: 2

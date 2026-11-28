@@ -1,0 +1,21 @@
+id: m2-p6-own
+title: Own build · A year in memberships
+version: 1.0.0
+unit: m2-u6
+requires:
+- wsl
+pass: all-required
+steps:
+- id: contract
+  kind: tests
+  title: The variation handles its documented inputs
+  required: true
+  files:
+  - tests/contract.test.mjs
+- id: notes
+  kind: doc
+  title: The project notes describe the tested cases
+  required: true
+  expect:
+    path: notes/unit-2-6.md
+    min_words: 12

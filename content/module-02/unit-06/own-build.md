@@ -17,11 +17,9 @@ Work in `~/projects/school-system`.
    first.
 5. `notes/unit-2-6.md`: draw this student's timeline in text.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the five requirements and run a command that
-proves each. `npm run typecheck`, `npm test` and `./scripts/verify.sh` must pass, and
-`npx academy check m2-p6` still passes.
+From `~/projects/school-system`, run `npx academy check m2-p6-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

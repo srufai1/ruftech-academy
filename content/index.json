@@ -675,7 +675,7 @@
       "position": 6,
       "title": "Types that model the school",
       "guidance": "guided",
-      "content_hash": "11c17ad1267f8658e68720bb33974560c45c321e87e0b60f468cb9df0eda604c"
+      "content_hash": "fd49d423908d380495f4be81688bdcdf16e09a01531d13dde272033ab6b9d456"
     },
     {
       "slug": "m2-u6-quiz",
@@ -693,7 +693,25 @@
       "position": 2,
       "title": "Typed data shapes",
       "guidance": "guided",
-      "content_hash": "528a0aa09578749d0d9ed78e05e234bc85002734736f6b3705feda7095f5068e"
+      "content_hash": "24feea98fc855d61474f068fb779ff7bfcfca5d99b4b42a4418082ab9cb3d302"
+    },
+    {
+      "slug": "m2-p6-debug",
+      "kind": "check",
+      "parent_slug": "m2-p6",
+      "position": 1,
+      "title": "Debugging lab · The wrong class on an old card",
+      "guidance": "guided",
+      "content_hash": "5cf40420d711f943c23237a46d98cde41bfa69cb13cb47c33ae229c0efbbea0e"
+    },
+    {
+      "slug": "m2-p6-own",
+      "kind": "check",
+      "parent_slug": "m2-p6",
+      "position": 2,
+      "title": "Own build · A year in memberships",
+      "guidance": "guided",
+      "content_hash": "6a348e950abc1f5a1f1a98cc3cb8f1eb0bb0a67628b531c61ad3e4aba9cd50f1"
     }
   ]
 }

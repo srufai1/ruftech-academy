@@ -11,61 +11,14 @@ at all."
 
 ## Start
 
-```bash
-mkdir -p ~/academy-labs/scratch/u2-6-debug
-```
+Prepare the separate debugging lab and enter its folder.
 
 ```bash
-cd ~/academy-labs/scratch/u2-6-debug
+npx academy init m2-p6-debug
+cd ~/academy-labs/m2-p6-debug/work
 ```
 
-```bash
-echo '{ "type": "module", "scripts": { "test": "node --test" } }' > package.json
-```
-
-Your colleague's code. Make the two files with `nano`, exactly as shown.
-
-`card.ts`:
-
-```ts
-// The header printed at the top of a pupil's report card for one term.
-export type Student = { id: number; firstName: string; lastName: string; status: "active" | "withdrawn" | "alumni" };
-export type Membership = { studentId: number; classId: number; termIds: number[]; endedOn: string | null };
-export type SchoolClass = { id: number; name: string };
-
-export function reportHeader(student: Student, memberships: Membership[], classes: SchoolClass[], termId: number) {
-  const name = `${student.firstName} ${student.lastName}`;
-  if (student.status !== "active") return { name, className: null };
-  const current = memberships.find((m) => m.studentId === student.id && m.endedOn === null);
-  const schoolClass = classes.find((c) => c.id === current?.classId);
-  return { name, className: schoolClass?.name ?? null };
-}
-```
-
-`card.test.ts`:
-
-```ts
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { reportHeader } from "./card.ts";
-
-const T1 = 1, T2 = 2;
-const CLASSES = [{ id: 31, name: "Basic 3A" }, { id: 32, name: "Basic 3B" }];
-const AMA = { id: 1, firstName: "Ama", lastName: "Mensah", status: "active" as const };
-const YAW = { id: 2, firstName: "Yaw", lastName: "Ofori", status: "active" as const };
-const KOFI = { id: 3, firstName: "Kofi", lastName: "Boateng", status: "withdrawn" as const };
-const MEMBERSHIPS = [
-  { studentId: 1, classId: 31, termIds: [T1], endedOn: "2026-12-18" },
-  { studentId: 1, classId: 32, termIds: [T2], endedOn: null },
-  { studentId: 2, classId: 32, termIds: [T1, T2], endedOn: null },
-  { studentId: 3, classId: 31, termIds: [T1], endedOn: "2026-11-20" },
-];
-
-test("Ama's Term 2 card says Basic 3B", () => assert.equal(reportHeader(AMA, MEMBERSHIPS, CLASSES, T2).className, "Basic 3B"));
-test("Yaw's Term 2 card says Basic 3B", () => assert.equal(reportHeader(YAW, MEMBERSHIPS, CLASSES, T2).className, "Basic 3B"));
-test("the name is first name and last name", () => assert.equal(reportHeader(AMA, MEMBERSHIPS, CLASSES, T2).name, "Ama Mensah"));
-test("Yaw's Term 1 card says Basic 3B", () => assert.equal(reportHeader(YAW, MEMBERSHIPS, CLASSES, T1).className, "Basic 3B"));
-```
+Read the supplied implementation and tests, then reproduce the report.
 
 ```bash
 npm test
@@ -100,7 +53,6 @@ status and membership status are separate facts — and a past term's card is ab
 - Two new tests; the four old tests still pass.
 - D-21 is quoted in `diagnosis.md`.
 
-## Who checks it
+## Check your repair
 
-This lab is **self-reviewed**. The checker does not mark it. Compare your `diagnosis.md` with
-the five headings, and ask yourself: did I write the cause before I changed the code?
+From `~/academy-labs/m2-p6-debug/work`, run `npx academy check m2-p6-debug`. Review your diagnosis separately. What observation ruled out your first guess?
