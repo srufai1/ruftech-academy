@@ -1,4 +1,5 @@
 ---
+extra_checks: [debug, own]
 id: m2-u1
 title: Values, functions and tests
 module: 2

@@ -19,10 +19,9 @@ This is **not** a GPIS rule. The bands are yours to design. Work in
 5. `notes/unit-2-1.md` (made with `scripts/new-note.sh 2-1`): the rule in words, and one
    boundary you got wrong at first.
 
-## Who checks it
+## Check your build
 
-This build is **self-reviewed**. Go through the five requirements and run a command that
-proves each. `npm test` and `./scripts/verify.sh` must pass.
+From `~/projects/school-system`, run `npx academy check m2-p1-own`. Use your notes to explain the examples you ran.
 
 ## Then compare with GPIS
 

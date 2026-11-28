@@ -450,7 +450,7 @@
       "position": 1,
       "title": "Values, functions and tests",
       "guidance": "guided",
-      "content_hash": "edda0d3f05e412d40d2e3f183ee057c67613661dd482083a1de4798c7e06e7ad"
+      "content_hash": "294217be33b108a9f8002dac6322e5092dc701abc3ec9d8f098542d151b9567a"
     },
     {
       "slug": "m2-u1-quiz",
@@ -468,7 +468,25 @@
       "position": 2,
       "title": "Grading scale",
       "guidance": "guided",
-      "content_hash": "1588709eb46edbc16ad9442c582cd22f5b03fc79d0a2889f52a2f3fa7e98e93b"
+      "content_hash": "0116efda5ad9e7fb5b066703fe5d4dcd6ee8911d6c9a7f0cd95e510585c6e293"
+    },
+    {
+      "slug": "m2-p1-debug",
+      "kind": "check",
+      "parent_slug": "m2-p1",
+      "position": 1,
+      "title": "Debugging lab · Missing remarks",
+      "guidance": "guided",
+      "content_hash": "1c658459304647920266458ac0283abdc77a3f333282d9f5feca42b3e1318d2f"
+    },
+    {
+      "slug": "m2-p1-own",
+      "kind": "check",
+      "parent_slug": "m2-p1",
+      "position": 2,
+      "title": "Own build · Quiz-night medals",
+      "guidance": "guided",
+      "content_hash": "c657f3f0fdd051f354fb4464ae045749e0bd4e337a97741484d884f40cfd9a96"
     },
     {
       "slug": "m2-u2",
