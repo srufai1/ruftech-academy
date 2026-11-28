@@ -77,7 +77,8 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 Expected: four lines that start with `subject=`, `issuer=`, `notBefore=` and `notAfter=`.
 Which names does the subject cover? Who signed it? How many days until `notAfter`?
 
-Stop here if you are between Part A and Part B of the lesson.
+
+If your network requires an HTTP proxy, a direct TLS connection may be unavailable. Use the proxy address supplied by your administrator with the OpenSSL `-proxy` option. Record whether you saw the proxy’s certificate or the site’s own certificate.
 
 ## Step 6 — Without TLS
 

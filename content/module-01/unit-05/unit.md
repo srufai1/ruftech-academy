@@ -4,7 +4,7 @@ title: "How the web works: one request's journey"
 module: 1
 position: 5
 guidance: guided
-minutes: 840
+minutes: { min: 660, max: 1020 }
 project: m1-p5
 gpis_part: "The path of the GPIS sign-in request: browser, DNS, TLS, Vercel, the Next.js app, Supabase"
 requires: [wsl, git]

@@ -52,3 +52,13 @@ Stop. Read this only after your `diagnosis.md` is finished.
 | B | TLS | `no alternative certificate subject name matches … 'www.school.example'` — the certificate does not cover the `www` name | The domain owner adds that name to the certificate, or sends `www` to the main name |
 | C | App | `HTTP/2 502` with `x-vercel-error: FUNCTION_INVOCATION_TIMEOUT` — the edge answered, the app function did not in time | The developer reads the function logs |
 | D | Edge cache | `x-vercel-cache: HIT`, `age: 86400` and a one-year `max-age` — the edge serves yesterday's copy | Nobody needs to repair code: empty (purge) the cache, then shorten `max-age` for pages that change |
+
+## Mistakes to diagnose
+1. "The site is down" for every error → no hop is named → read the exact message: resolve,
+   connect, certificate, status.
+2. Testing only in the browser → its cache hides the change → repeat with `curl`.
+3. Mixing up 502 and 500 → 502: the edge got no valid answer from the app; 500: the app
+   answered with a failure.
+4. Thinking HTTPS hides the host name → it does not; it hides path, headers and body.
+5. Pasting cookies or tokens into evidence files → a session is leaked → cut them out and
+   write `[removed]`.

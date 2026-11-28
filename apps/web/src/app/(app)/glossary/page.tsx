@@ -22,6 +22,11 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["branch", "Branch", "A movable name for a line of work.", "A branch reference identifies its current tip commit."],
     ["commit", "Commit", "A saved version of the project.", "A Git object refers to a tree and records its parents, authorship and message."],
   ] },
+  { unit: "Unit 1.5 · How the web works: one request's journey", terms: [
+    ["client", "Client", "The person asking for something.", "A client program initiates a request to a server."],
+    ["dns", "Dns", "A directory that looks up names.", "The Domain Name System publishes records for hostnames."],
+    ["ttl", "Ttl", "How long a copy can be kept.", "A DNS record\u2019s time to live limits the time a resolver may cache it."],
+  ] },
 ];
 
 export default function GlossaryPage() {

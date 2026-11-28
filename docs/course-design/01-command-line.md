@@ -714,7 +714,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a note passing from a pupil to the school office and back; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.gnu.org/software/bash/manual/bash.html) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- Clients and servers — [Who sends and receives HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview#components_of_http-based_systems) (read · 627 words · about 4 min)
+- Finding the server: DNS — [Looking up a hostname](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#dns_lookup) (read · 201 words · about 2 min)
+- Connecting: TCP — [The TCP handshake](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#tcp_handshake) (read · 93 words · about 1 min)
+- Trusting: TLS — [Authenticating the server](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security#server_authentication) (read · 105 words · about 1 min)
+- Speaking: HTTP — [Parts of an HTTP message](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages#anatomy_of_an_http_message) (read · 192 words · about 1 min)
+- The edge — [Managed caches at the edge](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#managed_caches) (read · 288 words · about 2 min)
+- The app — [How requests carry session state](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview#http_is_stateless_but_not_sessionless) (read · 90 words · about 1 min)
+- The database — [How row security limits returned rows](https://www.postgresql.org/docs/current/ddl-rowsecurity.html#DDL-ROWSECURITY) (read · 2372 words · about 12 min)
+- Back to the browser — [Parsing the response](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#parsing) (read · 867 words · about 5 min)
+- Caches at every hop — [When a cached response becomes stale](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) (read · 295 words · about 2 min)
+- In GPIS — [Keeping personalised responses private](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#do_not_share_with_others) (read · 59 words · about 1 min)
 
 
 | § | Section | Key ideas |

@@ -1,9 +1,9 @@
 # Check for project 1.5 "Request journey".
 # Any change in this folder needs a new version (docs/checker.md).
-# A repo project: no lab folder. Run it inside ~/projects/gpis-rebuild.
+# A repo project: no lab folder. Run it inside ~/projects/school-system.
 id: m1-p5
 title: Request journey
-version: 1.0.0
+version: 1.0.1
 unit: m1-u5
 requires: [wsl]
 

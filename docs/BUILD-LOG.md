@@ -31,3 +31,11 @@ For `Content: unit 1.3 processes, signals and ports`, content generation, lint, 
 Added section-specific pictures, examples and readings from the Git manual, and updated the glossary and the unit design. Ran the timetable example in a disposable repository. The two Tuesday edits produced the expected conflict and the deleted branch tip was recoverable from the reflog.
 
 The fresh project failed seven of eleven checks. Four existing protections already passed. After recovering the missing work and merging both calendar edits, all eleven passed. Content, lint, typecheck and build succeeded. The offline suite reported 27 passed and the lesson and task browser suites reported 2 passed. The commit title is `Content: unit 1.4 Git rescue`. Unit 1.3 is commit `37a45ed`.
+
+## T34 · Unit 1.5 · Request journey
+
+Revised eleven sections and replaced the design’s general reading with links for DNS, TCP, TLS, HTTP, row security, rendering and caching. Project 1.5 now loads the Academy sign-in page with GET and saves only public response headers. The checker’s project path changed, so its version is 1.0.1.
+
+The fresh check failed nine of ten steps. Its privacy check had nothing to reject. All ten passed with a completed journey and real DNS, certificate and HTTP evidence. The public page returned HTTP 200. This environment uses a proxy. Direct TLS did not return a certificate, the proxy presented its own certificate, and the invalid hostname produced a proxy refusal instead of the direct DNS error shown for learners.
+
+For `Content: unit 1.5 request journey`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both affected browser suites passed. Unit 1.4 is commit `2ee7a6e`.
