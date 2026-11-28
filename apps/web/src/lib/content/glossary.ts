@@ -176,4 +176,13 @@ export const glossary = [
       ["deployment", "Deployment", "A version of your work people can open.", "A built application served at an address for a particular revision."],
     ],
   },
+  {
+    unit: "Unit 3.2 · Layouts, navigation and components",
+    terms: [
+      ["route-group", "Route group", "A folder that groups pages without changing their addresses.", "Parenthesised App Router segments group routes under shared layouts without contributing to the URL."],
+      ["pathname", "Pathname", "The part of an address that names the page.", "The URL path excludes the query string and fragment identifier."],
+      ["utility-class", "Utility class", "A small reusable styling rule.", "A CSS class applying one property or a small related group of properties."],
+      ["accessible-name", "Accessible name", "The name a screen reader gives a control.", "The text exposed to accessibility APIs, derived from a label, content or another naming mechanism."],
+    ],
+  },
 ] as const;

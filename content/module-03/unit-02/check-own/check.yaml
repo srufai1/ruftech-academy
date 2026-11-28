@@ -1,0 +1,22 @@
+id: m3-p2-own
+title: Own build · Two role menus
+version: 1.0.0
+unit: m3-u2
+requires:
+- wsl
+- node
+pass: all-required
+steps:
+- id: roles
+  kind: tests
+  title: The admin and assessment menus follow the declared roles
+  required: true
+  files:
+  - tests/roles.test.mjs
+- id: comparison
+  kind: doc
+  title: Describe both menus
+  required: true
+  expect:
+    path: notes/unit-3-2.md
+    min_words: 15

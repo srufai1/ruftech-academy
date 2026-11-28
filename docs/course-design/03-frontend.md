@@ -276,7 +276,18 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with the same corridor signs outside every classroom; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://nextjs.org/docs/app) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Add a framework to a working project — [Manually install Next.js](https://nextjs.org/docs/app/getting-started/installation) (read · 1839 words · about 10 min)
+- Put related pages in a route group — [Route groups](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups) (read · 229 words · about 2 min)
+- Describe navigation once — [Rendering lists in React](https://react.dev/learn/rendering-lists) (read · 1632 words · about 9 min)
+- Fit a sidebar or bottom bar — [Fixed and static positioning](https://tailwindcss.com/docs/position) (read · 566 words · about 3 min)
+- Keep every place reachable — [Navigation menus](https://www.w3.org/WAI/tutorials/menus/structure/) (read · 376 words · about 2 min)
+- Use shadcn/ui components — [Installing shadcn/ui for Next.js](https://ui.shadcn.com/docs/installation/next) (read · 952 words · about 5 min)
+- Mark the current place — [Marking the current item with aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current) (read · 642 words · about 4 min)
+- Label every field — [Labelling form controls](https://www.w3.org/WAI/tutorials/forms/labels/) (read · 936 words · about 5 min)
+- Grow a shared configuration — [Exporting and importing modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (read · 5520 words · about 28 min)
+- Read the real role menus — [Menu buttons and keyboard behaviour](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) (read · 316 words · about 2 min)
 
 
 | § | Section | Key ideas |

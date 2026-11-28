@@ -1,0 +1,152 @@
+id: m3-p2
+title: Application shell
+version: 1.0.0
+unit: m3-u2
+requires:
+- wsl
+- node
+- git
+- playwright
+pass: all-required
+steps:
+- id: project-files
+  kind: files
+  title: Routes and a single school configuration
+  required: true
+  expect:
+  - path: src/app/layout.tsx
+    type: file
+  - path: src/app/login/page.tsx
+    type: file
+  - path: src/lib/navigation.ts
+    type: file
+  - path: src/config/school.ts
+    type: file
+  - path: src/components/app-shell.tsx
+    type: file
+  - path: src/config/school.mjs
+    type: absent
+- id: one-source
+  kind: tests
+  title: The school name has one source
+  required: true
+  run:
+    command: grep -rl Pakyiman src | wc -l | tr -d " "
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+    expect_stdout: '1
+
+      '
+- id: school-info
+  kind: tests
+  title: The existing school-info command still works
+  required: true
+  run:
+    command: node scripts/school-info.mjs
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+    expect_stdout: 'Great Pakyiman International School (GPIS)
+
+      '
+- id: nav-data
+  kind: tests
+  title: Shared navigation data
+  required: true
+  files:
+  - tests/navigation.test.mjs
+- id: old-tests
+  kind: tests
+  title: Existing tests pass
+  required: true
+  run:
+    command: npm test --silent
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+- id: pages-answer
+  kind: tests
+  title: Seven routes answer with a heading
+  required: true
+  files:
+  - tests/pages.test.mjs
+- id: shell-html
+  kind: tests
+  title: The shell marks the current place at either depth
+  required: true
+  files:
+  - tests/shell.test.mjs
+- id: login-html
+  kind: tests
+  title: The login form has labels and no phone bar
+  required: true
+  files:
+  - tests/login.test.mjs
+- id: phone-home
+  kind: page
+  title: Home fits the phone
+  required: true
+  url: http://localhost:3000/
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Home
+  - expect_text: Students
+  - expect_text: Scores
+  - expect_text: Classes
+  - expect_text: More
+- id: phone-students
+  kind: page
+  title: Students fits the phone
+  required: true
+  url: http://localhost:3000/students
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Home
+  - expect_text: Students
+  - expect_text: Scores
+  - expect_text: Classes
+  - expect_text: More
+- id: more-page
+  kind: page
+  title: Every place is reachable from More
+  required: true
+  url: http://localhost:3000/more
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Home
+  - expect_text: Students
+  - expect_text: Scores
+  - expect_text: Classes
+  - expect_text: Settings
+- id: login-page
+  kind: page
+  title: The login form fits the phone
+  required: true
+  url: http://localhost:3000/login
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Great Pakyiman International School
+  - expect_text: Username
+  - expect_text: Password
+  - expect_text: Sign in
+- id: static
+  kind: static
+  title: Lint, typecheck and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build

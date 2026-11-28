@@ -1,0 +1,126 @@
+{
+  "id": "m3-u2-quiz",
+  "title": "Two menus from one list",
+  "pass_mark": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Under GPIS decision D-254, which menu does a phone show?",
+      "answer": 1,
+      "options": [
+        "A hamburger only",
+        "A bottom bar of main places followed by More",
+        "A hamburger plus the bar",
+        "A permanent sidebar"
+      ],
+      "why": "More opens the full menu.",
+      "wrong": {
+        "0": "The decision removes the phone hamburger.",
+        "2": "Two menus duplicated the same work.",
+        "3": "The full sidebar is for computers."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Which phone destinations belong to Admin under D-254?",
+      "answer": 3,
+      "options": [
+        "Home, Students, Scores, Settings, More",
+        "Home, People, Scores, Finance, More",
+        "Home, Scores, Students, More",
+        "Home, Students, Scores, Classes, More"
+      ],
+      "why": "Settings remains accessible through More.",
+      "wrong": {
+        "0": "Settings does not replace Classes.",
+        "1": "Those are Root destinations.",
+        "2": "That is the Assessment team’s bar."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What does hidden md:flex do at 360px?",
+      "answer": 0,
+      "options": [
+        "The element is hidden",
+        "It shows a flex row",
+        "It draws an empty box",
+        "It throws a layout error"
+      ],
+      "why": "The base rule hides the element until the medium breakpoint.",
+      "wrong": {
+        "1": "The medium rule starts at a larger width.",
+        "2": "Display none occupies no layout space.",
+        "3": "Both utilities are valid."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Under D-254, where is Sign out on a phone?",
+      "answer": 2,
+      "options": [
+        "In the bottom bar",
+        "Only in More",
+        "In the photo menu at the top",
+        "At the bottom of each page"
+      ],
+      "why": "The account controls stay together in the top bar.",
+      "wrong": {
+        "0": "The bottom bar contains destinations.",
+        "1": "More is the full navigation list.",
+        "3": "A shared shell owns this control."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "A fixed bar covers the last row. Which repair keeps it usable?",
+      "answer": 1,
+      "options": [
+        "Delete the last row",
+        "Reserve the bar height with bottom padding",
+        "Remove the phone bar",
+        "Reduce the text size"
+      ],
+      "why": "The fixed bar occupies screen space without taking space in document flow.",
+      "wrong": {
+        "0": "That loses information.",
+        "2": "That removes navigation.",
+        "3": "The bar would still overlay the content."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why build two menus from one navigation array?",
+      "answer": 0,
+      "options": [
+        "A destination change reaches both drawings",
+        "React forbids two arrays",
+        "It removes the need for labels",
+        "It turns a hidden link into a permission rule"
+      ],
+      "why": "The list defines each destination once.",
+      "wrong": {
+        "1": "React allows multiple arrays.",
+        "2": "Each destination still needs an accessible label.",
+        "3": "The server must still enforce access."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Why does a username field need an associated label?",
+      "answer": 3,
+      "options": [
+        "A placeholder is always enough",
+        "Required adds an accessible name",
+        "Type text identifies the requested information",
+        "It supplies a lasting name for the field"
+      ],
+      "why": "The label is present after typing and can identify the control to assistive technology.",
+      "wrong": {
+        "0": "A placeholder disappears while typing.",
+        "1": "Required marks a constraint.",
+        "2": "Many unrelated fields take text."
+      }
+    }
+  ]
+}

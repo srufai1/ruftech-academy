@@ -151,3 +151,11 @@ Published the portfolio lesson, notice-page example, quiz, three practice checks
 On an empty portfolio, the files, README, history, server structure and address checks failed. Static checking skipped and the three page steps reported that the app was needed. The solved local portfolio passed all nine. The debugging lab went from two failures to two passes. The own-build check went from one prerequisite and one failure to two passes. The example reproduced sideways scrolling at 360px and then passed the keyboard and desktop checks. Its production build listed both / and /contact. The independent check of a public deployment belongs to the owner. The local fixture used a reserved example address.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. The preceding T33 commit is 6c55a6a.
+
+## Module 3 · Unit 3.2 · Layouts, navigation and components
+
+Published the application-shell project, two-role variation and last-row debugging lab. Each of the ten lesson sections has its own everyday picture, example and measured reading. Navigation uses GPIS decision D-254. The phone checks use T26 visible-text actions because the same link labels also occur in a hidden desktop sidebar.
+
+The inherited project passed only the existing school-name, school-info and old-test checks. The completed school app passed all 13 main steps. Both extra checks failed before the repairs and passed afterward. I ran the club example, including shadcn setup. Chromium found five phone links and six desktop links, the correct current link and a keyboard path through the labelled form.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 3.1 is commit 8df6095.

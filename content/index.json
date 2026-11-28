@@ -757,6 +757,51 @@
       "title": "Own build · A page for someone else",
       "guidance": "guided",
       "content_hash": "fee356b8bf431ba0db1ca1beb648e9cf6d835f7e4f60a5894357d1fc24b4ec0a"
+    },
+    {
+      "slug": "m3-u2",
+      "kind": "unit",
+      "parent_slug": "m3",
+      "position": 2,
+      "title": "Layouts, navigation and components",
+      "guidance": "guided",
+      "content_hash": "e1a512c231b2a76fac999e1150bf1a26a12668c61122f83a3a57b66773220bd0"
+    },
+    {
+      "slug": "m3-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "m3-u2",
+      "position": 1,
+      "title": "Two menus from one list",
+      "guidance": "guided",
+      "content_hash": "dbbffa9d3ffc9e155442b0c0039eb7d0b1e05b3ab6a3d072ea9d0c03f35358f6"
+    },
+    {
+      "slug": "m3-p2",
+      "kind": "project",
+      "parent_slug": "m3-u2",
+      "position": 2,
+      "title": "Application shell",
+      "guidance": "guided",
+      "content_hash": "5a7b779c4c8be6f13efd3e028001e4eb977fd60fb009f18baedeebed6e92b8cf"
+    },
+    {
+      "slug": "m3-p2-debug",
+      "kind": "check",
+      "parent_slug": "m3-p2",
+      "position": 1,
+      "title": "Debugging lab · The last row",
+      "guidance": "guided",
+      "content_hash": "ddcafcf5800211e1447c0c69acda852295acc9db526e52c69cd0ba0657713429"
+    },
+    {
+      "slug": "m3-p2-own",
+      "kind": "check",
+      "parent_slug": "m3-p2",
+      "position": 2,
+      "title": "Own build · Two role menus",
+      "guidance": "guided",
+      "content_hash": "e6289334e237395f30037fe65a97f8f590cfe8891be6b746d247e6e815363bd5"
     }
   ]
 }

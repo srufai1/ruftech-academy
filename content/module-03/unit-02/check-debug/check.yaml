@@ -1,0 +1,32 @@
+id: m3-p2-debug
+title: Debugging lab · The last row
+version: 1.0.0
+unit: m3-u2
+requires:
+- wsl
+- node
+- playwright
+lab:
+  root: ~/academy-labs/m3-p2-debug/shell-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: row-and-place
+  kind: tests
+  title: Row 30 is visible and Reports is current
+  required: true
+  files:
+  - tests/layout.test.mjs
