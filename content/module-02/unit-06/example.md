@@ -65,7 +65,6 @@ export function currentBorrower(bookId: BookId, loans: readonly Loan[]): MemberI
 }
 ```
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 5 — Two open loans is an error
 

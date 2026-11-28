@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderView } from "./lib/render-view.mjs";
 import { noSideways, withPhone } from "./lib/browser.mjs";
-import { renderMarkdown } from "../apps/web/src/lib/content/markdown.ts";
+import { renderLessonMarkdown, renderMarkdown } from "../apps/web/src/lib/content/markdown.ts";
 
 const read = (f) => readFileSync(new URL(`../content/module-01/unit-01/${f}`, import.meta.url), "utf8");
 const wide = "```bash\n" + "x".repeat(300) + "\n```\n\n<script>window.ran = true</script>\n";
@@ -13,12 +13,13 @@ await withPhone(async (page) => {
   await page.setContent(await renderView("components/views/lesson-view.tsx", "LessonView", {
     minutes: 360,
     moduleHref: "/map/m1", moduleLabel: "Module 1", label: "1.1", title: "The terminal and the filesystem",
-    lessonHtml: renderMarkdown(read("lesson.md") + "\n\n" + wide), exampleHtml: renderMarkdown(read("example.md")),
+    lessonHtml: renderLessonMarkdown("A **working tree** and another **working tree**.\n\n" + read("lesson.md") + "\n\n" + wide), exampleHtml: renderMarkdown(read("example.md")),
     gpisPart: "The folder layout of the GPIS repository", read: false,
   }));
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "one h1: the page title"); checks++;
   assert.ok(await page.locator(".md pre").first().isVisible(), "code blocks render"); checks++;
   assert.ok(await noSideways(page), "no sideways scroll at 360px, even with a 300-character line"); checks++;
+  assert.equal(await page.locator('a[href="/glossary#working-tree"]').count(), 1, "the first emphasised term links to its definition"); checks++;
   const scrolls = await page.evaluate(() => [...document.querySelectorAll(".md-code")].some((el) => el.scrollWidth > el.clientWidth));
   assert.ok(scrolls, "the long code block scrolls inside itself"); checks++;
   assert.equal(await page.evaluate(() => window.ran === true), false, "a script in the lesson never runs"); checks++;

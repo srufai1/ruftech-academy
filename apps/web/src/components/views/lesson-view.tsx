@@ -30,6 +30,7 @@ export function LessonView(props: LessonViewProps) {
         <Link href={props.moduleHref} className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">‹ {props.moduleLabel}</Link>
         <h1 className="text-xl font-semibold">{props.label} {props.title}</h1>
         <p className="text-sm text-muted-foreground">Lesson{props.read ? " · read" : ""} · Unit {unitEstimate(props.minutes)}</p>
+        <Link href="/glossary" className="inline-flex min-h-11 items-center text-sm underline">Course glossary</Link>
       </header>
       <section aria-label="Lesson" className="md" dangerouslySetInnerHTML={{ __html: props.lessonHtml }} />
       <section aria-label="Guided example" className="md border-t pt-6" dangerouslySetInnerHTML={{ __html: props.exampleHtml }} />

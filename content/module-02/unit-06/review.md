@@ -42,3 +42,12 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. Adding `classId` to `Student` "for convenience" → two sources of truth → derive it.
+2. `status: string` → `"Active"` and `"actve"` are accepted → a literal union.
+3. `endedOn?: string` → "not ended" and "forgot to load it" look the same → required
+   `string | null`.
+4. `as Student` on data from outside → the compiler is told a lie → check, then narrow.
+5. Filtering a class list on status only, or on membership only → the wrong pupils appear →
+   both (D-04).

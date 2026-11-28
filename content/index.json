@@ -477,7 +477,7 @@
       "position": 6,
       "title": "Types that model the school",
       "guidance": "guided",
-      "content_hash": "5c8afda06b4a605e22716b593ab822760dc291aaa1ad7462f73b3b236c14dd34"
+      "content_hash": "11c17ad1267f8658e68720bb33974560c45c321e87e0b60f468cb9df0eda604c"
     },
     {
       "slug": "m2-u6-quiz",
@@ -495,7 +495,7 @@
       "position": 2,
       "title": "Typed data shapes",
       "guidance": "guided",
-      "content_hash": "87e2c535fefbf46255f0b31e090481cd8ba8d0149956e6f1277b9dbe0efc93ec"
+      "content_hash": "528a0aa09578749d0d9ed78e05e234bc85002734736f6b3705feda7095f5068e"
     }
   ]
 }

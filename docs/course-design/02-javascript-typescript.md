@@ -997,7 +997,20 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a pupil changing classes while keeping the same identity; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- A type is a promise about data — [Read-only properties](https://www.typescriptlang.org/docs/handbook/2/objects.html#readonly-properties) (read · 307 words · about 2 min)
+- Small exact sets — [Exact sets of values](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types) (read · 703 words · about 4 min)
+- Identifiers that cannot be mixed up — [Combining constraints with intersection types](https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types) (read · 152 words · about 1 min)
+- Tagged unions again — [Reading a discriminated union](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions) (read · 998 words · about 5 min)
+- Generic helpers — [A generic type parameter](https://www.typescriptlang.org/docs/handbook/2/generics.html#hello-world-of-generics) (read · 526 words · about 3 min)
+- The obvious model, and why it is wrong — [Avoiding duplicate facts](https://react.dev/learn/choosing-the-state-structure#avoid-duplication-in-state) (read · 565 words · about 3 min)
+- Membership — [Modelling the fields of a record](https://www.typescriptlang.org/docs/handbook/2/objects.html#property-modifiers) (read · 1214 words · about 7 min)
+- Moves happen at term boundaries — [Inclusive date-text comparisons](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Less_than_or_equal#string_to_string_comparison) (read · 14 words · about 1 min)
+- A score points to its membership — [Looking up the record referenced by an ID](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find#find_an_object_in_an_array_by_one_of_its_properties) (read · 76 words · about 1 min)
+- Two statuses — [Keeping independent facts separate](https://react.dev/learn/choosing-the-state-structure#avoid-contradictions-in-state) (read · 360 words · about 2 min)
+- "Who is on the roll?" — [Filtering a list to its qualifying rows](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter#filtering_invalid_objects_from_an_array_of_objects) (read · 98 words · about 1 min)
+- Planning this milestone — [Finding commits that touched a path](https://git-scm.com/docs/git-log#_examples) (read · 271 words · about 2 min)
 
 
 | § | Section | Key ideas |

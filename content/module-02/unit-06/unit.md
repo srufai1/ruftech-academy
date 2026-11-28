@@ -4,7 +4,7 @@ title: Types that model the school
 module: 2
 position: 6
 guidance: guided
-minutes: 1080
+minutes: { min: 870, max: 1290 }
 project: m2-p6
 gpis_part: "The temporal model: a student has no class; membership is a dated record; a score points to its membership (D-19 to D-23)"
 requires: [wsl, node, git]

@@ -1,9 +1,9 @@
 # Check for project 2.6 "Typed data shapes".
 # Any change in this folder needs a new version (docs/checker.md).
-# A repo project: run it inside ~/projects/gpis-rebuild.
+# A repo project: run it inside ~/projects/school-system.
 id: m2-p6
 title: Typed data shapes
-version: 1.0.0
+version: 1.1.0
 unit: m2-u6
 requires: [wsl, node, git]
 
@@ -11,6 +11,38 @@ requires: [wsl, node, git]
 pass: all-required
 
 steps:
+  - id: plan-requirements
+    kind: doc
+    title: The milestone requirements document is present
+    required: true
+    expect:
+      path: docs/plans/2.6/requirements.md
+      headings: ["## Problem", "## Users", "## Must have", "## Not now", "## How we will know it works"]
+      min_words_per_heading: 1
+
+  - id: plan-spec
+    kind: doc
+    title: The milestone spec document is present
+    required: true
+    expect:
+      path: docs/plans/2.6/spec.md
+      headings: ["## Screens or commands", "## Data", "## Rules", "## Edge cases", "## Tests I will write"]
+      min_words_per_heading: 1
+
+  - id: plan-decisions
+    kind: doc
+    title: The milestone decisions document is present
+    required: true
+    expect:
+      path: docs/plans/2.6/decisions.md
+      min_words: 1
+
+  - id: plan-first
+    kind: tests
+    title: A complete milestone plan precedes implementation
+    required: true
+    files: [tests/plan-before-code.test.mjs]
+
   - id: files
     kind: files
     title: school-types.ts, membership.ts and tests/membership.test exist
@@ -79,6 +111,10 @@ steps:
 
 # Shown to the learner when a step fails. Say what is wrong, not how to fix it.
 messages:
+  plan-first: "The complete plans and two decisions must be in the history before the milestone implementation files."
+  plan-requirements: "The milestone requirements are missing or incomplete."
+  plan-spec: "The milestone specification is missing or incomplete."
+  plan-decisions: "The milestone decision log is missing or empty."
   files: "src/lib/school-types.ts, src/lib/membership.ts or tests/membership.test is missing."
   shapes: "The types allow something they must refuse, or refuse valid data. A student must have no class field; statuses and maxima must be exact sets; properties must be read-only."
   open-membership: "openMembership gave the wrong record, or accepted two open memberships."

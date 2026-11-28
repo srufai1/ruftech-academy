@@ -1,6 +1,8 @@
 # Lab — Project 2.6: Typed data shapes
 
-**Level:** guided. **Checker:** `m2-p6`. **Time:** about 330 minutes.
+**Level:** guided. **Time:** about 330 minutes.
+
+## What you are building and why
 
 Write the types for the most important structure in GPIS — who was in which class, when — so
 that the type checker refuses the legacy system's mistake.
@@ -14,8 +16,10 @@ membership of that class for that term and `status` `active`.
 
 ## Start
 
+The checker uses `m2-p6` as this project’s code.
+
 ```bash
-cd ~/projects/gpis-rebuild
+cd ~/projects/school-system
 ```
 
 ## What "done" means
@@ -37,35 +41,51 @@ cd ~/projects/gpis-rebuild
 
 ## Steps (guided)
 
-1. The id brands, and one helper for each, such as `asStudentId(n)`.
+1. From `~/projects/school-system`, write `docs/plans/2.6/requirements.md`, `spec.md` and `decisions.md`. Use the same headings as Project 1.6, with two decisions that explain Context, Options, Choice and Why. Commit all three complete plans before the first change to either `src/lib/school-types.ts` or `src/lib/membership.ts`. Then build the ID brands, and one helper for each, such as `asStudentId(n)`.
+
+   **Hint.** Keep each brand constructor beside its ID type.
+
 2. `StudentStatus` and `Student`. In `tests/school-types.check.ts`, write a
    `// @ts-expect-error` line with a student that has a `classId`.
+
+   **Hint.** Try one forbidden property after a valid student compiles.
+
 3. The other types, one at a time, each with one "must not compile" line.
+
+   **Hint.** Make a separate compile-time example for each impossible state.
+
 4. `openMembership`.
+
+   **Hint.** Count matching open memberships before returning a value.
+
 5. `membershipForTerm`.
+
+   **Hint.** Search the terms of each membership for this pupil.
+
 6. `overlaps`, with the six ways two periods can sit.
+
+   **Hint.** Test periods that touch on one day.
+
 7. `classRoll`, with eight students that include: withdrawn with an ended membership,
    withdrawn with a membership wrongly left open, active in another class, alumni, and one
    who moved at a term boundary.
+
+   **Hint.** Sort a new list and keep the input order intact.
+
 8. Search for `any` and `as`. Commit after each step.
 
-## Hints
+   **Hint.** A proposed assertion should be justified by the constructor at the boundary.
 
-- **a.** A brand: `number & { readonly __brand: "StudentId" }`.
-- **b.** Draw two periods on a line before you write `overlaps`.
-- **c.** `classRoll` is a `filter` over memberships, a `filter` over students, and a
-  `toSorted`.
+## Compare with GPIS
 
-## Check your work
+Read "The temporal model" in GPIS's `AGENTS.md`. Write one sentence in your notes for each of
+D-19, D-21 and D-23: which of your types carries it out?
+
+## How to check your work
 
 ```bash
 npx academy check m2-p6
 ```
 
 The checker compiles a file of its own against your types: valid data must compile, and about
-fifteen wrong lines must not.
-
-## Compare with GPIS
-
-Read "The temporal model" in GPIS's `AGENTS.md`. Write one sentence in your notes for each of
-D-19, D-21 and D-23: which of your types carries it out?
+fifteen wrong lines must not. A pass confirms every required line in the project check.

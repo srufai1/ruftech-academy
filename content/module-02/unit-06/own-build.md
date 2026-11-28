@@ -1,10 +1,10 @@
 # Own build — A year in memberships
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. `src/lib/history.ts` exports `classHistory(memberships, classes, years, studentId)`: one
    line per membership, oldest first: `{ yearName, className, from, to }` (`to` is `null`

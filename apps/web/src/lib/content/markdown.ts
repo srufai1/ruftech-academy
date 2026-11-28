@@ -1,3 +1,4 @@
+import { glossary } from "./glossary.ts";
 import MarkdownIt from "markdown-it";
 
 /**
@@ -31,4 +32,38 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
 
 export function renderMarkdown(source: string): string {
   return md.render(source);
+}
+
+const glossaryIds = new Map<string, string>();
+for (const { terms } of glossary) {
+  for (const [id, label] of terms) glossaryIds.set(label.toLowerCase(), id);
+}
+
+// Only link terms the author emphasises or introduces as inline code. Preserve
+// existing links and leave code blocks, ordinary prose and reference titles alone.
+md.core.ruler.after("inline", "lesson_glossary", state => {
+  if (!state.env.lessonGlossary) return;
+  const linked = new Set<string>();
+  for (const block of state.tokens) {
+    if (!block.children) continue;
+    let inLink = false;
+    let bold = false;
+    block.children = block.children.flatMap(token => {
+      if (token.type === "link_open") inLink = true;
+      if (token.type === "link_close") inLink = false;
+      if (token.type === "strong_open") bold = true;
+      if (token.type === "strong_close") bold = false;
+      if (inLink || !(token.type === "code_inline" || (bold && token.type === "text"))) return [token];
+      const id = glossaryIds.get(token.content.toLowerCase());
+      if (!id || linked.has(id)) return [token];
+      linked.add(id);
+      const open = new state.Token("link_open", "a", 1);
+      open.attrSet("href", "/glossary#" + id);
+      return [open, token, new state.Token("link_close", "a", -1)];
+    });
+  }
+});
+
+export function renderLessonMarkdown(source: string): string {
+  return md.render(source, { lessonGlossary: true });
 }

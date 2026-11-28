@@ -83,3 +83,9 @@ For `Content: unit 2.4 school dates and name searches`, content generation, lint
 Updated seven lesson sections and their readings. The seed and project now identify the House counts as active-pupil counts and cite the clearance rule for manual admissions. Check version 1.0.1 carries the revised reports. The lunch receipt example reproduced the missing leading zero and the separate test and repair commits.
 
 Seven of ten main-check steps failed on the seed. All ten passed after three failing tests and three focused repairs. Content generation, lint, typecheck and the production build succeeded. All 27 offline suites and both browser suites passed. The commit title is `Content: unit 2.5 reading and repairing code`. Unit 2.4 is commit `7becbdc`.
+
+## T34 · Unit 2.6 · Typed school data
+
+The milestone names both implementation files and checks that the completed plan precedes their first changes. Eleven of thirteen checks failed on the inherited project. All thirteen passed on the solved copy. The worked example reproduced the invalid status, mixed-up IDs and unused TypeScript expectation before the final typecheck and tests passed.
+
+The twelve revised units cover 121 lesson sections. Their designs record section readings, word counts and estimated reading times. The glossary page and lesson links share 105 terms. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and task browser suites passed. The outstanding WSL walkthrough and fresh-state acceptance question are in OWNER-QUESTIONS.md. Unit 2.5 is commit cb57590. Next is T28.
