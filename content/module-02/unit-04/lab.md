@@ -1,6 +1,8 @@
 # Lab — Project 2.4: School dates and names
 
-**Level:** guided. **Checker:** `m2-p4`. **Time:** about 330 minutes.
+**Level:** guided. **Time:** about 330 minutes.
+
+## What you are building and why
 
 The dashboard needs "today at the school" and the current term, wherever the server is. The
 student search must find a name in any word order. Write both parts.
@@ -18,8 +20,10 @@ Term 1 2026-09-14 to 2026-12-18; Term 2 2027-01-11 to 2027-04-01; Term 3 2027-04
 
 ## Start
 
+The checker uses `m2-p4` as this project’s code.
+
 ```bash
-cd ~/projects/gpis-rebuild
+cd ~/projects/school-system
 ```
 
 ## What "done" means
@@ -38,34 +42,50 @@ cd ~/projects/gpis-rebuild
 ## Steps (guided)
 
 1. `schoolToday`, tested with three fixed moments.
+
+   **Hint.** Name the zone once in a constant.
+
 2. Run your tests with two other zones: `TZ=Pacific/Kiritimati npm test` and
    `TZ=America/Los_Angeles npm test`.
+
+   **Hint.** Try a moment close to midnight in Accra.
+
 3. `isIsoCalendarDate`.
+
+   **Hint.** Read the UTC parts back to catch a date that rolls into March.
+
 4. `addDays` and `daysBetween`, across a month end, a year end and 29 February 2028.
+
+   **Hint.** Use dates from adjacent months as well as ordinary weekdays.
+
 5. `termFor`: a day inside, the first day, the last day, a holiday between terms, overlapping
    terms refused.
+
+   **Hint.** A shared end and start day counts as an overlap.
+
 6. `nameSearchWords`.
+
+   **Hint.** Try initials separated by full stops.
+
 7. `matchesName`.
+
+   **Hint.** Check that every query word finds a match.
+
 8. Search your files: `grep -rn "new Date()\|Date.now()" src/lib`. Only the `now` default may
    remain. Commit after each step.
 
-## Hints
+   **Hint.** Inspect each clock read and ask which test supplies its time.
 
-- **a.** `en-CA` formats a date as `YYYY-MM-DD`.
-- **b.** Build a date with `Date.UTC`, then read year, month and day back and compare with what
-  you were given.
-- **c.** `every` on the query's words.
+## Compare with GPIS
 
-## Check your work
+Read the comment at the top of `src/lib/school-date.ts` in your read-only copy. Write one
+sentence in your notes: why does GPIS name the zone, when Ghana is UTC+0 all year?
+
+## How to check your work
 
 ```bash
 npx academy check m2-p4
 ```
 
 The checker also runs your `schoolToday` on a pretend computer in Kiribati (UTC+14) and one in
-Los Angeles (UTC−8).
-
-## Compare with GPIS
-
-Read the comment at the top of `src/lib/school-date.ts` in your read-only copy. Write one
-sentence in your notes: why does GPIS name the zone, when Ghana is UTC+0 all year?
+Los Angeles (UTC−8). A pass confirms every required line in the project check.

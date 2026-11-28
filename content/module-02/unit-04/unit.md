@@ -4,7 +4,7 @@ title: Dates, time zones and text
 module: 2
 position: 4
 guidance: guided
-minutes: 1080
+minutes: { min: 870, max: 1290 }
 project: m2-p4
 gpis_part: "\"Today at the school\", term dates, and finding a student by name in any word order (D-247)"
 requires: [wsl, node, git]

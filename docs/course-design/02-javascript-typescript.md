@@ -623,7 +623,20 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with one instant seen on clocks in two places; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- Two different things — [Date components and time zones](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#date_components_and_time_zones) (read · 648 words · about 4 min)
+- `Date` — [Constructing a date from a timestamp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date#time_value_or_timestamp_number) (read · 31 words · about 1 min)
+- The school's zone — [Formatting in a named time zone](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat#using_options) (read · 297 words · about 2 min)
+- Dates as text — [ISO date and time text](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString#using_toisostring) (read · 16 words · about 1 min)
+- Real dates — [Checking normalised date components](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC#description) (read · 149 words · about 1 min)
+- Day arithmetic — [Changing the UTC day](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCDate#description) (read · 116 words · about 1 min)
+- Periods — [Comparing strings at an inclusive boundary](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Less_than_or_equal#string_to_string_comparison) (read · 14 words · about 1 min)
+- Text — [Trimming outside whitespace](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim#using_trim) (read · 21 words · about 1 min)
+- A little pattern language — [Splitting on runs of whitespace](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape#splitting_by_whitespace) (read · 49 words · about 1 min)
+- Matching names — [Checking every query word](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every#check_if_one_array_is_a_subset_of_another_array) (read · 65 words · about 1 min)
+- Clocks in tests — [Providing a fixed date for a test](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date#date_string) (read · 31 words · about 1 min)
+- In GPIS — [Reading named date parts](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatToParts#using_formattoparts) (read · 237 words · about 2 min)
 
 
 | § | Section | Key ideas |

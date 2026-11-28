@@ -40,3 +40,12 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. `new Date().toISOString().slice(0, 10)` for "today" → right in Accra by luck, wrong for
+   any other zone → name the zone.
+2. `new Date("2026-02-30")` → becomes 2 March → read the parts back.
+3. Comparing two `Date` objects with `===` → always false → compare the text or `getTime()`.
+4. Ending a period at midnight → the last day is left out → compare calendar dates with `<=`.
+5. `name.includes(query)` → "adu godfred" does not find "Godfred Adu" → split the query into
+   words.

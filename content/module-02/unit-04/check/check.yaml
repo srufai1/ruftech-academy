@@ -1,9 +1,9 @@
 # Check for project 2.4 "School dates and names".
 # Any change in this folder needs a new version (docs/checker.md).
-# A repo project: run it inside ~/projects/gpis-rebuild.
+# A repo project: run it inside ~/projects/school-system.
 id: m2-p4
 title: School dates and names
-version: 1.0.0
+version: 1.0.1
 unit: m2-u4
 requires: [wsl, node, git]
 

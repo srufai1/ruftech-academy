@@ -94,7 +94,6 @@ export function isRealDate(text: string): boolean {
 Green. Try `node -e 'console.log(new Date(Date.UTC(2026, 1, 30)).toISOString())'`: it prints
 `2026-03-02T…`. That is why you read the parts back.
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 5 — The due date
 

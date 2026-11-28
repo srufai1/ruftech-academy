@@ -43,6 +43,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["type", "Type", "The kind of value a box can hold.", "A TypeScript type describes the values assignable at a particular point."],
     ["union", "Union", "A choice between allowed kinds.", "A union type admits any value belonging to at least one of its member types."],
   ] },
+  { unit: "Unit 2.4 · Dates, time zones and text", terms: [
+    ["time-zone", "Time zone", "The clock and calendar used in a place.", "An IANA time zone defines the local offset from UTC for a given instant."],
+    ["calendar-date", "Calendar date", "A day on a named calendar.", "A year, month and day without a time of day or UTC offset."],
+  ] },
 ];
 
 export default function GlossaryPage() {

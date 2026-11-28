@@ -1,10 +1,10 @@
 # Own build — Age on a date
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
-Work in `~/projects/gpis-rebuild`.
+Work in `~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. `src/lib/age.ts` exports `ageOn(dateOfBirth, onDate)`: completed years. Both are
    `YYYY-MM-DD`.

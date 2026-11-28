@@ -69,3 +69,11 @@ Revised eleven lesson sections, verified their readings, and cited GPIS security
 Five of nine main-check steps failed on the inherited JavaScript project. Four earlier behaviours already passed. All nine passed after the TypeScript conversion and mark calculations. Check version 1.0.1 updates the project path and missing-score citation.
 
 For `Content: unit 2.3 score rules in TypeScript`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both browser suites passed. Unit 2.2 is commit `5db4fa1`.
+
+## T34 · Unit 2.4 · School dates and name searches
+
+Updated twelve sections and their readings, including named time zones, real dates, inclusive periods and reordered names. The calendar lesson cites GPIS decision D-143 for whole days in Accra. The name search cites D-247.
+
+Seven of ten project checks failed before implementation. All ten passed after implementation, including the checks in two machine time zones. The library example reproduced the Tokyo midnight change, the failures with a machine-local clock, and February overflow. Its final typecheck and tests passed.
+
+For `Content: unit 2.4 school dates and name searches`, content generation, lint, typecheck and build succeeded. All 27 offline suites and both browser suites passed. Check version 1.0.1 records the renamed project path. Unit 2.3 is commit `3829c17`.
