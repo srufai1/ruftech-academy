@@ -47,3 +47,9 @@ Added eleven section readings, a filled library-project plan, and the four exact
 On an empty main branch the main check failed fourteen steps, passed two starting-state checks and skipped lint. All seventeen passed in the completed repository. The tuck-shop example produced the expected failing lint and showed the difference between the two verify scripts. The clean clone printed `verify ok`.
 
 For `Content: unit 1.6 project home`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both browser suites passed. Unit 1.5 is commit `8125d97`. Module 1 verification used a Linux workspace. A native WSL walkthrough is still outstanding.
+
+## T34 · Unit 2.1 · Grading scale
+
+Revised eleven lesson sections and their design readings. Verified the nine grading bands against GPIS decision D-01. Ran the guided example through its missing-module, boundary, refusal and NaN cases. Fixed a checker error found during the fresh run: an absent learner test file could satisfy the eighteen-test requirement. Check version 1.1.0 now rejects it.
+
+Eight of nine main-check steps failed before the project was built. Lint already passed in the inherited project. All nine passed on the completed copy. For `Content: unit 2.1 grading scale`, content generation, lint, typecheck and build succeeded. The offline suite reported 27 passed and both browser suites passed. Content and review tests also passed after the final wording edits. Unit 1.6 is commit `daea977`.

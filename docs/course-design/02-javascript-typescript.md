@@ -78,7 +78,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a marking key for one answer; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) (read · 10 min). Teach every quiz concept before the quiz.
+Pair each lesson section with its reading.
+
+- Running JavaScript — [Running JavaScript from the terminal](https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line#pass-string-as-argument-to-node-instead-of-file-path) (read · 75 words · about 1 min)
+- Values — [JavaScript primitive values](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures#primitive_values) (read · 1397 words · about 7 min)
+- Names — [Declaring a constant](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const#basic_const_usage) (read · 102 words · about 1 min)
+- Comparing — [Comparing different types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality#comparing_operands_of_different_types) (read · 20 words · about 1 min)
+- Functions — [Declaring a function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#function_declarations) (read · 301 words · about 2 min)
+- Choosing — [Choosing with else if](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else#using_else_if) (read · 39 words · about 1 min)
+- Modules — [Sharing a named export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#named_exports) (read · 123 words · about 1 min)
+- Tests — [The Node.js test runner](https://nodejs.org/api/test.html#test-runner) (read · 23476 words · about 118 min)
+- Boundaries — [Comparing two numbers at a boundary](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Greater_than_or_equal#number_to_number_comparison) (read · 14 words · about 1 min)
+- Refusing — [Throwing an error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw#throwing_a_user-defined_error) (read · 74 words · about 1 min)
+- In GPIS — [Deriving values instead of storing duplicates](https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state) (read · 507 words · about 3 min)
 
 
 | § | Section | Key ideas |

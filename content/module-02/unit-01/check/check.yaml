@@ -1,9 +1,9 @@
 # Check for project 2.1 "Grading scale".
 # Any change in this folder needs a new version (docs/checker.md).
-# A repo project: run it inside ~/projects/gpis-rebuild.
+# A repo project: run it inside ~/projects/school-system.
 id: m2-p1
 title: Grading scale
-version: 1.0.0
+version: 1.1.0
 unit: m2-u1
 requires: [wsl, node, git]
 
@@ -21,7 +21,7 @@ steps:
 
   - id: scale
     kind: tests
-    title: remarkFor gives the D-01 remark for every total
+    title: remarkFor gives the grading-scale remark for every total (GPIS decision D-01)
     required: true
     files: [tests/scale.test.mjs]
 
@@ -52,7 +52,9 @@ steps:
     title: Your tests/grading.test has at least 18 tests
     required: true
     run:
-      command: grep -cE '^\s*(test|it)\(' tests/grading.test.* | awk '{exit !($1 >= 18)}'
+      command: |
+        set -o pipefail
+        grep -hE '^\s*(test|it)\(' tests/grading.test.* | awk 'END { exit !(NR >= 18) }'
       cwd: project
       timeout_seconds: 10
       expect_exit: 0

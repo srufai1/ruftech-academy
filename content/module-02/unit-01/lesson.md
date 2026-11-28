@@ -1,17 +1,34 @@
 # Values, functions and tests
 
-This lesson has two parts. Part A is the language: values, names, comparing and functions.
-Part B is how you prove a function is right.
+## 1. Running JavaScript
 
-## Part A
+**In simple words**
 
-## A1. Running JavaScript
+A music player can play a tune without opening a web page. It needs the notes and a way to play them. A laptop can follow a set of written instructions in the same way.
+
+**The technical way**
 
 `node file.mjs` runs a file. `node` alone opens the **REPL**: you type a line, it answers.
 `.exit` leaves. `console.log(x)` prints a value — use it to look, never inside a rule
 function. A rule function returns its answer; it does not print.
 
-## A2. Values
+**See it**
+
+```bash
+node -e "console.log(3 + 4)"
+```
+
+**Learn more (free)**
+
+[Running JavaScript from the terminal](https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line#pass-string-as-argument-to-node-instead-of-file-path) (read · 75 words · about 1 min)
+
+## 2. Values
+
+**In simple words**
+
+A box can hold a number card, a name tag or a yes-or-no slip. They look different because they answer different questions. A tag printed with “12” is still a tag until someone reads it as a number.
+
+**The technical way**
 
 | Kind | Examples | `typeof` gives |
 | :--- | :--- | :--- |
@@ -25,12 +42,46 @@ function. A rule function returns its answer; it does not print.
 `NaN`. `Number.isFinite(x)` is true only for a real, finite number: false for `NaN`,
 `Infinity` and any string.
 
-## A3. Names
+**See it**
+
+```js
+console.log(typeof 12, typeof "12");
+```
+
+**Learn more (free)**
+
+[JavaScript primitive values](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures#primitive_values) (read · 1397 words · about 7 min)
+
+## 3. Names
+
+**In simple words**
+
+Put a label on the lunch box you plan to use each day. You can now ask for it by name. For a changing head count, use a tally you can update.
+
+**The technical way**
 
 `const total = 80;` gives a name to a value. Use `const` first. Use `let` only when the value
 must change. Never `var`.
 
-## A4. Comparing
+**See it**
+
+```js
+const limit = 100;
+let count = 0;
+count += 1;
+```
+
+**Learn more (free)**
+
+[Declaring a constant](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const#basic_const_usage) (read · 102 words · about 1 min)
+
+## 4. Comparing
+
+**In simple words**
+
+A librarian compares two cards before joining their records. A shelf label showing “2” and two books on the table are different things. Ask whether both the value and its kind match.
+
+**The technical way**
 
 - `===` is "same kind and same value". `==` converts first, and surprises you. Use `===`.
 - `<`, `<=`, `>`, `>=` compare numbers.
@@ -39,7 +90,23 @@ must change. Never `var`.
 The trap: `"80" >= 80` is `true`, because `>=` turns the text into a number. But
 `"80" === 80` is `false`. A score that arrives as text can pass one check and fail another.
 
-## A5. Functions
+**See it**
+
+```js
+console.log(12 === "12");
+```
+
+**Learn more (free)**
+
+[Comparing different types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality#comparing_operands_of_different_types) (read · 20 words · about 1 min)
+
+## 5. Functions
+
+**In simple words**
+
+Think of a stamp that prints a date on each slip you give it. You can use it many times without writing the instructions again. The stamp does the same job for every slip.
+
+**The technical way**
 
 ```js
 function remarkFor(total) {
@@ -51,9 +118,26 @@ function remarkFor(total) {
 A function has **parameters** (`total`) and **returns** a value. `return` ends it at once — an
 **early return**. One function, one job.
 
-## A6. Choosing
+**See it**
 
-D-01 is a scale of nine bands. Check from the **top** band down, with `>=`:
+```js
+function double(n) { return 2 * n; }
+console.log(double(4));
+```
+
+**Learn more (free)**
+
+[Declaring a function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#function_declarations) (read · 301 words · about 2 min)
+
+## 6. Choosing
+
+**In simple words**
+
+At a fork in a footpath, read the sign before choosing left or right. A second fork only matters after the first choice. The order of your choices changes where you end up.
+
+**The technical way**
+
+GPIS uses nine grading bands from Creche through JHS 2 (GPIS decision D-01). GPIS keeps a numbered rule book so you can look up each school decision. Check from the **top** band down, with `>=`:
 
 ```text
  0         40   45   50   55   60   65   70        80              100
@@ -74,11 +158,23 @@ for (const band of BANDS) {
 }
 ```
 
-Stop here. Do steps 1–4 of the guided example. Then read Part B.
+**See it**
 
-## Part B
+```js
+const message = 3 >= 2 ? "enough" : "short";
+```
 
-## B1. Modules
+**Learn more (free)**
+
+[Choosing with else if](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else#using_else_if) (read · 39 words · about 1 min)
+
+## 7. Modules
+
+**In simple words**
+
+The school keeps a single copy of a song sheet in the music room. Many classes can borrow it. When a verse changes, they all use the updated sheet.
+
+**The technical way**
 
 ```js
 // src/lib/grading.mjs
@@ -92,7 +188,23 @@ import { remarkFor } from "../src/lib/grading.mjs";
 
 The import path starts with `./` or `../` and names the file with its ending.
 
-## B2. Tests
+**See it**
+
+```js
+export function square(n) { return n * n; }
+```
+
+**Learn more (free)**
+
+[Sharing a named export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#named_exports) (read · 123 words · about 1 min)
+
+## 8. Tests
+
+**In simple words**
+
+A tailor keeps a sample buttonhole beside the sewing machine. After changing the stitch, the tailor tries the same button again. The sample makes a mistake easy to repeat and check.
+
+**The technical way**
 
 Node has a test runner. A test is a sentence about the rule, and a check:
 
@@ -110,13 +222,46 @@ test("80 is Highest", () => {
 Write the test **first**. Run it and watch it fail. Then write the code that makes it pass.
 A test you never saw fail may be testing nothing.
 
-## B3. Boundaries
+**See it**
+
+```js
+import assert from "node:assert/strict";
+assert.equal(2 + 3, 5);
+```
+
+**Learn more (free)**
+
+[The Node.js test runner](https://nodejs.org/api/test.html#test-runner) (read · 23476 words · about 118 min)
+
+## 9. Boundaries
+
+**In simple words**
+
+Think of crossing a line painted on the playground. One shoe just short of the line and one just over it should count differently. Try both positions before trusting the rule.
+
+**The technical way**
 
 A band has two edges. Most mistakes happen exactly at an edge. Test both sides of every
 edge: 79 and 80; 69 and 70; 64 and 65; and so on. A "typical value" in the middle of a band
 proves almost nothing.
 
-## B4. Refusing
+**See it**
+
+```js
+console.log(79.99 >= 80, 80 >= 80);
+```
+
+**Learn more (free)**
+
+[Comparing two numbers at a boundary](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Greater_than_or_equal#number_to_number_comparison) (read · 14 words · about 1 min)
+
+## 10. Refusing
+
+**In simple words**
+
+A bus ticket machine expects a coin. A paper clip should come back out with a clear signal. Taking it as a coin would give the wrong answer quietly.
+
+**The technical way**
 
 When the input is wrong, **throw** an error:
 
@@ -131,23 +276,33 @@ if (!Number.isFinite(total) || total < 0 || total > 100) throw new RangeError("t
 Why throw? A wrong remark on a report card looks normal, and nobody notices. An error is
 noticed at once.
 
-## B5. In GPIS
+**See it**
 
-D-01: "one scale for every screen and document that uses it, calculated from the score, never
-stored". One function is used everywhere. Because the remark is worked out when needed, a
+```js
+if (!Number.isFinite(Infinity)) console.log("invalid total");
+```
+
+**Learn more (free)**
+
+[Throwing an error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw#throwing_a_user-defined_error) (read · 74 words · about 1 min)
+
+## 11. In GPIS
+
+**In simple words**
+
+Imagine keeping two separate copies of the same class notice on two doors. After one is changed, pupils may read different instructions. Print both from the same current notice instead.
+
+**The technical way**
+
+For Creche through JHS 2, one shared function calculates the remark from the score. Every screen uses it (GPIS decision D-01). Because the remark is worked out when needed, a
 change of scale can never leave old, wrong words in the database.
 
-## Common mistakes
+**See it**
 
-1. Testing only a typical value in each band → an off-by-one at 80 passes → test both sides
-   of every edge.
-2. `if (total > 80)` → 80 itself falls into "Higher" → the scale says 80–100.
-3. Checking bands from the bottom with `>=` → everything is "Lowest" → start from the top.
-4. Returning `undefined` for bad input → the card prints "undefined" → throw.
-5. Writing the code first and the tests after → the tests copy the bugs → write the failing
-   test first.
+```text
+One recorded total of 52 → Low Average everywhere (GPIS decision D-01).
+```
 
-## Words to remember
+**Learn more (free)**
 
-value · `typeof` · `NaN` · `const` · `===` · function · parameter · return · early return ·
-module · export · import · test · assertion · boundary · throw · `TypeError` · `RangeError`
+[Deriving values instead of storing duplicates](https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state) (read · 507 words · about 3 min)

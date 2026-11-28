@@ -31,6 +31,10 @@ const sections = [{ unit: "Unit 1.1 · The terminal and the filesystem", terms: 
     ["module", "Module", "A part you can use in more than one place.", "A JavaScript module can export bindings for other modules to import."],
     ["remote", "Remote", "A saved address for another copy.", "A Git remote names another repository for fetch and push operations."],
   ] },
+  { unit: "Unit 2.1 · Values, functions and tests", terms: [
+    ["function", "Function", "A named job you can ask for again.", "A function accepts arguments and may return a value."],
+    ["argument", "Argument", "A value handed to a job.", "An argument is a value supplied when calling a function."],
+  ] },
 ];
 
 export default function GlossaryPage() {

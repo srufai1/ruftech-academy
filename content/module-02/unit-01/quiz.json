@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "q1",
-      "prompt": "GPIS D-01: what is the remark for a total of 79?",
+      "prompt": "What is the remark for a total of 79 on the shared grading scale (GPIS decision D-01)?",
       "options": ["Highest", "High", "Higher", "High Average"],
       "answer": 2,
       "why": "Higher is 70–79. Highest starts at 80.",
@@ -17,7 +17,7 @@
     },
     {
       "id": "q2",
-      "prompt": "GPIS D-01: which pair tests one boundary correctly?",
+      "prompt": "Which pair tests a boundary between grading bands (GPIS decision D-01)?",
       "options": [
         "64 → High Average and 65 → High",
         "60 and 65",

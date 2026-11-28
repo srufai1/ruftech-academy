@@ -1,11 +1,13 @@
 # Lab — Project 2.1: Grading scale
 
-**Level:** guided. **Checker:** `m2-p1`. **Time:** about 285 minutes.
+**Level:** guided. **Time:** about 285 minutes.
+
+## What you are building and why
 
 Every GPIS screen and document that shows a remark uses one scale, D-01. Write the function
 that gives it, test first, in your own project.
 
-**D-01, Creche to JHS 2** (JHS 3 does not use this scale):
+**Grading bands from Creche to JHS 2 (GPIS decision D-01)** (JHS 3 does not use this scale):
 
 | Total | Remark |
 | :--- | :--- |
@@ -21,10 +23,12 @@ that gives it, test first, in your own project.
 
 ## Start
 
+The checker uses `m2-p1` as this project’s code.
+
 This is a **repo project**. Work in your own project:
 
 ```bash
-cd ~/projects/gpis-rebuild
+cd ~/projects/school-system
 ```
 
 ```bash
@@ -46,35 +50,52 @@ mkdir -p src/lib tests
 ## Steps (guided)
 
 1. Add the test script: `npm pkg set scripts.test="node --test"`.
+
+   **Hint.** Read the scripts field after setting it.
+
 2. Write three tests from the table: 100, 80 and 79. Run `npm test`: red.
+
+   **Hint.** Write the expected remark before implementing it.
+
 3. Write `remarkFor` for those three. Green.
+
+   **Hint.** Run just these three cases first.
+
 4. One band at a time: two tests (both sides of its lower edge), then the code. Commit after
    each group of bands.
+
+   **Hint.** Keep one example immediately below each lower bound.
+
 5. The refusals: tests first, then the checks.
+
+   **Hint.** Distinguish a wrong type from a number outside the allowed range.
+
 6. Move the nine bands into `REMARK_BANDS`, and make `remarkFor` loop over it. All tests stay
    green: that is how you know the change is safe.
+
+   **Hint.** Search for each remark in the table.
+
 7. Add `npm test --silent` to `scripts/verify.sh`, after lint.
+
+   **Hint.** A failing test should prevent the success line.
+
 8. Commit.
 
-## Hints
-
-- **a.** Work from the top band down.
-- **b.** `Number.isFinite` is false for `NaN`, `Infinity` and for text.
-- **c.** To check "typed once": `grep -c "High Average" src/lib/grading.mjs` should print `1`.
-
-## Check your work
-
-Inside `~/projects/gpis-rebuild`:
-
-```bash
-npx academy check m2-p1
-```
-
-The checker runs its own tests against your `remarkFor`, for all 101 whole totals and more. It
-never reads your tests to grade them; it only counts them.
+   **Hint.** Read the staged diff before committing it.
 
 ## Compare with GPIS
 
 Open `src/lib/assessments/remark.ts` in your read-only copy. Find `remarkFromTotal`. What
 does it do with a total of 140? Yours refuses it. Write one sentence in your notes about the
 difference; the review asks about it.
+
+## How to check your work
+
+Inside `~/projects/school-system`:
+
+```bash
+npx academy check m2-p1
+```
+
+The checker runs its own tests against your `remarkFor`, for all 101 whole totals and more. It
+never reads your tests to grade them; it only counts them. A pass confirms every required line in the project check.

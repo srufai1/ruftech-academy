@@ -78,7 +78,6 @@ npm test
 Expected: `# pass 4`. The code already handles them. 49 and 50 are the two sides of the only
 edge.
 
-Stop here if you are between Part A and Part B of the lesson.
 
 ## Step 5 — Refuse a number outside the range
 

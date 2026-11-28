@@ -1,11 +1,11 @@
 # Own build — Medals for a quiz night
 
-No steps and no hints this time. Build it your way, then compare.
+Use the numbered requirements below as your build steps.
 
 This is **not** a GPIS rule. The bands are yours to design. Work in
-`~/projects/gpis-rebuild`.
+`~/projects/school-system`.
 
-## Requirements
+## Steps
 
 1. `src/lib/quiz-night.mjs` exports `medalFor(points, maxPoints)`. It has at least four
    bands, defined as percentages in one table.

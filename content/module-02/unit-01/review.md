@@ -29,7 +29,7 @@ Write three to five sentences on the platform:
 Close the lesson. Do each task, then test yourself by running it.
 
 1. From an empty file: write and test a three-band rule with both refusals, in 20 minutes.
-2. Say the D-01 table aloud from memory, with its edges.
+2. Say the grading bands (GPIS decision D-01) aloud from memory, with its edges.
 3. Explain why `>` and `>=` differ by exactly one pupil in a class of forty. Which pupil?
 4. Explain why the remark is not stored.
 
@@ -40,3 +40,12 @@ example tomorrow, not today, and try again.
 
 - What surprised me?
 - What will I do differently in the next unit?
+
+## Mistakes to diagnose
+1. Testing only a typical value in each band → an off-by-one at 80 passes → test both sides
+   of every edge.
+2. `if (total > 80)` → 80 itself falls into "Higher" → the scale says 80–100.
+3. Checking bands from the bottom with `>=` → everything is "Lowest" → start from the top.
+4. Returning `undefined` for bad input → the card prints "undefined" → throw.
+5. Writing the code first and the tests after → the tests copy the bugs → write the failing
+   test first.

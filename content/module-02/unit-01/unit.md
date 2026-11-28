@@ -4,7 +4,7 @@ title: Values, functions and tests
 module: 2
 position: 1
 guidance: guided
-minutes: 960
+minutes: { min: 780, max: 1140 }
 project: m2-p1
 gpis_part: The grading scale every GPIS screen and document uses (D-01)
 requires: [wsl, node, git]
@@ -25,5 +25,5 @@ test every edge of the rule before you write the code, and refuse input that is 
 | 6 Own build | `own-build.md` | 165 min |
 | 7 Review and 8 Mastery check | `review.md` | 120 min |
 
-**Before you start:** module 1 is done. `~/projects/gpis-rebuild` has `package.json`, lint and
+**Before you start:** module 1 is done. `~/projects/school-system` has `package.json`, lint and
 `scripts/verify.sh`, and `npx academy check m1-p6` passes.
