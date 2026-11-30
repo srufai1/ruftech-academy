@@ -1,0 +1,23 @@
+id: m9-p4-own
+title: Compare the correction with the original
+version: 1.0.0
+unit: m9-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the failure, correction and difference from GPIS
+  required: true
+  expect:
+    path: notes/m9-u4.md
+    min_words: 25
+- id: reprint
+  kind: tests
+  title: New and old issued records keep different identities
+  required: true
+  files:
+  - tests/reprint.test.mjs

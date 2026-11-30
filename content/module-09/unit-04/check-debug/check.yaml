@@ -1,0 +1,31 @@
+id: m9-p4-debug
+title: The unofficial issue
+version: 1.0.0
+unit: m9-u4
+requires:
+- wsl
+- node
+lab:
+  root: unofficial-issue
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: preview
+  kind: tests
+  title: Preview print keeps the issue ledger unchanged
+  required: true
+  files:
+  - tests/unofficial.test.mjs

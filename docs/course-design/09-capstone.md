@@ -5,7 +5,7 @@
 | 9.1 | Proposal | m9-p1 | Repo | independent | 780–1140 | 4 |
 | 9.2 | MVP specification | m9-p2 | Repo | independent | 900–1380 | 4 |
 | 9.3 | Implementation plan | m9-p3 | Repo | independent | 720–1080 | 5 |
-| 9.4 | Build and review | m9-p4 | Repo | independent | 1680–2520 | 8 |
+| 9.4 | Build and review | m9-p4 | Repo | independent | 1680–2520 | 9 |
 | 9.5 | Release and defence | m9-p5 | Repo | independent | 900–1380 | 5 |
 
 ## Module rules (decided here)
@@ -506,7 +506,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with checking one finished class report end to end; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Deliver both result types — [Build an accessible printable view](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing) (read · 508 words · about 3 min)
+- Prove the workstream — [Keep a transaction atomic](https://www.postgresql.org/docs/current/tutorial-transactions.html) (read · 1099 words · about 6 min)
+- Verify across boundaries — [Test the behaviour users see](https://playwright.dev/docs/best-practices#test-user-visible-behavior) (read · 79 words · about 1 min)
 
 
 | Section | Key idea and small example |
@@ -557,7 +561,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | 1 | `src/lib/capstone/results.ts`, `src/app/capstone/page.tsx`, `docs/capstone/review.md` | `deliverables` |
 | 2 | At least one commit, no_secrets true. Include the guide’s database-URL pattern. | `history` |
 | 3 | Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing core final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. | `core` |
-| 4 | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and exercises the selected workstream contract with synthetic role fixtures. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. | `track` |
+| 4 | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and calls the selected workflow through the isolated openPractice adapter in tests/capstone/practice.mjs. The lab lists the three alternatives. The learner reviews that the harness calls the same protected action and database logic. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. | `track` |
 | 5 | Lint, tsc and production build each exit 0. | `project` |
 | 6 | Repeat 5.6 freeze fixture, two numerical submissions for id 900001 in same term, issued document id saved before update. SELECT (old.payload=baseline.payload) AS stable,(new.id<>old.id) AS revised from scratch baseline joined to public.issued_documents by captured ids → true,true. As ASSESSMENT altering issued payload errors. Compare issued snapshot identifiers again after denied write. | `snapshots` |
 | 7 | /login at localhost:3000 shows School username and Sign in. Authenticated phone checks use track and assert a 360px layout without horizontal scrolling, 44px actions and one main action per screen. | `entry` |
@@ -613,7 +617,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | deliverables | files | yes | `src/lib/capstone/results.ts`, `src/app/capstone/page.tsx`, `docs/capstone/review.md` |
 | history | git | yes | At least one commit, no_secrets true. Include the guide’s database-URL pattern. |
 | core | tests | yes | `tests/core.test.mjs` via files. Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing core final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. |
-| track | tests | yes | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and exercises the selected workstream contract with synthetic role fixtures. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. |
+| track | tests | yes | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and calls the selected workflow through the isolated openPractice adapter in tests/capstone/practice.mjs. The lab lists the three alternatives. The learner reviews that the harness calls the same protected action and database logic. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. |
 | report-journey | page | yes | Use the saved practice Admin session. From the issued-document list, click the link for the original synthetic report; assert its printed score, reload, and assert it again. Return to the list, open the corrected issue and check its own score. The integration tests above cover the selected workstream's permissions, retries and concurrent writes. |
 | project | static | yes | Lint, tsc and production build each exit 0. |
 | snapshots | sql | yes | Repeat 5.6 freeze fixture, two numerical submissions for id 900001 in same term, issued document id saved before update. SELECT (old.payload=baseline.payload) AS stable,(new.id<>old.id) AS revised from scratch baseline joined to public.issued_documents by captured ids → true,true. As ASSESSMENT altering issued payload errors. Compare issued snapshot identifiers again after denied write. |

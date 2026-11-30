@@ -1,0 +1,190 @@
+id: m9-p4
+title: Build and review
+version: 1.0.0
+unit: m9-u4
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: The result logic, capstone page and review
+  required: true
+  expect:
+  - path: src/lib/capstone/results.ts
+    type: file
+  - path: src/app/capstone/page.tsx
+    type: file
+  - path: docs/capstone/review.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: core
+  kind: tests
+  title: Both result types respect rank, scope, mock and missing results
+  required: true
+  files:
+  - tests/core.test.mjs
+- id: track
+  kind: tests
+  title: Both learner suites and the selected workflow pass
+  required: true
+  files:
+  - tests/track.test.mjs
+- id: report-journey
+  kind: page
+  title: Original and corrected practice reports survive reload
+  required: true
+  url: http://localhost:3000/capstone
+  expect: &id001
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  session: admin
+  sign_in_path: /login
+  actions:
+  - expect_text: Capstone
+  - expect_count:
+      testid: primary-action
+      count: 1
+  - click:
+      role: link
+      name: Original practice report
+  - expect_text: Exam mark 60
+  - expect_text: Verification ID ZZ-ISSUE-A
+  - reload: true
+  - expect_text: Exam mark 60
+  - expect_text: Verification ID ZZ-ISSUE-A
+  - goto: /capstone
+  - click:
+      role: link
+      name: Corrected practice report
+  - expect_text: Exam mark 70
+  - expect_text: Verification ID ZZ-ISSUE-B
+- id: project
+  kind: static
+  title: Lint, TypeScript and production build succeed
+  required: true
+  run:
+  - lint
+  - tsc
+  - build
+- id: snapshots
+  kind: sql
+  title: A corrected issue leaves the original snapshot and verification identity intact
+  required: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)
+
+    values (900002,900002,900001,900001,''2090-09-01''),(900003,900003,900002,900001,''2090-09-01'');
+
+    insert into public.membership_terms values (900002,900002,900001),(900003,900003,900001);
+
+
+    create temporary table observed_issue (label text primary key,id bigint not null,payload jsonb,verification
+    text);
+
+    grant select,insert,update on observed_issue to authenticated;
+
+    '
+  queries:
+  - sql: 'insert into public.staff_accounts(user_id,active) values
+
+      (''00000000-0000-0000-0000-000000900001'',true),
+
+      (''00000000-0000-0000-0000-000000900002'',true),
+
+      (''00000000-0000-0000-0000-000000900003'',false),
+
+      (''00000000-0000-0000-0000-000000900004'',true)'
+  - sql: insert into public.document_signatories(id,name,title,active) values(900001,'ZZ Practice
+      Headteacher','Headteacher',true)
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":15,"class_test":15,"group_work":15,"project_work":15,"exam":60},"exam_max":100},{"membership_id":900002,"parts":{"individual":15,"class_test":15,"group_work":15,"project_work":15,"exam":60},"exam_max":100}]'::jsonb)
+  - sql: insert into observed_issue(label,id) values ('original',public.issue_document(900001,900001,'report_card'))
+  - sql: reset role
+  - sql: update observed_issue logged set payload=original.payload, verification=original.verification_id
+      from public.issued_documents original where logged.label='original' and original.id=logged.id
+  - sql: set local role authenticated
+  - sql: select public.return_subject(900001,900001,900001,'ZZ correction')
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":15,"class_test":15,"group_work":15,"project_work":15,"exam":70},"exam_max":100},{"membership_id":900002,"parts":{"individual":15,"class_test":15,"group_work":15,"project_work":15,"exam":60},"exam_max":100}]'::jsonb)
+  - sql: insert into observed_issue(label,id) values ('revision',public.issue_updated((select id from
+      observed_issue where label='original')))
+  - sql: select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-000000900002","role":"authenticated","app_metadata":{"role":"assessment"}}',true)
+  - sql: update public.issued_documents set payload='{}'::jsonb where id=(select id from observed_issue
+      where label='original')
+    expect_error: true
+  - sql: delete from public.issued_documents where id=(select id from observed_issue where label='original')
+    expect_error: true
+  - sql: reset role
+  - sql: "select original.payload=logged.payload as same, original.verification_id=logged.verification\
+      \ as old_verification, revision.payload<>original.payload as changed,\n revision.id<>original.id\
+      \ as new_id, revision.verification_id<>original.verification_id as new_verification\nfrom observed_issue\
+      \ logged\njoin public.issued_documents original on original.id=logged.id\njoin public.issued_documents\
+      \ revision on revision.id=(select id from observed_issue where label='revision') where logged.label='original'"
+    expect_rows:
+    - same: true
+      old_verification: true
+      changed: true
+      new_id: true
+      new_verification: true
+- id: entry
+  kind: page
+  title: Staff sign-in opens on a phone
+  required: true
+  url: http://localhost:3000/login
+  expect: *id001
+  actions:
+  - expect_text: School username
+  - expect_text: Sign in
+- id: history-order
+  kind: tests
+  title: Three feature commits sit between the plan and review
+  required: true
+  files:
+  - tests/history-order.test.mjs

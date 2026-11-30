@@ -917,6 +917,24 @@
       "version": "1.0.0",
       "sha256": "db1f0a3811bce69e315a7ce7a640d3093d242c9d5e4b363eaef54abfce840e8c",
       "unit": "m9-u3"
+    },
+    {
+      "id": "m9-p4",
+      "version": "1.0.0",
+      "sha256": "7c957fd1ad54a2a2f58dbdf5ade18e351c8620f3fdf4aee1ba5813d0491fb215",
+      "unit": "m9-u4"
+    },
+    {
+      "id": "m9-p4-debug",
+      "version": "1.0.0",
+      "sha256": "bea856868215b12dbb0fbdcc06f31759e3d225538aab2dd7fdfc9239963057cb",
+      "unit": "m9-u4"
+    },
+    {
+      "id": "m9-p4-own",
+      "version": "1.0.0",
+      "sha256": "a9f31d37f5b7c7762b7e4bae25f75d1e416928ea7b855367746d9ae547b2be60",
+      "unit": "m9-u4"
     }
   ]
 }

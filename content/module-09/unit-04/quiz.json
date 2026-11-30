@@ -1,0 +1,109 @@
+{
+  "id": "m9-u4-quiz",
+  "title": "Build and review",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What class positions do 90, 90 and 80 receive under GPIS D-02?",
+      "options": [
+        "1, 1, 2",
+        "1, 1, 3",
+        "1, 2, 3",
+        "3, 2, 1"
+      ],
+      "answer": 1,
+      "why": "Equal totals share first and leave one gap.",
+      "wrong": {
+        "0": "That is dense ranking.",
+        "2": "It breaks the tie.",
+        "3": "The two higher totals tie."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What are the totals in the worked GPIS D-81 mock?",
+      "options": [
+        "Aggregate 426",
+        "Position 1",
+        "Raw 446",
+        "Raw 426 and aggregate 14"
+      ],
+      "answer": 3,
+      "why": "Both sums use four core and two elective scores.",
+      "wrong": {
+        "0": "426 is the raw sum.",
+        "1": "The slip has no class position.",
+        "2": "That includes an unselected elective."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A core result is missing. How does the mock view respond?",
+      "options": [
+        "Incomplete with unavailable totals",
+        "Replace it with an elective",
+        "Treat the blank as grade 9",
+        "Change the mock to one with a result"
+      ],
+      "answer": 0,
+      "why": "All cores are required before both totals can be counted.",
+      "wrong": {
+        "1": "The curriculum requires that core.",
+        "2": "A blank is missing.",
+        "3": "Each result is scoped to one sitting."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "How can an issued subject be corrected under GPIS D-218 and D-230?",
+      "options": [
+        "Edit the original snapshot",
+        "Approve a draft",
+        "An active Admin or Root returns the whole subject with a reason",
+        "Delete the original verification"
+      ],
+      "answer": 2,
+      "why": "A new submitted result can feed a new issue, while the original stays intact.",
+      "wrong": {
+        "0": "The snapshot stays immutable.",
+        "1": "Submission is the current result state.",
+        "3": "The previous verification remains part of history."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Two requests compete for the last book. What does GPIS D-115 require?",
+      "options": [
+        "Two sales",
+        "Exactly one completed sale",
+        "Two receipts for one stock movement",
+        "Both always refused"
+      ],
+      "answer": 1,
+      "why": "The winning sale and stock movement commit together.",
+      "wrong": {
+        "0": "That oversells stock.",
+        "2": "The ledger would disagree.",
+        "3": "One sale can complete when one copy is available."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What happens when the same authorised fee request is repeated?",
+      "options": [
+        "The same actor, key and payload return the same outcome",
+        "Duplicate the payment",
+        "Recompute earlier allocations",
+        "Forget the receipt"
+      ],
+      "answer": 0,
+      "why": "GPIS D-124 makes the request idempotent.",
+      "wrong": {
+        "1": "That would settle debt twice.",
+        "2": "The earlier lines stay fixed.",
+        "3": "The original result remains available."
+      }
+    }
+  ]
+}

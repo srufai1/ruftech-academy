@@ -2449,6 +2449,51 @@
       "title": "Replan after a delay",
       "guidance": "independent",
       "content_hash": "db1f0a3811bce69e315a7ce7a640d3093d242c9d5e4b363eaef54abfce840e8c"
+    },
+    {
+      "slug": "m9-u4",
+      "kind": "unit",
+      "parent_slug": "m9",
+      "position": 4,
+      "title": "Build and review",
+      "guidance": "independent",
+      "content_hash": "578cbce241311b269ec010243d96adb14f7b3272e62b0e2816ef04b1c30fcdf7"
+    },
+    {
+      "slug": "m9-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m9-u4",
+      "position": 1,
+      "title": "Build and review",
+      "guidance": "independent",
+      "content_hash": "16e1770791986bc780dbee5a7fdaf87ea80819a932a2ca6ffc949af304df01d8"
+    },
+    {
+      "slug": "m9-p4",
+      "kind": "project",
+      "parent_slug": "m9-u4",
+      "position": 2,
+      "title": "Build and review",
+      "guidance": "independent",
+      "content_hash": "3590abb0ecf5b10a3a239a069747a91ad401460051a81e636a7d8dbc9dbc5bb8"
+    },
+    {
+      "slug": "m9-p4-debug",
+      "kind": "check",
+      "parent_slug": "m9-p4",
+      "position": 1,
+      "title": "The unofficial issue",
+      "guidance": "independent",
+      "content_hash": "bea856868215b12dbb0fbdcc06f31759e3d225538aab2dd7fdfc9239963057cb"
+    },
+    {
+      "slug": "m9-p4-own",
+      "kind": "check",
+      "parent_slug": "m9-p4",
+      "position": 2,
+      "title": "Compare the correction with the original",
+      "guidance": "independent",
+      "content_hash": "a9f31d37f5b7c7762b7e4bae25f75d1e416928ea7b855367746d9ae547b2be60"
     }
   ]
 }
