@@ -6,7 +6,7 @@ Read `00-guide.md` first. Level: **half guided** (all six units). 7 weeks, about
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 4.1 | Tables, keys and migrations | `m4-p1` First schema | Repo | 720–1080 | 12 |
 | 4.2 | Time in the database | `m4-p2` Membership over time | Repo | 780–1140 | 12 |
-| 4.3 | Rows that explain themselves | `m4-p3` Scores that explain themselves | Repo | 720–1080 | 11 |
+| 4.3 | Rows that explain themselves | `m4-p3` Scores that explain themselves | Repo | 720–1080 | 16 |
 | 4.4 | Who may see which row | `m4-p4` Row-Level Security | Repo | 810–1230 | 15 |
 | 4.5 | Questions in SQL | `m4-p5` Reports in SQL | Repo | 720–1080 | 10 |
 | 4.6 | Losing data and getting it back **[Docker]** | `m4-p6` Backup, restore, replica | Repo | 630–930 | 9 |
@@ -536,6 +536,7 @@ and `decisions.md` together under `docs/plans/4.3/`. Use the headings in guide �
 
 - `supabase/migrations/20260403000000_score_tables.sql`
 - `supabase/migrations/20260403000001_score_totals.sql`
+- `src/lib/score-part-input.ts`
 
 
 **What done means**
@@ -545,7 +546,7 @@ and `decisions.md` together under `docs/plans/4.3/`. Use the headings in guide �
 | 1 | Migrations add `subjects`, `scores`, `score_parts` and the view `score_totals` as in the contract; RLS enabled on the tables; the view is `security_invoker` | `tables-exist`, `rls-on`, `view-invoker` |
 | 2 | A score needs a membership that covers its term: a score for a term the membership does not cover is refused | `anchor` |
 | 3 | One score per membership, term and subject | `anchor` |
-| 4 | A part's `mark` above its `max_mark`, below 0, or with three decimals rounded silently is not possible: above and below are refused; `numeric(5,2)` holds two decimals | `marks-checked` |
+| 4 | Database checks refuse a `mark` above its `max_mark` or below 0. Keep `numeric(5,2)` for storage | `marks-checked` |
 | 5 | `max_mark` must be 15 for the four CA parts and 100 or 140 for the exam; a part name outside the five is refused; `absent` with a `mark` is refused | `marks-checked` |
 | 6 | 0 is accepted and stays 0; a blank stays null | `zero-and-blank` |
 | 7 | `score_totals` gives, for the worked example of unit 2.3 (12, 13.5, 14, 10, 68/100): `ca_raw` 49.50, `ca_scaled` 41.25, `exam_scaled` 34.00, `total` 75.25, `complete` true, `has_absence` false | `totals-complete` |
@@ -553,13 +554,14 @@ and `decisions.md` together under `docs/plans/4.3/`. Use the headings in guide �
 | 9 | After the student moves class, the score of the earlier term still joins to the earlier class | `old-class-kept` |
 | 10 | Deleting a membership that has scores is refused; deleting a score deletes its parts | `history-kept` |
 | 11 | `seed.sql` adds the six Basic 3 subjects | `seed-file` |
+| 12 | `parseScorePart(input, maxMark)` calls the unit 2.3 parser on raw input. Return `{ ok: true, value: { mark, absent } }` for valid input or `{ ok: false, error }` on refusal. Reject excess fractional digits before database conversion. Preserve zero, blank and ABS (D-162) | `score-part-input` |
 
 **Hints** (folded): (1) A foreign key may point at `membership_terms (membership_id,
 term_id)` because that pair is its primary key. (2) In the view, count the parts that are
 numbers: `count(mark)` counts non-null values. (3) `create view … with (security_invoker =
 true)`. (4) `round(x, 2)` on `numeric` rounds halves away from zero, as the checks expect.
 
-**Finished state:** migrations for subjects, scores, parts and the view; updated seed.
+**Finished state:** migrations for subjects, scores, parts and the view; updated seed and the raw score input parser.
 
 ### Debugging lab — "The average went down when nobody failed"
 
@@ -593,7 +595,7 @@ Exam raw out of 100 (140 for Integrated Science), scaled to 70 as a whole number
 
 **Own-build check** (`m4-p3-own`). Use two mock sittings and assert their identifiers and finals stay distinct. Run it on the empty starting state and on the completed variation. Keep judgement about the learner’s explanation in the review.
 
-### Check plan (`m4-p3`, version 1.0.0, no `lab:`, `requires [wsl, node, git, supabase, lab-db]`)
+### Check plan (`m4-p3`, version 1.0.2, no `lab:`, `requires [wsl, node, git, supabase, lab-db]`)
 
 Add three required `doc` steps for the plans in `docs/plans/4.3/`, one per file,
 with the headings in §0.4. Add a required `tests` step for the decision count and
@@ -613,6 +615,7 @@ parts: individual 12, class_test 13.5, group_work 14, project_work 10 (max 15 ea
 | `rls-on` | sql | yes | As in 4.1 |
 | `view-invoker` | sql | yes | `select coalesce((select option_value from pg_options_to_table(c.reloptions) where option_name = 'security_invoker'), 'false') as v from pg_class c where c.relname = 'score_totals' and c.relnamespace = 'public'::regnamespace` → `true` |
 | `anchor` | sql | yes | Errors: a score for membership 900001 and a term of another year (added in setup); a second score for (900001, 900001, 900001); a score for subject 999999 |
+| `score-part-input` | tests | yes | Refuse excess fractional digits and out-of-range values before the database sees them. Accept an in-range mark with at most two decimal places. Keep assessed zero, blank and absence distinct. |
 | `marks-checked` | sql | yes | On a new score 900002 (subject 900002): errors for part `individual` mark 15.01 max 15; mark −1; part `exam` max 120; part `individual` max 20; part `homework`; `absent` true with mark 0. Accepted: exam mark 139.5 max 140 |
 | `zero-and-blank` | sql | yes | Insert `individual` mark 0 and `group_work` mark null on score 900002; `select part, mark::text, absent from score_parts where score_id = 900002 order by part` → `"0.00"` and null, both `absent` false |
 | `totals-complete` | sql | yes | `select ca_raw::text, ca_scaled::text, exam_scaled::text, total::text, complete, has_absence from score_totals where score_id = 900001` → `["49.50","41.25","34.00","75.25",true,false]` |

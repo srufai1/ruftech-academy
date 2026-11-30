@@ -7,7 +7,7 @@
 2. **WSL walkthrough:** the owner does it. Open.
 3. **Hosted module 4:** the owner tests it on a separate throw-away Supabase project. Open.
 4. **Unit 4.3 decimals:** keep `numeric(5,2)`; reject extra decimals in the input parser, as in
-   unit 2.3. *(to do)*
+   unit 2.3. *(done)*
 5. **Hosted releases:** the owner reviews them with a throw-away practice account. Open.
 6. **Mock slips with blanks:** keep 8.2 as the bounded exercise; add the GPIS partial-totals
    case (D-81, D-89) to the capstone checks and pages. *(to do)*

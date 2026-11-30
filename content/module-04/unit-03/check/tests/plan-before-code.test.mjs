@@ -6,7 +6,8 @@ import test from "node:test";
 const unit = "4.3";
 const implementation = [
   "supabase/migrations/20260403000000_score_tables.sql",
-  "supabase/migrations/20260403000001_score_totals.sql"
+  "supabase/migrations/20260403000001_score_totals.sql",
+  "src/lib/score-part-input.ts"
 ];
 const folder = `docs/plans/${unit}`;
 const sections = {

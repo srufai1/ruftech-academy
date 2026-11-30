@@ -485,3 +485,9 @@ Lessons now have Read, Try it, Quiz and Build links and a section list. The last
 GitHub has no published checker v0.1.0 release. Building the checker from the course repository, installing the archive in a fresh practice folder and running doctor reported Ready on Linux. A first-hour walkthrough with people new to coding on Windows and Ubuntu remains open.
 
 Lint, typecheck, production build and the content index check passed. The build retained two filesystem-tracing warnings. All 27 offline suites and 14 browser suites passed, including the full learner journey at 360px with sample data.
+
+## Owner answers · Guide §14 and unit 4.3 · 30 November 2026
+
+Guide §14 now requires the overall check to fail on the starting state and each integrity step to refuse damaged input in a separate copy. The solved copy must pass every required step. This records the first owner answer.
+
+Unit 4.3 keeps `numeric(5,2)` and now checks a raw-input parser that reuses unit 2.3. The parser refuses extra fractional digits before storage and distinguishes assessed zero, blank and absence. The lab and the history check list the parser as a milestone file. The previous solved schema failed the new parser step. The solved fixture passed all 16 steps on a local in-memory database. The main check `m4-p3` moved from 1.0.1 to 1.0.2.

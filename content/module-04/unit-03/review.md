@@ -2,7 +2,8 @@
 
 ## Review checklist
 
-- [ ] Both milestone files were first changed after the complete plan commit.
+- [ ] All three milestone files were first changed after the complete plan commit.
+- [ ] I tested that the input parser refuses `"7.555"` and accepts `"7.55"` before database conversion.
 - [ ] I tested numeric zero, blank, an absent part and a missing row separately.
 - [ ] I read an old score after moving its student to another class.
 - [ ] My totals view uses security_invoker. Every score part carries its original maximum.

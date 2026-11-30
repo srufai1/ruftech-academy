@@ -98,11 +98,11 @@ A jug has a fill line. A taller jug may hold more water than the smaller one. A 
 
 **The technical way**
 
-A CHECK can compare columns on the same row. Check mark against max_mark. The four continuous-assessment parts allow 15 each. Exams permit 100 or 140 under the exercise contract and D-162.
+A CHECK can compare columns on the same row. Check mark against max_mark. The four continuous-assessment parts allow 15 each. Exams permit 100 or 140 under the exercise contract and D-162. Check the raw score with the unit 2.3 parser before sending a mark to PostgreSQL.
 
 **See it**
 
-An individual mark of 15.01 exceeds its limit. An exam mark of 139.50 fits a maximum of 140. PostgreSQL numeric(5,2) rounds excess fractional digits before a normal CHECK sees them.
+An individual mark of 15.01 exceeds its limit. An exam mark of 139.50 fits a maximum of 140. PostgreSQL would round `7.555` to `7.56` in a `numeric(5,2)` column. The input parser refuses `"7.555"` and accepts `"7.55"` before storage.
 
 **Learn more (free)**
 

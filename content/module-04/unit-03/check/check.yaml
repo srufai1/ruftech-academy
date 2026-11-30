@@ -1,6 +1,6 @@
 id: m4-p3
 title: Scores and their totals
-version: 1.0.1
+version: 1.0.2
 unit: m4-u3
 requires:
 - wsl
@@ -144,6 +144,12 @@ steps:
     return true;
 
     end $fixture$;'
+- id: score-part-input
+  kind: tests
+  title: The raw score parser refuses excess decimal places before storage
+  required: true
+  files:
+  - tests/score-part-input.test.mjs
 - id: marks-checked
   kind: sql
   title: Marks, maxima, absences and part names
@@ -538,3 +544,5 @@ steps:
     return true;
 
     end $fixture$;'
+messages:
+  score-part-input: The input parser accepted an over-precise or out-of-range mark, changed a valid mark, or merged zero, blank and absence.
