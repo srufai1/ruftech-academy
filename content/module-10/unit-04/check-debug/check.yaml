@@ -1,0 +1,32 @@
+id: py-p4-debug
+title: The blank becomes zero
+version: 1.0.0
+unit: py-u4
+requires:
+- wsl
+- node
+- python
+lab:
+  root: blank-becomes-zero
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: marks
+  kind: tests
+  title: Blank and assessed zero stay different
+  required: true
+  files:
+  - tests/null.test.mjs

@@ -1,0 +1,17 @@
+id: py-p4-docker
+title: Compare the optional container with WSL
+version: 1.0.0
+unit: py-u4
+requires:
+- wsl
+- node
+- python
+- docker
+pass: all-required
+steps:
+- id: container
+  kind: tests
+  title: Both local services return the same contract
+  required: true
+  files:
+  - tests/container.test.mjs

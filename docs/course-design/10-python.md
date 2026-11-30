@@ -499,7 +499,7 @@ Module 9 and the module 2/8 calculation fixtures. WSL, Git, Node and Python 3.11
 | guidance | independent |
 | minutes | `{ min: 900, max: 1380 }` |
 | gpis_part | A GET selects one class and term. Return an ordered synthetic result list with decimal strings and nullable totals. |
-| requires | [wsl, node, git, python, supabase, lab-db, docker] |
+| requires | [wsl, node, git, python, supabase, lab-db] |
 
 ### Outcomes
 
@@ -511,7 +511,12 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a records desk that answers questions; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://docs.python.org/3/tutorial/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Define the result contract — [Return typed response models](https://fastapi.tiangolo.com/tutorial/response-model/) (read · 3108 words · about 16 min)
+- Separate service identity and reader privileges — [Limit access with PostgreSQL privileges](https://www.postgresql.org/docs/current/ddl-priv.html) (read · 2147 words · about 11 min)
+- Start and stop deliberately — [Start FastAPI with an ASGI server](https://fastapi.tiangolo.com/deployment/manually/) (read · 925 words · about 5 min)
+- Planning a project — [Record a decision before code](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |
@@ -572,7 +577,7 @@ and `decisions.md` together under `docs/plans/P.4/`. Use the headings in guide �
 | :--- | :--- | :--- |
 | 1 | `services/results/app.py`, `services/results/tests/test_api.py`, `supabase/migrations/*results_reader*.sql` | `deliverables` |
 | 2 | At least one commit, no_secrets true. Include the guide’s database-URL pattern. | `history` |
-| 3 | Learner starts python -m uvicorn app:app --host 127.0.0.1 --port 8000 inside services/results. Use synthetic lab class 910001, term 910001 with two persistent demo members and published totals 75.25 and null. GET /results/class/910001?term=910001 with server token → 200 {class_id:910001,term_id:910001,rows:[{student_id:910001,total:'75.25'},{student_id:910002,total:null}]}. Ascending student_id. Missing/wrong bearer → 401, unknown class → 404, invalid int → 422. No internal DB detail in response. | `contract` |
+| 3 | Learner starts python -m uvicorn app:app --host 127.0.0.1 --port 8000 inside services/results. Use synthetic lab class 910001, term 910001 with two persistent demo members and published totals 75.25 and null. GET /results/class/910001?term=910001 with server token → 200 {class_id:910001,term_id:910001,rows:[{student_id:910001,total:'75.25'},{student_id:910002,total:null}]}. Ascending student_id. Known empty class 910003 → 200 with empty rows. Missing/wrong bearer → 401, unknown class 999999 → 404, invalid int → 422. No internal DB detail in response. | `contract` |
 | 4 | Forward migration creates results_reader with no elevated role memberships and no BYPASSRLS, grants only select on public.published_class_results (class_id,term_id,student_id,total). As results_reader select rows of persistent fixture ordered by student_id; expect 910001/75.25 and 910002/null with numerics cast to text. UPDATE public.scores SET id=id WHERE false → expect_error true. SELECT has_table_privilege('results_reader','public.scores','insert') AS allowed → false. Service DSN uses this restricted identity; supply connection and token through ignored local configuration. | `readonly` |
 | 5 | Run cd services/results && python -m pytest -q tests/test_api.py; exit 0 with passed cases including database unavailable → 503, no exception detail in response. | `python-tests` |
 | 6 | Learner starts optional Docker packaging at loopback 8001. Repeat authorised and wrong-token GET and compare status and JSON to the WSL service. WSL path alone meets required checks. | `container` |
@@ -631,7 +636,7 @@ the Git ancestry check in §0.4, using the literal paths in step 1 above.
 | :--- | :--- | :--- | :--- |
 | deliverables | files | yes | `services/results/app.py`, `services/results/tests/test_api.py`, `supabase/migrations/*results_reader*.sql` |
 | history | git | yes | At least one commit, no_secrets true. Include the guide’s database-URL pattern. |
-| contract | tests | yes | `tests/contract.test.mjs` via files. Learner starts python -m uvicorn app:app --host 127.0.0.1 --port 8000 inside services/results. Use synthetic lab class 910001, term 910001 with two persistent demo members and published totals 75.25 and null. GET /results/class/910001?term=910001 with server token → 200 {class_id:910001,term_id:910001,rows:[{student_id:910001,total:'75.25'},{student_id:910002,total:null}]}. Ascending student_id. Missing/wrong bearer → 401, unknown class → 404, invalid int → 422. No internal DB detail in response. |
+| contract | tests | yes | `tests/contract.test.mjs` via files. Learner starts python -m uvicorn app:app --host 127.0.0.1 --port 8000 inside services/results. Use synthetic lab class 910001, term 910001 with two persistent demo members and published totals 75.25 and null. GET /results/class/910001?term=910001 with server token → 200 {class_id:910001,term_id:910001,rows:[{student_id:910001,total:'75.25'},{student_id:910002,total:null}]}. Ascending student_id. Known empty class 910003 → 200 with empty rows. Missing/wrong bearer → 401, unknown class 999999 → 404, invalid int → 422. No internal DB detail in response. |
 | readonly | sql | yes | Forward migration creates results_reader with no elevated role memberships and no BYPASSRLS, grants only select on public.published_class_results (class_id,term_id,student_id,total). As results_reader select rows of persistent fixture ordered by student_id; expect 910001/75.25 and 910002/null with numerics cast to text. UPDATE public.scores SET id=id WHERE false → expect_error true. SELECT has_table_privilege('results_reader','public.scores','insert') AS allowed → false. Service DSN uses this restricted identity; supply connection and token through ignored local configuration. |
 | python-tests | tests | yes | Run cd services/results && python -m pytest -q tests/test_api.py; exit 0 with passed cases including database unavailable → 503, no exception detail in response. |
 

@@ -1,0 +1,24 @@
+id: py-p4-own
+title: Confirm health across a read outage
+version: 1.0.0
+unit: py-u4
+requires:
+- wsl
+- node
+- git
+- python
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Describe the before, during and recovered health states
+  required: true
+  expect:
+    path: notes/py-u4.md
+    min_words: 25
+- id: health
+  kind: tests
+  title: Health recovers and keeps storage details private
+  required: true
+  files:
+  - tests/health.test.mjs

@@ -1007,6 +1007,30 @@
       "version": "1.0.0",
       "sha256": "a8dd14de9329870934b886fcf53384ea4b49eb4cf86eb6218182d45be7e11630",
       "unit": "py-u3"
+    },
+    {
+      "id": "py-p4",
+      "version": "1.0.0",
+      "sha256": "e7e97dca425abe6440e96fddd4a555b8f200984e0a1f944d9485cb46c8909059",
+      "unit": "py-u4"
+    },
+    {
+      "id": "py-p4-debug",
+      "version": "1.0.0",
+      "sha256": "6dd92f22967850b647604418aebe8e54212eb70a928bfd3d69f3242d046e62dc",
+      "unit": "py-u4"
+    },
+    {
+      "id": "py-p4-own",
+      "version": "1.0.0",
+      "sha256": "6f73cb1db48da554569b1154db77482015267ddab23269ce79bc6547bc5efc9e",
+      "unit": "py-u4"
+    },
+    {
+      "id": "py-p4-docker",
+      "version": "1.0.0",
+      "sha256": "13269bdecba50e5c6b73d29a183722379010467303a547ed69bbd084bb6b1144",
+      "unit": "py-u4"
     }
   ]
 }

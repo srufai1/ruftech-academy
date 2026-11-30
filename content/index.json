@@ -2674,6 +2674,60 @@
       "title": "Record a safe export manifest",
       "guidance": "half",
       "content_hash": "a8dd14de9329870934b886fcf53384ea4b49eb4cf86eb6218182d45be7e11630"
+    },
+    {
+      "slug": "py-u4",
+      "kind": "unit",
+      "parent_slug": "py",
+      "position": 4,
+      "title": "FastAPI service",
+      "guidance": "independent",
+      "content_hash": "392cda2e580a3116689f2a44f5acd4121666566d6e9dda8894b0b78650b84f45"
+    },
+    {
+      "slug": "py-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "py-u4",
+      "position": 1,
+      "title": "FastAPI service",
+      "guidance": "independent",
+      "content_hash": "e9255eaaee6b6283cf6f576b226250e8d913ecb886caacb16352cbf9578da4d7"
+    },
+    {
+      "slug": "py-p4",
+      "kind": "project",
+      "parent_slug": "py-u4",
+      "position": 2,
+      "title": "FastAPI service",
+      "guidance": "independent",
+      "content_hash": "33c1fd43697a4f5200d56ae6968fc0b027d814b1a03336d033bf613d0701cfb2"
+    },
+    {
+      "slug": "py-p4-debug",
+      "kind": "check",
+      "parent_slug": "py-p4",
+      "position": 1,
+      "title": "The blank becomes zero",
+      "guidance": "independent",
+      "content_hash": "6dd92f22967850b647604418aebe8e54212eb70a928bfd3d69f3242d046e62dc"
+    },
+    {
+      "slug": "py-p4-own",
+      "kind": "check",
+      "parent_slug": "py-p4",
+      "position": 2,
+      "title": "Confirm health across a read outage",
+      "guidance": "independent",
+      "content_hash": "6f73cb1db48da554569b1154db77482015267ddab23269ce79bc6547bc5efc9e"
+    },
+    {
+      "slug": "py-p4-docker",
+      "kind": "check",
+      "parent_slug": "py-p4",
+      "position": 3,
+      "title": "Compare the optional container with WSL",
+      "guidance": "independent",
+      "content_hash": "13269bdecba50e5c6b73d29a183722379010467303a547ed69bbd084bb6b1144"
     }
   ]
 }
