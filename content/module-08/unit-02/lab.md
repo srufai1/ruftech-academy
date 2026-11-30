@@ -1,6 +1,6 @@
 # Project — Calculate the mock result from one subject set
 
-Continue in `~/projects/school-system`. Build the typed calculation for one JHS 3 mock sitting. Count both sums over the same submitted subjects. Use the GPIS mock-result rules in D-80, D-81 and D-218.
+Continue in `~/projects/school-system`. Build the typed calculation for one JHS 3 mock sitting. Count both sums over the same submitted subjects. Use the thresholds and selection from GPIS D-80, D-81 and D-218. This exercise returns no totals until every offering has a final.
 
 1. Commit `requirements.md`, `spec.md` and `decisions.md` under `docs/plans/8.2/` before the first edit to either implementation path below.
 
@@ -20,7 +20,7 @@ Continue in `~/projects/school-system`. Build the typed calculation for one JHS 
 
 5. When incomplete, return `{complete:false,raw:null,aggregate:null,countedIds:[]}`. Try no cores, one elective, a draft and a null final.
 
-   **Hint.** Test an unselected elective made blank. The GPIS curriculum still requires its result. These outputs have no class position or report-card remark.
+   **Hint.** Test an unselected elective made blank. The course function still requires its result. These outputs have no class position or report-card remark.
 
 6. Commit and run the check. Review the printed concept with a known row and an unavailable grade (self-review).
 

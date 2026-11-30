@@ -56,7 +56,7 @@
     },
     {
       "id": "q4",
-      "prompt": "The third elective has no submitted final. What can the slip calculate?",
+      "prompt": "The third elective has no submitted final. What does the course calculation return?",
       "options": [
         "Use the first two electives",
         "Give the blank grade 9",
@@ -64,7 +64,7 @@
         "Give only the raw total"
       ],
       "answer": 2,
-      "why": "The same complete curriculum is required for the selection.",
+      "why": "The course requires a final from every offering before it returns either total.",
       "wrong": {
         "0": "The missing result might have changed the selection.",
         "1": "Grade 9 requires a real score.",

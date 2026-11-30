@@ -10,7 +10,7 @@
 
 ## Module rules (decided here)
 
-Use only synthetic records. Check SQL against the marked practice database. Each sql step sets up its own rows, uses qualified public names, and rolls back. Use the module 4 fixtures and claims for ADMIN and ASSESSMENT. Use the guide §10.4 allocation table and names beginning ZZ. Counts are integers, money and dates are text, and lists have explicit ordering. Page checks use a learner-started app at http://localhost:3000, status 200, 360 × 780, no sideways scroll and 44px controls. Use local page actions for browser interactions. Use separate synthetic role sessions in ignored local storage-state files, never a test bypass in the app. Independent. Deliver BOTH the Creche–JHS 2 report card and the JHS 3 results slip, plus exactly one workstream. Record teacher, fees or books as the sole word in docs/capstone/track.txt. The branch requirements below are course-sized slices of the corresponding GPIS workflows. Teacher: an active year-bound assignment gives access to the assigned class only and an ended assignment denies access. Fees: settle original-period debt with immutable exact-GHS allocations, reject overpayment and replay the same request safely. Books: sell against available stock, keep a separate ledger and receipt, and prove exactly one success for the last copy. Use a server action, database enforcement, a phone view and a refusal for the chosen slice. Documents need 25 words per named heading unless a limit is given. A pass includes a self-assessed oral defence without notes.
+Use only synthetic records. Check SQL against the marked practice database. Each sql step sets up its own rows, uses qualified public names, and rolls back. Use the module 4 fixtures and claims for ADMIN and ASSESSMENT. Use the guide §10.4 allocation table and names beginning ZZ. Counts are integers, money and dates are text, and lists have explicit ordering. Page checks use a learner-started app at http://localhost:3000, status 200, 360 × 780, no sideways scroll and 44px controls. Use local page actions for browser interactions. Use separate synthetic role sessions in ignored local storage-state files, never a test bypass in the app. Independent. For the course rehearsal, use the unit 8.2 complete-input calculator and one complete mock issue. Keep the unofficial preview exercise separate from issuance. Deliver BOTH the Creche–JHS 2 report card and the JHS 3 results slip, plus exactly one workstream. Record teacher, fees or books as the sole word in docs/capstone/track.txt. The branch requirements below are course-sized slices of the corresponding GPIS workflows. Teacher: an active year-bound assignment gives access to the assigned class only and an ended assignment denies access. Fees: settle original-period debt with immutable exact-GHS allocations, reject overpayment and replay the same request safely. Books: sell against available stock, keep a separate ledger and receipt, and prove exactly one success for the last copy. Use a server action, database enforcement, a phone view and a refusal for the chosen slice. Documents need 25 words per named heading unless a limit is given. A pass includes a self-assessed oral defence without notes.
 
 Use the eight-step sequence, review checklist and reflection in 00-guide.md. Use text diagrams. The debugging lab and own build have separate checks. For each own build commit the variation and put the comparison in `notes/<unit-id>.md`. Read GPIS after a pass, or after a written 30-minute attempt in a half-guided unit.
 
@@ -32,7 +32,7 @@ Print the paths and the named inputs, outputs and routes from the check plan in 
 | :--- | :--- |
 | D-01, D-02, D-03, D-04, D-10 | “Ties share a position; the next position skips ahead by the number of tied students.” Rank active open members in one class on subject totals. Incomplete subjects add nothing. Creche–JHS 2 uses D-01 remarks. |
 | D-10, D-162, D-171, D-27, D-80 | “Missing subject scores print blank”. Creche–JHS 2 CA 60 scales to 50 and exam to 50. Use stored maxima, including JHS Integrated Science out of 140. JHS 3 uses a mock sitting and CA 30 plus scaled exam 70. |
-| D-81 and D-218 | “No class position, and no D-01 remark words.” All cores and the best two electives determine raw and aggregate. Only submitted subject rows feed a result. An incomplete slip can print unofficially; an official issue needs completion. |
+| D-81, D-89 and D-218 | “No class position, and no D-01 remark words.” Both totals use all cores and the best two eligible electives. Only submitted results feed a calculation. D-81 and D-89 allow a partial slip to have totals and allow an authorised individual issue with confirmation. |
 | D-218, D-07, D-33, D-34 | “Reprint reproduces the issued snapshot”. Print reports through a shared portrait A4 layer. ID card sheets are the exception. |
 | D-97 and D-105 | “Class Teacher functionality is now part of the GPIS MVP”. Assignments are year-bound, time-bound and one-to-one while active. |
 | D-90 and D-124 | “All amounts remain exact GHS.” Fees settle oldest original debt first. Allocation lines are immutable. |
@@ -65,7 +65,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with asking whom a new register will help; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Define a user problem — [Write a user story and acceptance criteria](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) (read · 662 words · about 4 min)
+- Bound the deliverable — [Keep an early service in scope](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works) (read · 1905 words · about 10 min)
+- Defend two trade-offs — [Compare architecture trade-offs](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |
@@ -509,7 +513,7 @@ Teach each idea below in the four layers of guide §0.1. Start with checking one
 
 1. 1,1,2 → dense → 1,1,3 under D-02
 2. Aggregate 426 → raw score → Four named cores plus two electives yield 426 and 14
-3. Select other two → could change result → Slip incomplete with unavailable totals
+3. A core result is missing → totals unavailable → Keep the known results visible
 
 ### Guided example — Build an event ticketing slice
 
@@ -526,7 +530,7 @@ In a scratch folder.
 | :--- | :--- | :--- | :--- |
 | 1 | 90,90,80 in Basic 3? | 1,1,3 under D-02 | 1,1,2 (dense). 1,2,3 (loses tie) |
 | 2 | D-81 worked cohort? | Four named cores plus two electives yield 426 and 14 | Aggregate 426 (raw score). Position 1 (not on slip) |
-| 3 | One blank elective? | Slip incomplete with unavailable totals | Select other two (could change result). Treat as grade 9 (missing is not a grade) |
+| 3 | One core result missing? | Slip incomplete with unavailable totals | Replace it with an elective (every core is required). Treat as grade 9 (missing is not a grade) |
 | 4 | After D-218 issue? | Return whole subject with reason before correction | Edit snapshot (immutable). Approve draft (no approved state) |
 | 5 | Last copy sold twice? | One sale succeeds under D-115 | Two sales (negative stock). Two receipts one stock event (inconsistent) |
 | 6 | D-124 fee retry? | Same actor/key/payload returns same outcome | Duplicate payment (double allocation). Recompute prior allocation (immutable) |
@@ -544,7 +548,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | :--- | :--- | :--- |
 | 1 | `src/lib/capstone/results.ts`, `src/app/capstone/page.tsx`, `docs/capstone/review.md` | `deliverables` |
 | 2 | At least one commit, no_secrets true. Include the guide’s database-URL pattern. | `history` |
-| 3 | Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. | `core` |
+| 3 | Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing core final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. | `core` |
 | 4 | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and exercises the selected workstream contract with synthetic role fixtures. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. | `track` |
 | 5 | Lint, tsc and production build each exit 0. | `project` |
 | 6 | Repeat 5.6 freeze fixture, two numerical submissions for id 900001 in same term, issued document id saved before update. SELECT (old.payload=baseline.payload) AS stable,(new.id<>old.id) AS revised from scratch baseline joined to public.issued_documents by captured ids → true,true. As ASSESSMENT altering issued payload errors. Compare issued snapshot identifiers again after denied write. | `snapshots` |
@@ -600,7 +604,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | :--- | :--- | :--- | :--- |
 | deliverables | files | yes | `src/lib/capstone/results.ts`, `src/app/capstone/page.tsx`, `docs/capstone/review.md` |
 | history | git | yes | At least one commit, no_secrets true. Include the guide’s database-URL pattern. |
-| core | tests | yes | `tests/core.test.mjs` via files. Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. |
+| core | tests | yes | `tests/core.test.mjs` via files. Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing core final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. |
 | track | tests | yes | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and exercises the selected workstream contract with synthetic role fixtures. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. |
 | report-journey | page | yes | Use the saved practice Admin session. From the issued-document list, click the link for the original synthetic report; assert its printed score, reload, and assert it again. Return to the list, open the corrected issue and check its own score. The integration tests above cover the selected workstream's permissions, retries and concurrent writes. |
 | project | static | yes | Lint, tsc and production build each exit 0. |

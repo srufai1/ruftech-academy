@@ -21,3 +21,9 @@ The design specifies numeric(5,2) and also asks the database to prevent silent r
 ## Hosted release and learner sign-in review
 
 Units 5.1–5.6 and 7.4 use synthetic staff and a separate practice deployment. The local proofs exercise the checker and rendering. Should the owner review a hosted release with a disposable learner identity, or assign a mentor to review it? I recommend that the owner choose the practice project and reviewer. The reviewer needs the dated HTTPS link, revision, synthetic test cases and an agreed access arrangement. The hosted sign-off remains open. The builder did not apply migrations or connect to the hosted database.
+
+## Mock results with blanks
+
+Unit 8.2’s design withholds both totals until every offering has a final. GPIS D-81 and D-89 allow an incomplete slip to have totals when all cores and at least two electives have results. They also allow an authorised individual issue with confirmation. D-218 replaces the old approval state with submission.
+
+Should the course keep the stricter calculator as a bounded exercise, or extend the check and capstone to cover GPIS partial totals and individual issue? I recommend keeping the exercise and adding the partial scenario if the owner wants full GPIS parity. The learner pages now state the difference. The capstone tests can show a complete issue and the unavailable totals when a core is missing. A claim of full GPIS parity remains open.

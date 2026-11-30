@@ -1,0 +1,48 @@
+id: m9-p1
+title: Proposal
+version: 1.0.0
+unit: m9-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Proposal and selected workstream
+  required: true
+  expect:
+  - path: docs/capstone/proposal.md
+    type: file
+  - path: docs/capstone/track.txt
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: proposal
+  kind: doc
+  title: Explain the problem, users, scope, exclusions, trade-offs and risks
+  required: true
+  expect:
+    path: docs/capstone/proposal.md
+    headings:
+    - '## Problem'
+    - '## Users'
+    - '## Scope'
+    - '## Exclusions'
+    - '## Trade-offs'
+    - '## Risks'
+    min_words_per_heading: 25
+- id: track
+  kind: tests
+  title: The proposal names both documents and the selected workstream
+  required: true
+  files:
+  - tests/track.test.mjs

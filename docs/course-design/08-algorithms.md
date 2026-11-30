@@ -203,6 +203,8 @@ Module 2’s typed functions and tests. WSL, Node and Git. All fixtures are synt
 | gpis_part | Read kind, display order and submitted final for each offering for the sitting. |
 | requires | [wsl, node, git] |
 
+The course uses a stricter exercise contract for missing finals. GPIS D-81 and D-89 allow totals on an incomplete slip if all cores and at least two electives have a result. GPIS D-218 supplies the submitted state.
+
 ### Outcomes
 
 After this unit you can
@@ -253,7 +255,7 @@ In a scratch folder.
 | 1 | 72,68,75,70,80,61 under D-81? | Raw 426 and aggregate 14 | Raw 426 and aggregate 6 (subject count). Raw 14 and aggregate 426 (reversed) |
 | 2 | 80 and 79.99? | Grades 1 and 2 | Both 1 (rounds up). Both 2 (misses inclusive edge) |
 | 3 | Five core offerings? | Count all five | Pick four (hard-coded). Pick best core only (wrong set) |
-| 4 | Third elective blank? | Both totals unavailable | Use first two (unverified selection). Grade 9 (blank is not a score) |
+| 4 | Third elective blank in the course exercise? | Both totals unavailable | Use first two (unverified selection). Grade 9 (blank is not a score) |
 | 5 | Electives tied on final? | Earlier display order is named | Sort by subject name (wrong tie-break). Count three (limit two) |
 | 6 | Only one elective offered? | Incomplete | Duplicate elective (invented result). Accept one (requires two) |
 

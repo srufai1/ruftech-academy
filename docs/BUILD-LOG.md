@@ -395,3 +395,11 @@ The two implementations agreed for all 100 queries over 10,000 synthetic names. 
 Published the optional bounded-factorisation project, exact-square debugging lab and distinct-count variation. Opened three readings. The baseline passed history and failed the other four steps. The solved project passed all five, including reconstruction for inputs 2 through 5,000 and the repeated prime fixture. One hundred warmed calls took 1.06 ms on this runner. Both own-build and both debugging steps failed then passed.
 
 The garden example printed five pairs for 36, two for 49 and one for 47. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.4 is commit 918dd45.
+
+## Module 9 · Unit 9.1 · Proposal
+
+Published the capstone scope, two-workstream debugging lab and sponsor brief. Opened three readings. The fresh check failed the three new steps and passed history. The solved proposal passed all four steps for each of teacher, fees and books. Both debugging and both sponsor-brief steps failed before the repair and passed afterwards. The library example returned the same receipt twice and recorded one receipt.
+
+Clarified that unit 8.2 requires complete input as a course exercise. GPIS D-81 and D-89 allow totals for some incomplete slips and allow authorised individual issue with confirmation. The calculator's checker contract stays the same. The capstone verifies the complete issue and a missing-core case. The owner question records the remaining parity choice.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.5 is commit 7c51ff0.

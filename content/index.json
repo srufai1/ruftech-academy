@@ -2142,7 +2142,7 @@
       "position": 2,
       "title": "BECE aggregate",
       "guidance": "half",
-      "content_hash": "bf24df2f9339118c579b8139f4efb88195446f4a7d0730ed0e35cdb746d913c3"
+      "content_hash": "1eea2b32b879155ebaf3edfc4f07c0de61e5747988dbe83130f769f45d9b29cb"
     },
     {
       "slug": "m8-u2-quiz",
@@ -2151,7 +2151,7 @@
       "position": 1,
       "title": "BECE aggregate",
       "guidance": "half",
-      "content_hash": "bf2e805dfadd1369de1a6db27359ad48bae05f37be2cf6344c6742ad99b63d1e"
+      "content_hash": "57aadf05ae7ef82382daa560e9eb1041fa08968ce0214c41cf312a34eb660fdf"
     },
     {
       "slug": "m8-p2",
@@ -2160,7 +2160,7 @@
       "position": 2,
       "title": "BECE aggregate",
       "guidance": "half",
-      "content_hash": "a70e4c284e39c3538ecf63b45fd83800498ef56b998748e7604d70a59a55043a"
+      "content_hash": "3f4c5831b3789e5ba83a6072110eeb91e29848d88b72c1a58f047bb24ded698a"
     },
     {
       "slug": "m8-p2-debug",
@@ -2314,6 +2314,51 @@
       "title": "Compare repeated and distinct factors",
       "guidance": "independent",
       "content_hash": "34b692393e6dd65d70bc465b85cc381df302c5d7cdf180d1d448908d8a11d328"
+    },
+    {
+      "slug": "m9-u1",
+      "kind": "unit",
+      "parent_slug": "m9",
+      "position": 1,
+      "title": "Proposal",
+      "guidance": "independent",
+      "content_hash": "4b12af63fa039d966fb92e490b15e22b702257cf4497c0d08b62204168b47f93"
+    },
+    {
+      "slug": "m9-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m9-u1",
+      "position": 1,
+      "title": "Proposal",
+      "guidance": "independent",
+      "content_hash": "41510f2581ed83cf7f595f79792813803502da8676162ad28c455ea0cbe2d013"
+    },
+    {
+      "slug": "m9-p1",
+      "kind": "project",
+      "parent_slug": "m9-u1",
+      "position": 2,
+      "title": "Proposal",
+      "guidance": "independent",
+      "content_hash": "692b30d8992066f21ff760224ecc96716b0119dee28e0f340b13210c03a7fb62"
+    },
+    {
+      "slug": "m9-p1-debug",
+      "kind": "check",
+      "parent_slug": "m9-p1",
+      "position": 1,
+      "title": "Two projects in one proposal",
+      "guidance": "independent",
+      "content_hash": "494ee584cf8c27dc5e869e13be907b6274001a690b34dbc868e1b849fc01b754"
+    },
+    {
+      "slug": "m9-p1-own",
+      "kind": "check",
+      "parent_slug": "m9-p1",
+      "position": 2,
+      "title": "Explain the proposal to a sponsor",
+      "guidance": "independent",
+      "content_hash": "3be4890aa5fd2117ae1dea17d6df59b7e787959209bf74d07c21ec9c0633b165"
     }
   ]
 }

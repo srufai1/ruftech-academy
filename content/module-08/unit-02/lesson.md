@@ -44,11 +44,11 @@ A teacher has marks for most exhibition tables. A judge is still checking one op
 
 **The technical way**
 
-GPIS D-81 requires results for every offering and a curriculum with at least one core and two electives. GPIS D-218 supplies the submitted state. Represent a missing final as null. Return unavailable sums and keep known rows available to the slip.
+The course exercise requires a final for every offering. GPIS D-81 and D-89 allow an incomplete slip to have totals when all cores and two electives have results. GPIS D-218 supplies the submitted state. Represent a missing final as null.
 
 **See it**
 
-A third elective has no submitted score. Both sums are unavailable. The known subject results can still be shown on an incomplete slip under D-81.
+A third elective has no submitted score. The course function returns unavailable sums. The GPIS slip can count the other two electives if both have results and every core has a result (D-81).
 
 **Learn more (free)**
 

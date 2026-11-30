@@ -1,0 +1,23 @@
+id: m9-p1-own
+title: Explain the proposal to a sponsor
+version: 1.0.0
+unit: m9-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the outcome and difference from GPIS
+  required: true
+  expect:
+    path: notes/m9-u1.md
+    min_words: 25
+- id: sponsor
+  kind: tests
+  title: The sponsor sees a measurable result and risk
+  required: true
+  files:
+  - tests/sponsor.test.mjs

@@ -1,0 +1,109 @@
+{
+  "id": "m9-u1-quiz",
+  "title": "Proposal",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "How many workstreams accompany the report card and results slip?",
+      "options": [
+        "Zero",
+        "Exactly one",
+        "All three",
+        "One instead of a document"
+      ],
+      "answer": 1,
+      "why": "The capstone asks for both documents and one bounded workstream.",
+      "wrong": {
+        "0": "A workflow is part of the capstone.",
+        "2": "That expands the scope.",
+        "3": "Both documents remain required."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Which field is absent from a JHS 3 results slip under GPIS D-81?",
+      "options": [
+        "Academic year",
+        "Mock sitting",
+        "Subject grade",
+        "Class position"
+      ],
+      "answer": 3,
+      "why": "The slip reports the mock result and aggregate without ranking a class.",
+      "wrong": {
+        "0": "The year disambiguates the sitting.",
+        "1": "The selected mock is part of the document.",
+        "2": "The slip shows grades."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Who should the proposal name for the reprint journey?",
+      "options": [
+        "An authorised document user",
+        "Everyone with a link",
+        "The database owner by default",
+        "An anonymous test visitor"
+      ],
+      "answer": 0,
+      "why": "The story should show who can open the issued record.",
+      "wrong": {
+        "1": "Access remains unproved.",
+        "2": "That adds unnecessary privilege.",
+        "3": "This story needs an authorised role."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What should a risk statement contain?",
+      "options": [
+        "Only a feature title",
+        "Only a deadline",
+        "Failure, impact and a test",
+        "Only a positive outcome"
+      ],
+      "answer": 2,
+      "why": "These give the team something to observe.",
+      "wrong": {
+        "0": "A title names no failure.",
+        "1": "A deadline gives no evidence.",
+        "3": "The risk describes a possible failure."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "How should two options with different costs be compared?",
+      "options": [
+        "Choose both by default",
+        "Say what each option gives up",
+        "Remove the alternative",
+        "Ignore costs"
+      ],
+      "answer": 1,
+      "why": "That makes the choice reviewable.",
+      "wrong": {
+        "0": "This avoids deciding.",
+        "2": "There is nothing to compare.",
+        "3": "The difference matters to the user."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What can a section check prove at proposal time?",
+      "options": [
+        "Presence and length",
+        "All reasoning is correct",
+        "The app already works",
+        "The school approved the scope"
+      ],
+      "answer": 0,
+      "why": "An automated check can inspect the proposal structure.",
+      "wrong": {
+        "1": "A reviewer judges the reasoning.",
+        "2": "This stage precedes implementation.",
+        "3": "The file is a proposal."
+      }
+    }
+  ]
+}
