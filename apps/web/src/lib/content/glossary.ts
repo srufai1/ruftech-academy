@@ -226,4 +226,11 @@ export const glossary = [
       ["left-join", "Left join", "A join that keeps the rows on its left even without a match.", "An outer join that supplies null values for an unmatched right-side record."],
     ],
   },
+  {
+    unit: "Unit 4.3 · Rows that explain themselves",
+    terms: [
+      ["aggregate", "Aggregate", "A calculation combining several rows.", "A SQL aggregate such as SUM, AVG or COUNT reduces a set of input rows to one result per group."],
+      ["view", "View", "A saved query that you can read like a table.", "A named database object whose defining query determines its rows and columns."],
+    ],
+  },
 ] as const;

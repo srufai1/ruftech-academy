@@ -207,3 +207,11 @@ Published membership periods, transfers, withdrawal, the double-membership lab a
 Two psql clients submitted conflicting bookings to the same in-memory database. One succeeded and one received an exclusion-constraint error. PGlite multiplexes the clients, so this verifies the data outcome. The learner’s two-session exercise additionally observes PostgreSQL locking on the lab server.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.1 is commit 99c09e9.
+
+## Module 4 · Unit 4.3 · Rows that explain themselves
+
+Published the score-table milestone, the historical-marks debugging lab and the JHS 3 mock variation. Opened and measured nine readings. The milestone checks that the plan precedes changes to the two named migrations. The inherited schema passed its existing RLS check and failed the score-specific checks. The completed in-memory schema passed all 15 main steps, two own-build steps and three debugging steps. The faulty fixture failed all three debugging steps before repair.
+
+The psql science-fair example showed a partial sum of 20, a blank final and separate 20- and 25-point maxima. The database refused a withdrawal flag paired with an existing mark. I verified that numeric(5,2) rounds 7.555 to 7.56 and recorded the storage contract question in OWNER-QUESTIONS.md.
+
+Content generation wrote 115 items and 63 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.2 is commit ebb497b.

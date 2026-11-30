@@ -1072,6 +1072,51 @@
       "title": "Reinstatement and graduation",
       "guidance": "half",
       "content_hash": "32b036bd09f4e237fe2d69bbbeb325496790c557e3f5ae255a6788a6c143076c"
+    },
+    {
+      "slug": "m4-u3",
+      "kind": "unit",
+      "parent_slug": "m4",
+      "position": 3,
+      "title": "Rows that explain themselves",
+      "guidance": "half",
+      "content_hash": "9f3d93bbe012ac5a8b08a074d8fdfa8be1305d08b7a0d980a7a17d7da6ee3962"
+    },
+    {
+      "slug": "m4-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m4-u3",
+      "position": 1,
+      "title": "Marks that explain themselves",
+      "guidance": "half",
+      "content_hash": "eb111e66fed3c3b459f5da78c9ce3a613aecfe3fa7f642ec3491e0eac201354d"
+    },
+    {
+      "slug": "m4-p3",
+      "kind": "project",
+      "parent_slug": "m4-u3",
+      "position": 2,
+      "title": "Scores and their totals",
+      "guidance": "half",
+      "content_hash": "9c54c8c52dca667a858e21e45387b15b3e972b04fefecebfda6178ce3d9f2168"
+    },
+    {
+      "slug": "m4-p3-debug",
+      "kind": "check",
+      "parent_slug": "m4-p3",
+      "position": 1,
+      "title": "The average fell when nobody failed",
+      "guidance": "half",
+      "content_hash": "0a9bad27464c9f994c4b9d4ffbed527636c9a4246e38304cde048c0f58d92faa"
+    },
+    {
+      "slug": "m4-p3-own",
+      "kind": "check",
+      "parent_slug": "m4-p3",
+      "position": 2,
+      "title": "JHS 3 mock sittings",
+      "guidance": "half",
+      "content_hash": "f78ab316eb73ac95e0096c807f6e5412d94fcfb05ecd955388a988ccd0a0b400"
     }
   ]
 }

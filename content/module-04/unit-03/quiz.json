@@ -1,0 +1,126 @@
+{
+  "id": "m4-u3-quiz",
+  "title": "Marks that explain themselves",
+  "pass_mark": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Why does D-27 keep the maximum beside an old mark?",
+      "options": [
+        "Constants execute too slowly",
+        "The old record keeps its original scale",
+        "A teacher chooses a different maximum for every pupil",
+        "A join is always impossible"
+      ],
+      "answer": 1,
+      "why": "Later weighting changes must not reinterpret past results.",
+      "wrong": {
+        "0": "The reason concerns historical meaning.",
+        "2": "The maximum follows the assessment rule.",
+        "3": "Joins are possible but a changing setting loses history."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What does SUM return for 10, NULL and 5?",
+      "options": [
+        "NULL",
+        "0",
+        "An error",
+        "15"
+      ],
+      "answer": 3,
+      "why": "SUM includes the two numeric inputs.",
+      "wrong": {
+        "0": "Ordinary addition with NULL would propagate it.",
+        "1": "There are nonzero values.",
+        "2": "Aggregate functions accept nulls."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "How many rows satisfy WHERE mark = NULL?",
+      "options": [
+        "Zero",
+        "Every blank row",
+        "One row per subject",
+        "It raises a syntax error"
+      ],
+      "answer": 0,
+      "why": "Equality to null is unknown, which WHERE filters out.",
+      "wrong": {
+        "1": "Use IS NULL to find blank marks.",
+        "2": "There is no grouping.",
+        "3": "The expression is valid SQL."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "One CA part is blank, the other three are 15 and the exam is 80. What is total under D-162?",
+      "options": [
+        "67.50",
+        "77.50",
+        "NULL",
+        "80"
+      ],
+      "answer": 2,
+      "why": "The CA component is incomplete.",
+      "wrong": {
+        "0": "That would treat the blank as zero.",
+        "1": "A partial CA result cannot be used.",
+        "3": "The raw exam alone is not the total."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Ama’s earlier score references a Basic 3 membership. She moves to Basic 4. Which class does its join now return under D-21?",
+      "options": [
+        "Basic 4",
+        "Basic 3",
+        "Both classes",
+        "NULL"
+      ],
+      "answer": 1,
+      "why": "That membership remains the original anchor.",
+      "wrong": {
+        "0": "That would use today’s class.",
+        "2": "The score references one membership.",
+        "3": "The membership still exists."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What is wrong with CHECK(mark <= 15) for every part?",
+      "options": [
+        "Exam maxima can be 100 or 140; compare with the stored maximum",
+        "CHECK cannot use two columns",
+        "Only text supports constraints",
+        "Zero must also be rejected"
+      ],
+      "answer": 0,
+      "why": "Coursework and exam parts have different scales.",
+      "wrong": {
+        "1": "A row constraint can compare columns.",
+        "2": "Numeric columns support checks.",
+        "3": "A zero is a valid mark."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Why define score_totals with security_invoker?",
+      "options": [
+        "To make every caller the owner",
+        "To disable row security",
+        "To calculate with more decimal places",
+        "The view should read underlying tables with the caller’s rights"
+      ],
+      "answer": 3,
+      "why": "The caller’s access rules still apply.",
+      "wrong": {
+        "0": "Invoker mode preserves the caller’s identity.",
+        "1": "The goal is to respect row security.",
+        "2": "Numeric arithmetic is unrelated to view privileges."
+      }
+    }
+  ]
+}

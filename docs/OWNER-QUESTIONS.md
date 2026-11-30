@@ -13,3 +13,7 @@ Guide §14 asks for a clean WSL account. The cloud runner is Debian Linux. Shoul
 ## Hosted database walkthroughs
 
 Module 4 asks the learner to link a disposable hosted lab and reset it twice. The handoff bars the builder from connecting to hosted databases or applying migrations. I recommend that the owner verify the linked CLI workflow on their own disposable lab before publishing. The alternative is to accept the local psql and in-memory PostgreSQL evidence as the author’s walkthrough. Only the hosted setup and reset sign-off is pending. The checker, constraints and learning materials can be verified locally.
+
+## Unit 4.3 and excess decimal places
+
+The design specifies numeric(5,2) and also asks the database to prevent silent rounding of a third decimal. PostgreSQL converts 7.555 to 7.56 before ordinary row checks inspect it. I recommend retaining the specified storage type and rejecting excess precision in the raw-input parser, as unit 2.3 does. The alternative is unrestricted numeric with an explicit scale check, which changes the schema contract. The learner pages explain the observed behavior. Only database-level rejection of excess input precision is open.

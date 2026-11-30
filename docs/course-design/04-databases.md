@@ -465,7 +465,17 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a total with the original marks beside it; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.postgresql.org/docs/current/tutorial.html) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Keep the scale beside the result — [Exact numeric types](https://www.postgresql.org/docs/current/datatype-numeric.html) (read · 2444 words · about 13 min)
+- Name what one row represents — [Primary keys and composite constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) (read · 3651 words · about 19 min)
+- Keep the original class — [Foreign keys in practice](https://www.postgresql.org/docs/current/tutorial-fk.html) (read · 237 words · about 2 min)
+- Read a missing mark — [Null-aware comparison predicates](https://www.postgresql.org/docs/current/functions-comparison.html) (read · 1378 words · about 7 min)
+- Record an absence explicitly — [Boolean values and unknown](https://www.postgresql.org/docs/current/datatype-boolean.html) (read · 309 words · about 2 min)
+- Compare a mark with its own maximum — [Check a condition in CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html) (read · 10012 words · about 51 min)
+- Count the parts that qualify — [Aggregate expressions and FILTER](https://www.postgresql.org/docs/current/sql-expressions.html) (read · 5991 words · about 30 min)
+- Calculate a total with a view — [Create a view with caller rights](https://www.postgresql.org/docs/current/sql-createview.html) (read · 2430 words · about 13 min)
+- Protect the result at each layer — [Choose a value with CASE](https://www.postgresql.org/docs/current/functions-conditional.html) (read · 898 words · about 5 min)
 
 
 | § | Section | Key ideas |

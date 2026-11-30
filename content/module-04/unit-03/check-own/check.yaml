@@ -1,0 +1,86 @@
+id: m4-p3-own
+title: JHS 3 mock sittings
+version: 1.0.0
+unit: m4-u3
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: sittings
+  kind: sql
+  title: Two sittings retain their own final scores
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select s.mock_sitting_id::int as sitting,t.exam_scaled::int,t.total::int from public.mock_totals
+      t join public.mock_scores s on s.id=t.mock_score_id where s.id in (900001,900002) order by sitting
+    expect_rows:
+    - sitting: 900001
+      exam_scaled: 57
+      total: 78
+    - sitting: 900002
+      exam_scaled: 50
+      total: 70
+  - sql: insert into public.mock_sittings(id,academic_year_id,sequence_number) values(900003,900001,1)
+    expect_error: true
+  - sql: insert into public.mock_scores(id,membership_id,mock_sitting_id,subject_id,ca,ca_absent,exam,exam_absent,exam_max)
+      values(900003,900001,900001,900002,20,false,100,false,140)
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on) values(900002,900002,900002,900001,''2090-09-01'');
+
+    insert into public.mock_sittings(id,academic_year_id,sequence_number) values(900001,900001,1),(900002,900001,2);insert
+    into public.mock_scores(id,membership_id,mock_sitting_id,subject_id,ca,ca_absent,exam,exam_absent,exam_max)
+    values(900001,900002,900001,900002,21,false,113,false,140);insert into public.mock_scores(id,membership_id,mock_sitting_id,subject_id,ca,ca_absent,exam,exam_absent,exam_max)
+    values(900002,900002,900002,900002,20,false,100,false,140);
+
+    return true;
+
+    end $fixture$;'
+- id: design
+  kind: doc
+  title: Explain how the class-category rule is enforced
+  required: true
+  expect:
+    path: notes/unit-4-3.md
+    min_words: 12

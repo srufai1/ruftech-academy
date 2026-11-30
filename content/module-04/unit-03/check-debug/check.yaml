@@ -1,0 +1,49 @@
+id: m4-p3-debug
+title: The average fell when nobody failed
+version: 1.0.0
+unit: m4-u3
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+lab:
+  root: marks-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: average
+  kind: sql
+  title: Missing marks are counted separately
+  required: true
+  queries:
+  - sql: select round(average,2)::text as average,not_assessed::int from debug_43.subject_average
+      where subject='Mathematics'
+    expect_rows:
+    - average: '36.75'
+      not_assessed: 3
+- id: old-max
+  kind: sql
+  title: Historical Science maxima and results are restored
+  required: true
+  queries:
+  - sql: select count(*)::int as n from debug_43.marks where subject='Science' and max=50
+    expect_rows:
+    - n: 5
+  - sql: select count(*)::int as n from debug_43.pass_list where subject='Science'
+    expect_rows:
+    - n: 5

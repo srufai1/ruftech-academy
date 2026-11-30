@@ -1,0 +1,537 @@
+id: m4-p3
+title: Scores and their totals
+version: 1.0.0
+unit: m4-u3
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: plan-requirements
+  kind: doc
+  title: The milestone requirements document is present
+  required: true
+  expect:
+    path: docs/plans/4.3/requirements.md
+    headings:
+    - '## Problem'
+    - '## Users'
+    - '## Must have'
+    - '## Not now'
+    - '## How we will know it works'
+    min_words_per_heading: 1
+- id: plan-spec
+  kind: doc
+  title: The milestone spec document is present
+  required: true
+  expect:
+    path: docs/plans/4.3/spec.md
+    headings:
+    - '## Screens or commands'
+    - '## Data'
+    - '## Rules'
+    - '## Edge cases'
+    - '## Tests I will write'
+    min_words_per_heading: 1
+- id: plan-decisions
+  kind: doc
+  title: The milestone decisions document is present
+  required: true
+  expect:
+    path: docs/plans/4.3/decisions.md
+    min_words: 1
+- id: plan-first
+  kind: tests
+  title: A complete milestone plan precedes implementation
+  required: true
+  files:
+  - tests/plan-before-code.test.mjs
+- id: seed-file
+  kind: tests
+  title: Six seeded subjects include Our World Our People
+  required: true
+  run:
+    command: grep -q 'Our World Our People' supabase/seed.sql
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 0
+- id: tables-exist
+  kind: sql
+  title: Score tables and derived view
+  required: true
+  queries:
+  - sql: select table_name,table_type from information_schema.tables where table_schema='public' and
+      table_name in ('subjects','scores','score_parts','score_totals') order by 1
+    expect_rows:
+    - table_name: score_parts
+      table_type: BASE TABLE
+    - table_name: score_totals
+      table_type: VIEW
+    - table_name: scores
+      table_type: BASE TABLE
+    - table_name: subjects
+      table_type: BASE TABLE
+- id: rls-on
+  kind: sql
+  title: RLS on every public table
+  required: true
+  queries:
+  - sql: select count(*)::int as n from pg_class c join pg_namespace s on s.oid=c.relnamespace where
+      s.nspname='public' and c.relkind='r' and not c.relrowsecurity
+    expect_rows:
+    - n: 0
+- id: view-invoker
+  kind: sql
+  title: The view uses caller rights
+  required: true
+  queries:
+  - sql: select coalesce(reloptions @> array['security_invoker=true'],false) as invoker from pg_class
+      where oid=to_regclass('public.score_totals')
+    expect_rows:
+    - invoker: true
+- id: anchor
+  kind: sql
+  title: Scores require a covered term and unique subject
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900004,900002)
+    expect_error: true
+  - sql: insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900001,900001)
+    expect_error: true
+  - sql: insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900001,999999)
+    expect_error: true
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    return true;
+
+    end $fixture$;'
+- id: marks-checked
+  kind: sql
+  title: Marks, maxima, absences and part names
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'individual',15,15.01,false)
+    expect_error: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'individual',15,-1,false)
+    expect_error: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'exam',120,100,false)
+    expect_error: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'individual',20,12,false)
+    expect_error: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'homework',15,1,false)
+    expect_error: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'group_work',15,0,true)
+    expect_error: true
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,'exam',140,139.5,false)
+      returning score_id
+    expect_count: 1
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900001,900002);
+
+    return true;
+
+    end $fixture$;'
+- id: zero-and-blank
+  kind: sql
+  title: Zero is a number and a blank stays null
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select part,mark::text,absent from public.score_parts where score_id=900002 order by part
+    expect_rows:
+    - part: group_work
+      mark: null
+      absent: false
+    - part: individual
+      mark: '0.00'
+      absent: false
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900001,900002);insert
+    into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,''individual'',15,0,false);insert
+    into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,''group_work'',15,null,false);
+
+    return true;
+
+    end $fixture$;'
+- id: totals-complete
+  kind: sql
+  title: Worked example scales to 75.25
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select ca_raw::text,ca_scaled::text,exam_scaled::text,total::text,complete,has_absence from
+      public.score_totals where score_id=900001
+    expect_rows:
+    - ca_raw: '49.50'
+      ca_scaled: '41.25'
+      exam_scaled: '34.00'
+      total: '75.25'
+      complete: true
+      has_absence: false
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    return true;
+
+    end $fixture$;'
+- id: totals-incomplete
+  kind: sql
+  title: Blank, absent, missing and 140-point exam cases
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select score_id::int,total::text,complete,has_absence,ca_scaled::text,exam_scaled::text from
+      public.score_totals where score_id in (900002,900003,900004,900005) order by score_id
+    expect_rows:
+    - score_id: 900002
+      total: null
+      complete: false
+      has_absence: false
+      ca_scaled: null
+      exam_scaled: '30.50'
+    - score_id: 900003
+      total: null
+      complete: false
+      has_absence: false
+      ca_scaled: null
+      exam_scaled: '34.00'
+    - score_id: 900004
+      total: null
+      complete: true
+      has_absence: true
+      ca_scaled: null
+      exam_scaled: '34.00'
+    - score_id: 900005
+      total: '81.25'
+      complete: true
+      has_absence: false
+      ca_scaled: '41.25'
+      exam_scaled: '40.00'
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900001,900002);insert
+    into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,''individual'',15,1,false);insert
+    into public.score_parts(score_id,part,max_mark,mark,absent) values(900002,''exam'',100,61,false);insert
+    into public.scores(id,membership_id,term_id,subject_id) values(900003,900001,900002,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900003,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900003,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900003,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900003,''project_work'',15,null,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900003,''exam'',100,68,false);insert
+    into public.scores(id,membership_id,term_id,subject_id) values(900004,900001,900002,900002);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900004,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900004,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900004,''group_work'',15,null,true);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900004,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900004,''exam'',100,68,false);insert
+    into public.scores(id,membership_id,term_id,subject_id) values(900005,900001,900003,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900005,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900005,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900005,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900005,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900005,''exam'',140,112,false);
+
+    return true;
+
+    end $fixture$;'
+- id: old-class-kept
+  kind: sql
+  title: A later move preserves the score’s original class
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select public.move_student(900001,900002,900002)
+    expect_count: 1
+  - sql: select c.name from public.scores s join public.class_memberships m on m.id=s.membership_id
+      join public.classes c on c.id=m.class_id where s.id=900001
+    expect_rows:
+    - name: ZZ Class A
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    return true;
+
+    end $fixture$;'
+- id: history-kept
+  kind: sql
+  title: Membership is protected and deleted score parts follow their score
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: delete from public.class_memberships where id=900001
+    expect_error: true
+  - sql: delete from public.scores where id=900001 returning id
+    expect_count: 1
+  - sql: select count(*)::int as n from public.score_parts where score_id=900001
+    expect_rows:
+    - n: 0
+  setup: 'create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$
+
+    begin
+
+    insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    return true;
+
+    end $fixture$;'
