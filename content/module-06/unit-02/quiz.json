@@ -1,0 +1,109 @@
+{
+  "id": "m6-u2-quiz",
+  "title": "Storage isolation and restore",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Fifty separate databases need a schema change. What must the operator track?",
+      "options": [
+        "One application",
+        "Fifty migration applications",
+        "The first one only",
+        "No migration"
+      ],
+      "answer": 1,
+      "why": "Each database keeps its own version.",
+      "wrong": {
+        "0": "One application cannot update fifty databases.",
+        "2": "The other versions would drift.",
+        "3": "Every schema evolves."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What is necessary for a shared-table read to respect school boundaries?",
+      "options": [
+        "An automatic filter from the table name",
+        "A separate backup per row",
+        "A labelled screen title",
+        "An explicit scope and matching policy"
+      ],
+      "answer": 3,
+      "why": "The access boundary must be implemented and tested.",
+      "wrong": {
+        "0": "A table name does not scope rows.",
+        "1": "That does not authorise a read.",
+        "2": "Display text grants nothing."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "One schema per school is hosted in the same database. What failure can all schools share?",
+      "options": [
+        "The database becoming unavailable",
+        "Only their separate servers can fail",
+        "Schema changes no longer apply",
+        "One school’s table can never be unavailable"
+      ],
+      "answer": 0,
+      "why": "Namespaces share the same service.",
+      "wrong": {
+        "1": "The schemas do not create separate servers.",
+        "2": "The schema still changes.",
+        "3": "Table access depends on the database."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "How should an isolated school restore be proved?",
+      "options": [
+        "Restore the whole shared table",
+        "Restore only student names",
+        "Restore its related records and verify another school is unchanged",
+        "Count just the imported records"
+      ],
+      "answer": 2,
+      "why": "Both relationship and scope matter.",
+      "wrong": {
+        "0": "Other schools could lose newer rows.",
+        "1": "References would be missing.",
+        "3": "That ignores unrelated records."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Which score membership should survive a transfer under D-21?",
+      "options": [
+        "The latest class",
+        "The original membership",
+        "Every membership",
+        "A duplicated record at every school"
+      ],
+      "answer": 1,
+      "why": "Historical scores retain the class that owned them.",
+      "wrong": {
+        "0": "That changes the historical class.",
+        "2": "A score references one period.",
+        "3": "Moving records requires a separate operation."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What school boundary does the GPIS project implement today?",
+      "options": [
+        "One school",
+        "A live cluster of fifty schools",
+        "An open switch between school tenants",
+        "A planned migration required by this case"
+      ],
+      "answer": 0,
+      "why": "GPIS AGENTS.md, What this project is, defines the boundary.",
+      "wrong": {
+        "1": "The fifty-school case is hypothetical.",
+        "2": "The running project has one school.",
+        "3": "A paper exercise does not change the existing service."
+      }
+    }
+  ]
+}

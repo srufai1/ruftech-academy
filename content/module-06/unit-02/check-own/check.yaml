@@ -1,0 +1,21 @@
+id: m6-p2-own
+title: Two-school transfer and restore evidence
+version: 1.0.0
+unit: m6-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Transfer, restore and two-school costs
+  required: true
+  expect:
+    path: notes/m6-u2.md
+    headings:
+    - '## Transfer boundary'
+    - '## Restore acceptance'
+    - '## Cost at two schools'
+    min_words_per_heading: 25

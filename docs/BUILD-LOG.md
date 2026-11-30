@@ -295,3 +295,9 @@ Content generation, lint, typecheck and build succeeded. All 27 offline suites a
 Published the 50-school paper estimate, unit-conversion debugging lab and cache-hit variation. Opened and measured three targeted readings. The inherited fixture passed only history. The solved worksheet passed all four main steps and both variation steps. The debugging check failed both steps before repair and then verified 100 requests per second. The library example produced 60 cards, 120 original pages and 240 doubled pages. Spreading the doubled run over two hours reduced the rate from four to two pages per minute.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 5.6 is commit 430f58b.
+
+## Module 6 · Unit 6.2 · Multi-tenancy options
+
+Published the paper comparison of database, schema and shared-row boundaries, the restore debugging lab and two-school cost exercise. Opened and measured three specific references. The inherited project failed the comparison checks. The solved matrix passed all four main steps and the own-build document check. The seeded restore changed School B and failed the debugging check. The repaired example restored A and confirmed the exact records for B and C were identical.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.1 is commit 2e96526.

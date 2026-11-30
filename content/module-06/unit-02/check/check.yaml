@@ -1,0 +1,49 @@
+id: m6-p2
+title: Compare school boundaries
+version: 1.0.0
+unit: m6-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Written options and comparison matrix
+  required: true
+  expect:
+  - path: docs/design/tenancy.md
+    type: file
+  - path: docs/design/tenancy.csv
+    type: file
+- id: history
+  kind: git
+  title: Keep private configuration outside Git
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: options
+  kind: doc
+  title: Seven operational boundaries
+  required: true
+  expect:
+    path: docs/design/tenancy.md
+    headings:
+    - '## Isolation'
+    - '## Cost'
+    - '## Migrations'
+    - '## RLS'
+    - '## Backup'
+    - '## Restore'
+    - '## Decision'
+    min_words_per_heading: 25
+- id: matrix
+  kind: tests
+  title: Every option describes six criteria
+  required: true
+  files:
+  - tests/matrix.test.mjs

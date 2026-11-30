@@ -1576,6 +1576,51 @@
       "title": "Vary the cache hit rate",
       "guidance": "half",
       "content_hash": "30e539c4ba81f97cf1a0c67f17a0c901181b8641a8036700057dd2f7349ed0f1"
+    },
+    {
+      "slug": "m6-u2",
+      "kind": "unit",
+      "parent_slug": "m6",
+      "position": 2,
+      "title": "Multi-tenancy options",
+      "guidance": "half",
+      "content_hash": "0ddbd7b00e22cc36e6415d38bdcec24f31598656d6a1f6a77ec4e2128b7955ce"
+    },
+    {
+      "slug": "m6-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "m6-u2",
+      "position": 1,
+      "title": "Storage isolation and restore",
+      "guidance": "half",
+      "content_hash": "e5e3f6936c676314a9e6016768934b3c1571bfafa3105a46f3de11f923a9500e"
+    },
+    {
+      "slug": "m6-p2",
+      "kind": "project",
+      "parent_slug": "m6-u2",
+      "position": 2,
+      "title": "Compare school boundaries",
+      "guidance": "half",
+      "content_hash": "593e9556fd7c87476024fd3035e3538800f8502d2deb9cceb9af1baed66cd92d"
+    },
+    {
+      "slug": "m6-p2-debug",
+      "kind": "check",
+      "parent_slug": "m6-p2",
+      "position": 1,
+      "title": "One school’s restore changes a neighbour",
+      "guidance": "half",
+      "content_hash": "cd15bc3a4df9a774b1a367b3cab35e08bad0cf98e1b09deb20455b0a7a0ef30f"
+    },
+    {
+      "slug": "m6-p2-own",
+      "kind": "check",
+      "parent_slug": "m6-p2",
+      "position": 2,
+      "title": "Two-school transfer and restore evidence",
+      "guidance": "half",
+      "content_hash": "c2518bf1c7461695131d9acd2868cecca653772a478e3c3a417229713d41479f"
     }
   ]
 }

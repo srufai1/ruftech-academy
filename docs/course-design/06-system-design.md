@@ -211,7 +211,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with two schools sharing a building with separate cupboards; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/sre-book/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Trace a school boundary — [Tenant isolation](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models#tenant-isolation) (read · 497 words · about 3 min)
+- Compare three storage designs — [Compare isolation for storage](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data#data-isolation) (read · 297 words · about 2 min)
+- Name a reason to reverse the choice — [Schemas and privileges](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PRIV) (read · 168 words · about 1 min)
 
 
 | Section | Key idea and small example |
