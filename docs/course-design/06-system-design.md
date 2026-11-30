@@ -359,7 +359,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a copied timetable after a lesson changes rooms; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/sre-book/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Measure three reads on equal data — [Understand EXPLAIN ANALYZE](https://www.postgresql.org/docs/current/using-explain.html#USING-EXPLAIN-ANALYZE) (read · 2985 words · about 15 min)
+- Choose the cache key — [How Vary affects a cache key](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#vary) (read · 304 words · about 2 min)
+- Read both query plans — [Use multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) (read · 960 words · about 5 min)
 
 
 | Section | Key idea and small example |

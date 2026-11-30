@@ -1,0 +1,109 @@
+{
+  "id": "m6-u3-quiz",
+  "title": "Read performance and freshness",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What belongs in a reprint key under D-218?",
+      "options": [
+        "The pupil ID only",
+        "The specific issue ID and authorised scope",
+        "The current date only",
+        "The newest draft ID"
+      ],
+      "answer": 1,
+      "why": "One pupil can have several issued versions.",
+      "wrong": {
+        "0": "One pupil does not identify one version.",
+        "2": "The date may be shared by issues.",
+        "3": "Drafts have not been issued."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The same class ID appears at two hypothetical schools. What distinguishes its cache key?",
+      "options": [
+        "The bare class ID",
+        "The screen colour",
+        "The display title only",
+        "The verified school identity"
+      ],
+      "answer": 3,
+      "why": "A class ID alone can collide.",
+      "wrong": {
+        "0": "That can collide.",
+        "1": "Colours do not identify records.",
+        "2": "Titles can match."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "An index was added and a query returns different IDs. What do you do?",
+      "options": [
+        "Compare the query and data inputs",
+        "Accept the faster result",
+        "Expect a different set automatically",
+        "Measure only latency"
+      ],
+      "answer": 0,
+      "why": "The index changes access paths, so the result mismatch needs investigation.",
+      "wrong": {
+        "1": "Correctness comes first.",
+        "2": "The filter still has the same meaning.",
+        "3": "Speed does not prove equality."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The TTL is 60 seconds. What can happen after data changes?",
+      "options": [
+        "It is always fresh",
+        "It is always stale",
+        "The earlier cached copy may persist until expiry",
+        "It expires only after someone signs out"
+      ],
+      "answer": 2,
+      "why": "Invalidation can refresh it sooner.",
+      "wrong": {
+        "0": "Cached values can age.",
+        "1": "A newly filled cache can match the source.",
+        "3": "Expiry follows its own clock."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "A query reads very few table rows. What can the planner choose?",
+      "options": [
+        "Always force the index",
+        "A sequential scan can cost less",
+        "Remove the plan evidence",
+        "Assume no scan happens"
+      ],
+      "answer": 1,
+      "why": "An index has its own overhead.",
+      "wrong": {
+        "0": "The best path depends on data and filters.",
+        "2": "The comparison needs both plans.",
+        "3": "The engine still reads rows."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What should Issue Updated invalidate?",
+      "options": [
+        "The current pointer while preserving the earlier issue",
+        "Delete the original issue",
+        "Reuse the private draft key",
+        "Keep the old pointer forever"
+      ],
+      "answer": 0,
+      "why": "The old snapshot stays valid for reprint.",
+      "wrong": {
+        "1": "That would break reprint.",
+        "2": "Drafts are different values.",
+        "3": "The pointer should follow the current issue."
+      }
+    }
+  ]
+}

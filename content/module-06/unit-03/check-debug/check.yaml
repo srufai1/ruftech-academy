@@ -1,0 +1,31 @@
+id: m6-p3-debug
+title: The wrong term’s ranking
+version: 1.0.0
+unit: m6-u3
+requires:
+- wsl
+- node
+lab:
+  root: wrong-term
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: period
+  kind: tests
+  title: Both terms remain distinct after clearing one term
+  required: true
+  files:
+  - tests/ranks.test.mjs

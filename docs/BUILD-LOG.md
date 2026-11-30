@@ -301,3 +301,11 @@ Content generation, lint, typecheck and build succeeded. All 27 offline suites a
 Published the paper comparison of database, schema and shared-row boundaries, the restore debugging lab and two-school cost exercise. Opened and measured three specific references. The inherited project failed the comparison checks. The solved matrix passed all four main steps and the own-build document check. The seeded restore changed School B and failed the debugging check. The repaired example restored A and confirmed the exact records for B and C were identical.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.1 is commit 2e96526.
+
+## Module 6 · Unit 6.3 · Scaling reads and caching
+
+Published the read-measurement case, period-key debugging lab and freshness variation. Opened three specific readings. The inherited project lacked the designs and the lab prerequisite. The solved project passed all five main steps, including the rolled-back 10,000-row query with the same 67 IDs before and after the index. Both own-build steps passed. The wrong-term fixture failed both debugging steps and passed after the key included term.
+
+In local PostgreSQL, the 20,000-row case returned the same 134 IDs after the access path changed. The 10,000-book example returned Book 431 in both runs. Its plan changed from a sequential scan at 0.472 ms to an index scan at 0.025 ms in that run.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.2 is commit 107cacb.

@@ -581,6 +581,24 @@
       "version": "1.0.0",
       "sha256": "c2518bf1c7461695131d9acd2868cecca653772a478e3c3a417229713d41479f",
       "unit": "m6-u2"
+    },
+    {
+      "id": "m6-p3",
+      "version": "1.0.0",
+      "sha256": "6f9a334dd28335caecbb2c72791905eb8a522f60752efa2d957abb60342de406",
+      "unit": "m6-u3"
+    },
+    {
+      "id": "m6-p3-debug",
+      "version": "1.0.0",
+      "sha256": "4a2115cb3846447a4c110e0ac674da7ca9878ced57a3d0a79325ab8bf064d459",
+      "unit": "m6-u3"
+    },
+    {
+      "id": "m6-p3-own",
+      "version": "1.0.0",
+      "sha256": "dbf062602f4570fdcdc366ceab6e880701bf24fd3bbb357b6b2fd933cc8bb953",
+      "unit": "m6-u3"
     }
   ]
 }

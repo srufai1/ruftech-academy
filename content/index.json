@@ -1621,6 +1621,51 @@
       "title": "Two-school transfer and restore evidence",
       "guidance": "half",
       "content_hash": "c2518bf1c7461695131d9acd2868cecca653772a478e3c3a417229713d41479f"
+    },
+    {
+      "slug": "m6-u3",
+      "kind": "unit",
+      "parent_slug": "m6",
+      "position": 3,
+      "title": "Scaling reads and caching",
+      "guidance": "half",
+      "content_hash": "4f1febaeba8370b48408d853d8996b156f8c093f85e8ef4e94866f62f8a5eb98"
+    },
+    {
+      "slug": "m6-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m6-u3",
+      "position": 1,
+      "title": "Read performance and freshness",
+      "guidance": "half",
+      "content_hash": "e1e007e04eb2105e4c7154d3a5e460ca8d433ed74395191ff15eb7efab7475af"
+    },
+    {
+      "slug": "m6-p3",
+      "kind": "project",
+      "parent_slug": "m6-u3",
+      "position": 2,
+      "title": "Read performance and cache keys",
+      "guidance": "half",
+      "content_hash": "fac072ab5cf414ae9e34284d2b0d51fad03b4c69549523276e405357e1a5274f"
+    },
+    {
+      "slug": "m6-p3-debug",
+      "kind": "check",
+      "parent_slug": "m6-p3",
+      "position": 1,
+      "title": "The wrong term’s ranking",
+      "guidance": "half",
+      "content_hash": "4a2115cb3846447a4c110e0ac674da7ca9878ced57a3d0a79325ab8bf064d459"
+    },
+    {
+      "slug": "m6-p3-own",
+      "kind": "check",
+      "parent_slug": "m6-p3",
+      "position": 2,
+      "title": "Fourth read with a freshness budget",
+      "guidance": "half",
+      "content_hash": "dbf062602f4570fdcdc366ceab6e880701bf24fd3bbb357b6b2fd933cc8bb953"
     }
   ]
 }

@@ -1,0 +1,83 @@
+id: m6-p3
+title: Read performance and cache keys
+version: 1.0.0
+unit: m6-u3
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Read measurements and query plans
+  required: true
+  expect:
+  - path: docs/design/reads.md
+    type: file
+  - path: docs/design/plans.md
+    type: file
+- id: history
+  kind: git
+  title: History has no private configuration
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: policy
+  kind: doc
+  title: Measured reads, identity, expiry and invalidation
+  required: true
+  expect:
+    path: docs/design/reads.md
+    headings:
+    - '## Measurements'
+    - '## Keys'
+    - '## Expiry'
+    - '## Invalidation'
+    min_words_per_heading: 25
+- id: plan
+  kind: doc
+  title: Before and after the index with the same records
+  required: true
+  expect:
+    path: docs/design/plans.md
+    headings:
+    - '## Before'
+    - '## After'
+    - '## Limits'
+    min_words_per_heading: 25
+- id: index
+  kind: sql
+  title: The same IDs survive the access-path change
+  required: true
+  setup: '
+
+    create table zz_reads(id int,school int,term int);
+
+    insert into zz_reads select n,n%50,n%3 from generate_series(900001,910000) n;
+
+    analyze zz_reads;
+
+    create table zz_expected as select id from zz_reads where school=1 and term=1;
+
+    '
+  queries:
+  - sql: explain (format json) select id from zz_reads where school=1 and term=1 order by id
+    expect_count: 1
+  - sql: create index on zz_reads(school,term,id)
+  - sql: analyze zz_reads
+  - sql: explain (format json) select id from zz_reads where school=1 and term=1 order by id
+    expect_count: 1
+  - sql: select count(*)::int as n from zz_reads where school=1 and term=1
+    expect_rows:
+    - n: 67
+  - sql: "select not exists (\n (select id from zz_reads where school=1 and term=1 except select id\
+      \ from zz_expected)\n union all\n (select id from zz_expected except select id from zz_reads\
+      \ where school=1 and term=1)\n) as same"
+    expect_rows:
+    - same: true

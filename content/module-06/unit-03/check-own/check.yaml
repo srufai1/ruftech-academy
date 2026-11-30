@@ -1,0 +1,27 @@
+id: m6-p3-own
+title: Fourth read with a freshness budget
+version: 1.0.0
+unit: m6-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: invalidation
+  kind: tests
+  title: An event refreshes only the intended value
+  required: true
+  files:
+  - tests/cache.test.mjs
+- id: comparison
+  kind: doc
+  title: Fourth read, its freshness budget and the invalidating event
+  required: true
+  expect:
+    path: notes/m6-u3.md
+    headings:
+    - '## Fourth read'
+    - '## Freshness budget'
+    - '## Observed invalidation'
+    min_words_per_heading: 20
