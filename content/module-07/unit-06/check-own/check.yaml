@@ -1,0 +1,23 @@
+id: m7-p6-own
+title: Restore a second canary
+version: 1.0.0
+unit: m7-u6
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the recovery and difference from GPIS
+  required: true
+  expect:
+    path: notes/m7-u6.md
+    min_words: 25
+- id: timing
+  kind: tests
+  title: Both measured windows and the canary match
+  required: true
+  files:
+  - tests/window.test.mjs

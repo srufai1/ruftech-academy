@@ -2044,6 +2044,51 @@
       "title": "Verify the live stack after restart",
       "guidance": "independent",
       "content_hash": "e0380deaa251e10e59ef8aae7d746c8f359c1f8354eccb98756940414d6b726d"
+    },
+    {
+      "slug": "m7-u6",
+      "kind": "unit",
+      "parent_slug": "m7",
+      "position": 6,
+      "title": "Incident and postmortem",
+      "guidance": "independent",
+      "content_hash": "2404adfb895d058d91e042913584d9ae1dbec7deb4213171cc82a5b9b8683d37"
+    },
+    {
+      "slug": "m7-u6-quiz",
+      "kind": "quiz",
+      "parent_slug": "m7-u6",
+      "position": 1,
+      "title": "Incident and postmortem",
+      "guidance": "independent",
+      "content_hash": "65d09d4c986b003f657fb3c7e832f16f5ba3fecbda61356d44cb4a70e86a5d94"
+    },
+    {
+      "slug": "m7-p6",
+      "kind": "project",
+      "parent_slug": "m7-u6",
+      "position": 2,
+      "title": "Incident and postmortem",
+      "guidance": "independent",
+      "content_hash": "b578851f60cda91ececbd5242f25a860d20ad251787891701dcdb8a92d541eb0"
+    },
+    {
+      "slug": "m7-p6-debug",
+      "kind": "check",
+      "parent_slug": "m7-p6",
+      "position": 1,
+      "title": "The wrong day",
+      "guidance": "independent",
+      "content_hash": "0c41f698dffeca63f5bfc874cb68d62e9f9443e0ff9cfde59e3c5b4773ebd18c"
+    },
+    {
+      "slug": "m7-p6-own",
+      "kind": "check",
+      "parent_slug": "m7-p6",
+      "position": 2,
+      "title": "Restore a second canary",
+      "guidance": "independent",
+      "content_hash": "c88cebc00345500f646fdbdda2db4d3a0afac1c07ee2a0c5cefeee3963b50389"
     }
   ]
 }

@@ -359,3 +359,9 @@ The timetable rehearsal returned status 200 for v1, v2, the repeated v2 and the 
 Published the three-fault stack, supplied-log path, stale-mount debugging lab and layer-specific incident cards. Opened three readings. The fresh written check failed all three steps, and the unstarted Docker check failed. The live stack reproduced the wrong-route 404, denied config read, and exhausted pool after one successful request. After the repairs and full restart, the checker verified new start times and three successful queries through the proxy. The written, debugging and own-build checks passed on their repaired copies.
 
 The label printer reported EACCES and then printed “Library shelf 4” after the owner read bit was restored. The Docker image uses Debian’s node-pg package. The container’s npm download could not verify the proxy certificate. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.4 is commit 7d2324d.
+
+## Module 7 · Unit 7.6 · Incident and postmortem
+
+Published the scoped restore drill, wrong-day backup lab and second-canary variation. Opened three section readings. The starting database had no restored canary, and all new main steps failed. History already passed. The solved in-memory fixture restored the exact canary, retained the other record and passed all five main steps. Both debugging and both own-build steps failed before the repairs and passed afterwards.
+
+The PostgreSQL example returned Monday 10:00 during the rehearsal and 09:00 after restore, with a matching digest. Tuesday remained 08:30. The example rolled back its temporary tables. The hosted observation remains a learner review. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.5 is commit 8d3d8ff.

@@ -841,7 +841,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with writing down what happened after a power cut; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Measure impact — [Observe symptoms from the user side](https://sre.google/sre-book/monitoring-distributed-systems/#black-box-versus-white-box-q8sJuw) (read · 256 words · about 2 min)
+- Restore a scoped backup — [SQL dumps and restoring a backup](https://www.postgresql.org/docs/current/backup-dump.html) (read · 1530 words · about 8 min)
+- Write a blameless report — [Blameless postmortems](https://sre.google/sre-book/postmortem-culture/) (read · 2372 words · about 12 min)
 
 
 | Section | Key idea and small example |

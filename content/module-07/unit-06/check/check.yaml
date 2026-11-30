@@ -1,0 +1,62 @@
+id: m7-p6
+title: Incident and postmortem
+version: 1.0.0
+unit: m7-u6
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Incident document and recovery timeline
+  required: true
+  expect:
+  - path: docs/ops/incident.md
+    type: file
+  - path: docs/ops/recovery.csv
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: report
+  kind: doc
+  title: A report with evidence and actions
+  required: true
+  expect:
+    path: docs/ops/incident.md
+    headings:
+    - '## Impact'
+    - '## Timeline'
+    - '## Evidence'
+    - '## Causes'
+    - '## Restoration'
+    - '## Follow-ups'
+    min_words_per_heading: 20
+- id: restored
+  kind: sql
+  title: The protected canary is already restored
+  required: true
+  queries:
+  - sql: select relrowsecurity as protected from pg_class where oid='public.incident_drill'::regclass
+    expect_rows:
+    - protected: true
+  - sql: select id::int,note from public.incident_drill where id=910001 order by id
+    expect_rows:
+    - id: 910001
+      note: ZZ timetable ready
+- id: timeline
+  kind: tests
+  title: Recovery events are present and in order
+  required: true
+  files:
+  - tests/timeline.test.mjs

@@ -1,0 +1,109 @@
+{
+  "id": "m7-u6-quiz",
+  "title": "Incident and postmortem",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A known canary failed at 09:00 and passed at 09:12. What interval did you observe?",
+      "options": [
+        "Nine minutes",
+        "Twelve minutes",
+        "A whole day",
+        "Thirty minutes"
+      ],
+      "answer": 1,
+      "why": "The interval is measured between the two observations.",
+      "wrong": {
+        "0": "The difference is twelve.",
+        "2": "The evidence covers only the interval.",
+        "3": "The times do not establish thirty minutes."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "A backup file exists. What should you verify?",
+      "options": [
+        "Assume the file proves recovery",
+        "Test on production",
+        "Count the filenames",
+        "The contents after a scoped restore"
+      ],
+      "answer": 3,
+      "why": "Reading restored values gives recovery evidence.",
+      "wrong": {
+        "0": "The file alone has not been restored.",
+        "1": "Practice stays in the rehearsal target.",
+        "2": "Names do not prove restored contents."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What must remain fixed under GPIS D-218?",
+      "options": [
+        "The issued snapshot and verification identity",
+        "Renumber every issue",
+        "Rebuild the issue from live marks",
+        "Keep just the current preview"
+      ],
+      "answer": 0,
+      "why": "Both belong to the original issued record.",
+      "wrong": {
+        "1": "Renumbering changes the identity.",
+        "2": "Live marks can have changed.",
+        "3": "A preview does not preserve an old issue."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "An event in the timeline is unverified. How should you label it?",
+      "options": [
+        "A proven cause",
+        "Omit the timestamps",
+        "A hypothesis",
+        "A confirmed follow-up"
+      ],
+      "answer": 2,
+      "why": "That makes its status clear and gives a question to test.",
+      "wrong": {
+        "0": "Cause needs evidence.",
+        "1": "The sequence helps investigation.",
+        "3": "The claim is still unverified."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What makes a follow-up actionable?",
+      "options": [
+        "Declare it complete immediately",
+        "An owner and an acceptance test",
+        "Assign blame",
+        "Pick only a title"
+      ],
+      "answer": 1,
+      "why": "Someone can carry it out and verify the result.",
+      "wrong": {
+        "0": "Completion needs evidence.",
+        "2": "Blame does not improve a control.",
+        "3": "The title gives no proof condition."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "The affected scope is unknown. What should the report say?",
+      "options": [
+        "State the uncertainty and known evidence",
+        "Say every user was affected",
+        "Say nobody was affected",
+        "Guess an exact count"
+      ],
+      "answer": 0,
+      "why": "The evidence bounds the claim and guides the next check.",
+      "wrong": {
+        "1": "The broad claim lacks evidence.",
+        "2": "Zero also lacks evidence.",
+        "3": "A guess should not be reported as observed."
+      }
+    }
+  ]
+}
