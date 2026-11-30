@@ -1,0 +1,45 @@
+id: py-p2
+title: Log report again
+version: 1.0.0
+unit: py-u2
+requires:
+- wsl
+- node
+- python
+lab:
+  root: logs
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: The Python report and written answers
+  required: true
+  expect:
+  - path: report.py
+    type: file
+  - path: answers.md
+    type: file
+- id: golden
+  kind: tests
+  title: The two original log reports and bytes match
+  required: true
+  files:
+  - tests/golden.test.mjs
+- id: cli
+  kind: tests
+  title: Empty, malformed and missing input have distinct outcomes
+  required: true
+  files:
+  - tests/cli.test.mjs
+- id: explanation
+  kind: doc
+  title: Explain parser, sort order and errors
+  required: true
+  expect:
+    path: answers.md
+    headings:
+    - '## Parsing'
+    - '## Ordering'
+    - '## Errors'
+    min_words_per_heading: 20

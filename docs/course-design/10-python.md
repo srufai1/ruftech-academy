@@ -215,7 +215,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with counting events in the gatekeeper’s log; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://docs.python.org/3/tutorial/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Parse a quoted request — [Named groups in a regular expression](https://docs.python.org/3.11/howto/regex.html#non-capturing-and-named-groups) (read · 760 words · about 4 min)
+- Aggregate and order failures — [Count hashable keys with Counter](https://docs.python.org/3.11/library/collections.html#collections.Counter) (read · 516 words · about 3 min)
+- Separate command outcomes — [Return a command exit status with sys.exit](https://docs.python.org/3.11/library/sys.html#sys.exit) (read · 240 words · about 2 min)
 
 
 | Section | Key idea and small example |

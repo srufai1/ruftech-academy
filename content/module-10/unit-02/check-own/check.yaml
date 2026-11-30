@@ -1,0 +1,23 @@
+id: py-p2-own
+title: Anonymised daily report
+version: 1.0.0
+unit: py-u2
+requires:
+- wsl
+- node
+- python
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the input, result and difference from GPIS
+  required: true
+  expect:
+    path: notes/py-u2.md
+    min_words: 25
+- id: daily
+  kind: tests
+  title: Valid events survive and private fields stay out
+  required: true
+  files:
+  - tests/daily.test.mjs

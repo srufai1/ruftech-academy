@@ -1,0 +1,109 @@
+{
+  "id": "py-u2-quiz",
+  "title": "Log report again",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which statuses count as a failure for 399 and 400?",
+      "options": [
+        "Both",
+        "Only 400",
+        "Neither",
+        "Only 399"
+      ],
+      "answer": 1,
+      "why": "The reporting threshold starts at 400.",
+      "wrong": {
+        "0": "399 is below the threshold.",
+        "2": "400 reaches the threshold.",
+        "3": "The order is reversed."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Two status 404 rows have different paths. How are they counted?",
+      "options": [
+        "Merge both by status",
+        "Group by client",
+        "Drop one as a duplicate",
+        "In separate groups"
+      ],
+      "answer": 3,
+      "why": "The key contains both status and path.",
+      "wrong": {
+        "0": "That loses the path distinction.",
+        "1": "The report groups failures, not clients.",
+        "2": "They are separate requests."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "An existing log contains no failures. What should happen?",
+      "options": [
+        "Print no failures and exit 0",
+        "Exit 2",
+        "Print nothing",
+        "Print usage"
+      ],
+      "answer": 0,
+      "why": "The program read the file successfully.",
+      "wrong": {
+        "1": "Exit 2 indicates a missing file.",
+        "2": "The contract gives a message.",
+        "3": "This invocation supplied a valid path."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What happens with no path argument?",
+      "options": [
+        "Exit 0",
+        "Print the failure list",
+        "Usage on stderr and exit 1",
+        "Try a guessed input"
+      ],
+      "answer": 2,
+      "why": "The caller needs to correct the invocation.",
+      "wrong": {
+        "0": "There is no valid invocation.",
+        "1": "There is no supplied input.",
+        "3": "A guess risks reading the wrong file."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Two groups have the same count. What is the first tie-break?",
+      "options": [
+        "Use first arrival",
+        "Compare paths in ascending order",
+        "Compare status first",
+        "Choose the longest path"
+      ],
+      "answer": 1,
+      "why": "Status breaks a remaining tie for the same path.",
+      "wrong": {
+        "0": "Input order can change.",
+        "2": "Path sorting has priority.",
+        "3": "Length is not the course tie-break."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What do five error rows say about the GPIS lock in D-170?",
+      "options": [
+        "A lock requires five failed attempts for the account",
+        "A five-minute lock",
+        "The rows always prove the lock",
+        "Every HTTP error advances the same account"
+      ],
+      "answer": 0,
+      "why": "The lock is 30 minutes. A request count alone cannot establish which account is locked.",
+      "wrong": {
+        "1": "Five counts failed attempts.",
+        "2": "The account identity is unknown.",
+        "3": "Errors can represent other requests."
+      }
+    }
+  ]
+}

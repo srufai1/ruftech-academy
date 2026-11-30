@@ -971,6 +971,24 @@
       "version": "1.0.0",
       "sha256": "753a50c49f0ccb14a9eabb7494be01fececf13e6b582ab4c815a4bab37e71287",
       "unit": "py-u1"
+    },
+    {
+      "id": "py-p2",
+      "version": "1.0.0",
+      "sha256": "752c85c910eecd63f272bfd7e3a16671dce53a6cb08bf487f4dec041807d2d8b",
+      "unit": "py-u2"
+    },
+    {
+      "id": "py-p2-debug",
+      "version": "1.0.0",
+      "sha256": "ae7a82db8494258880822a0acb8e512a045102962f8d9ede936f3e41805d7cb8",
+      "unit": "py-u2"
+    },
+    {
+      "id": "py-p2-own",
+      "version": "1.0.0",
+      "sha256": "2165ffe8274d0b4933c8cf99234655c32af684f9db868964cbd90d887da1df7b",
+      "unit": "py-u2"
     }
   ]
 }

@@ -1,0 +1,32 @@
+id: py-p2-debug
+title: The wrong fifth line
+version: 1.0.0
+unit: py-u2
+requires:
+- wsl
+- node
+- python
+lab:
+  root: wrong-fifth-line
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: ties
+  kind: tests
+  title: Tied rows have a stable order in both inputs
+  required: true
+  files:
+  - tests/ties.test.mjs

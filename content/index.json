@@ -2584,6 +2584,51 @@
       "title": "Compare generated boundaries",
       "guidance": "half",
       "content_hash": "753a50c49f0ccb14a9eabb7494be01fececf13e6b582ab4c815a4bab37e71287"
+    },
+    {
+      "slug": "py-u2",
+      "kind": "unit",
+      "parent_slug": "py",
+      "position": 2,
+      "title": "Log report again",
+      "guidance": "half",
+      "content_hash": "e379d7ea14b314a8ec247cd59a17e6e4293db19b911cc84b74105149a36ff417"
+    },
+    {
+      "slug": "py-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "py-u2",
+      "position": 1,
+      "title": "Log report again",
+      "guidance": "half",
+      "content_hash": "464fb4c42d59907f84486d875545b8163bb8a96555e7c72df4cea0b7ea274d5e"
+    },
+    {
+      "slug": "py-p2",
+      "kind": "project",
+      "parent_slug": "py-u2",
+      "position": 2,
+      "title": "Log report again",
+      "guidance": "half",
+      "content_hash": "9a520d1dd80ab88dae95d3e3baeb5a59674a8bc7ae303b2c4e1645fe1794c89b"
+    },
+    {
+      "slug": "py-p2-debug",
+      "kind": "check",
+      "parent_slug": "py-p2",
+      "position": 1,
+      "title": "The wrong fifth line",
+      "guidance": "half",
+      "content_hash": "ae7a82db8494258880822a0acb8e512a045102962f8d9ede936f3e41805d7cb8"
+    },
+    {
+      "slug": "py-p2-own",
+      "kind": "check",
+      "parent_slug": "py-p2",
+      "position": 2,
+      "title": "Anonymised daily report",
+      "guidance": "half",
+      "content_hash": "2165ffe8274d0b4933c8cf99234655c32af684f9db868964cbd90d887da1df7b"
     }
   ]
 }

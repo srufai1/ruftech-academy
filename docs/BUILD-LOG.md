@@ -433,3 +433,9 @@ The library example served a receipt and refusal on v2, then returned the v1 sch
 Published the typed results port, disappearing-zero debugging lab and generated boundary comparison. Opened three readings. The baseline passed history and failed the four new steps. The solved Python implementation passed all five steps, including the exact 75.25 total and mock totals 426 and 14. Pytest printed eight passes, and strict mypy reported no issues. Both own-build and both debugging steps failed before the changes and passed afterward.
 
 The library example printed 0.30, “not recorded” and “waived”. Strict mypy accepted it. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 9.5 is commit 8c83e3e.
+
+## Python track · Unit P.2 · Log report again
+
+Published the byte-identical log seed, Python CLI checks, tied-order debugging lab and daily summary. Opened three readings. All four main steps failed on the seed and passed on the solved copy. Both original reports matched exactly and their input hashes stayed fixed. Empty input, missing input, and a malformed line with a good neighbour gave distinct outcomes. Both own-build and both debugging steps failed before repair and passed afterwards.
+
+The desk example counted two returns and one loan, then distinguished the empty and missing files. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit P.1 is commit 268270c.
