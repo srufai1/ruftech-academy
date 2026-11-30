@@ -10,7 +10,7 @@
 
 ## Module rules (decided here)
 
-Use only synthetic records. Check SQL against the marked practice database. Each sql step sets up its own rows, uses qualified public names, and rolls back. Use the module 4 fixtures and claims for ADMIN and ASSESSMENT. Use the guide §10.4 allocation table and names beginning ZZ. Counts are integers, money and dates are text, and lists have explicit ordering. Page checks use a learner-started app at http://localhost:3000, status 200, 360 × 780, no sideways scroll and 44px controls. Use local page actions for browser interactions. Use separate synthetic role sessions in ignored local storage-state files, never a test bypass in the app. Independent. For the course rehearsal, use the unit 8.2 complete-input calculator and one complete mock issue. Keep the unofficial preview exercise separate from issuance. Deliver BOTH the Creche–JHS 2 report card and the JHS 3 results slip, plus exactly one workstream. Record teacher, fees or books as the sole word in docs/capstone/track.txt. The branch requirements below are course-sized slices of the corresponding GPIS workflows. Teacher: an active year-bound assignment gives access to the assigned class only and an ended assignment denies access. Fees: settle original-period debt with immutable exact-GHS allocations, reject overpayment and replay the same request safely. Books: sell against available stock, keep a separate ledger and receipt, and prove exactly one success for the last copy. Use a server action, database enforcement, a phone view and a refusal for the chosen slice. Documents need 25 words per named heading unless a limit is given. A pass includes a self-assessed oral defence without notes.
+Use only synthetic records. Check SQL against the marked practice database. Each sql step sets up its own rows, uses qualified public names, and rolls back. Use the module 4 fixtures and claims for ADMIN and ASSESSMENT. Use the guide §10.4 allocation table and names beginning ZZ. Counts are integers, money and dates are text, and lists have explicit ordering. Page checks use a learner-started app at http://localhost:3000, status 200, 360 × 780, no sideways scroll and 44px controls. Use local page actions for browser interactions. Use separate synthetic role sessions in ignored local storage-state files, never a test bypass in the app. Independent. Keep unit 8.2 as the complete-input exercise. In the capstone, apply D-81 and D-89 to incomplete mock slips too, using submitted results under D-218. Rehearse one complete mock issue. Keep the unofficial preview exercise separate from issuance. Deliver BOTH the Creche–JHS 2 report card and the JHS 3 results slip, plus exactly one workstream. Record teacher, fees or books as the sole word in docs/capstone/track.txt. The branch requirements below are course-sized slices of the corresponding GPIS workflows. Teacher: an active year-bound assignment gives access to the assigned class only and an ended assignment denies access. Fees: settle original-period debt with immutable exact-GHS allocations, reject overpayment and replay the same request safely. Books: sell against available stock, keep a separate ledger and receipt, and prove exactly one success for the last copy. Use a server action, database enforcement, a phone view and a refusal for the chosen slice. Documents need 25 words per named heading unless a limit is given. A pass includes a self-assessed oral defence without notes.
 
 Use the eight-step sequence, review checklist and reflection in 00-guide.md. Use text diagrams. The debugging lab and own build have separate checks. For each own build commit the variation and put the comparison in `notes/<unit-id>.md`. Read GPIS after a pass, or after a written 30-minute attempt in a half-guided unit.
 
@@ -515,7 +515,7 @@ Teach each section through its everyday example, technical explanation and worke
 
 | Section | Key idea and small example |
 | :--- | :--- |
-| 1. Deliver both result types | Rehearse Creche–JHS 2 ties and missing marks, then JHS 3 mock selection and incompleteness. |
+| 1. Deliver both result types | Rehearse Creche–JHS 2 ties and missing marks. Then show a JHS 3 slip that is incomplete with available totals (D-81 and D-89). |
 | 2. Prove the workstream | Drive one successful transaction, a refusal and a repeat or historical read appropriate to the chosen option. |
 | 3. Verify across boundaries | Use public functions, a signed-in browser, a role-aware database check and small feature commits. |
 
@@ -526,6 +526,7 @@ Teach each section through its everyday example, technical explanation and worke
 1. 1,1,2 → dense → 1,1,3 under D-02
 2. Aggregate 426 → raw score → Four named cores plus two electives yield 426 and 14
 3. A core result is missing → totals unavailable → Keep the known results visible
+4. An elective is blank → incomplete with counted totals if all cores and two submitted electives have results (D-81 and D-218)
 
 ### Guided example — Build an event ticketing slice
 
@@ -560,7 +561,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | :--- | :--- | :--- |
 | 1 | `src/lib/capstone/results.ts`, `src/app/capstone/page.tsx`, `docs/capstone/review.md` | `deliverables` |
 | 2 | At least one commit, no_secrets true. Include the guide’s database-URL pattern. | `history` |
-| 3 | Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing core final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. | `core` |
+| 3 | Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip extends the 8.2 inputs with the selected mock id and optional `partial` flag. D-81 complete → raw 426, aggregate 14. Blank elective → INCOMPLETE, same totals. D-89 submitted core with only CA 25 → INCOMPLETE, raw 383 and aggregate 20. Missing core or only one submitted elective → both totals NOT AVAILABLE. Ignore other mocks and draft results (D-218). No position/remark. Include stored max 140 with raw 112 → 80 percent. | `core` |
 | 4 | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and calls the selected workflow through the isolated openPractice adapter in tests/capstone/practice.mjs. The lab lists the three alternatives. The learner reviews that the harness calls the same protected action and database logic. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. | `track` |
 | 5 | Lint, tsc and production build each exit 0. | `project` |
 | 6 | Repeat 5.6 freeze fixture, two numerical submissions for id 900001 in same term, issued document id saved before update. SELECT (old.payload=baseline.payload) AS stable,(new.id<>old.id) AS revised from scratch baseline joined to public.issued_documents by captured ids → true,true. As ASSESSMENT altering issued payload errors. Compare issued snapshot identifiers again after denied write. | `snapshots` |
@@ -602,7 +603,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 **Mastery, without notes**
 
 1. Reproduce a tie.
-2. Show an incomplete slip.
+2. Show one incomplete slip with counted totals and one with unavailable totals. Explain the difference.
 3. Prove one refusal in the chosen track.
 4. Reprint after a correction.
 
@@ -610,13 +611,13 @@ Open with what the learner is building and why. Use the numbered requirements be
 
 **Own-build check** (`m9-p4-own`). Replay the chosen correction; compare the old report with its stored evidence. Run it on the empty starting state and on the completed variation. Keep judgement about the learner’s explanation in the review.
 
-### Check plan (`m9-p4`, version 1.0.0, no `lab:`, requires [wsl, node, git, supabase, lab-db, playwright])
+### Check plan (`m9-p4`, version 1.0.1, no `lab:`, requires [wsl, node, git, supabase, lab-db, playwright])
 
 | Step id | Kind | Required | Exactly what it verifies |
 | :--- | :--- | :--- | :--- |
 | deliverables | files | yes | `src/lib/capstone/results.ts`, `src/app/capstone/page.tsx`, `docs/capstone/review.md` |
 | history | git | yes | At least one commit, no_secrets true. Include the guide’s database-URL pattern. |
-| core | tests | yes | `tests/core.test.mjs` via files. Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip accepts 8.2 offerings and selected mock id: D-81 six finals → raw 426, aggregate 14; unrelated mock ignored; missing core final → INCOMPLETE and NOT AVAILABLE; no position/remark. Include stored max 140 with raw 112 → 80 percent. |
+| core | tests | yes | `tests/core.test.mjs` via files. Import buildReport and buildSlip from results.ts. Report fixture [{id,status,open,finals}] with active/open totals 90,90,80, inactive 99 and closed 100 → positions 1,1,3 only. finals [null,80] prints blank and contributes 80. Slip extends the 8.2 inputs with the selected mock id and optional `partial` flag. D-81 complete → raw 426, aggregate 14. Blank elective → INCOMPLETE, same totals. D-89 submitted core with only CA 25 → INCOMPLETE, raw 383 and aggregate 20. Missing core or only one submitted elective → both totals NOT AVAILABLE. Ignore other mocks and draft results (D-218). No position/remark. Include stored max 140 with raw 112 → 80 percent. |
 | track | tests | yes | Run node --test tests/capstone/core.test.mjs tests/capstone/track.test.mjs, require at least one executed passing case in each. The course integration test reads track.txt and calls the selected workflow through the isolated openPractice adapter in tests/capstone/practice.mjs. The lab lists the three alternatives. The learner reviews that the harness calls the same protected action and database logic. Teacher: assigned A allowed, B denied, ended assignment loses access. Fees: 6.00 applied to 4.00 then 5.00 yields 4.00 and 2.00; repeat same request keeps one receipt; overpayment refused. Books: two requests for one copy yield one completed sale and zero stock; retry winner yields same sale. Verify after reload. No public practice bypass. |
 | report-journey | page | yes | Use the saved practice Admin session. From the issued-document list, click the link for the original synthetic report; assert its printed score, reload, and assert it again. Return to the list, open the corrected issue and check its own score. The integration tests above cover the selected workstream's permissions, retries and concurrent writes. |
 | project | static | yes | Lint, tsc and production build each exit 0. |

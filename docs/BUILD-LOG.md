@@ -491,3 +491,13 @@ Lint, typecheck, production build and the content index check passed. The build 
 Guide §14 now requires the overall check to fail on the starting state and each integrity step to refuse damaged input in a separate copy. The solved copy must pass every required step. This records the first owner answer.
 
 Unit 4.3 keeps `numeric(5,2)` and now checks a raw-input parser that reuses unit 2.3. The parser refuses extra fractional digits before storage and distinguishes assessed zero, blank and absence. The lab and the history check list the parser as a milestone file. The previous solved schema failed the new parser step. The solved fixture passed all 16 steps on a local in-memory database. The main check `m4-p3` moved from 1.0.1 to 1.0.2.
+
+## Owner answer · Capstone partial totals · 30 November 2026
+
+Unit 9.4 shows and checks the GPIS D-81 and D-89 partial-totals rules using submitted results under D-218. With all cores and two electives available, a blank elective leaves raw 426 and aggregate 14. A core with only CA 25 gives raw 383 and aggregate 20. Both slips remain INCOMPLETE. A missing core or fewer than two submitted electives leaves both totals unavailable. Unit 8.2 keeps its complete-input exercise. The main capstone check `m9-p4` moved from 1.0.0 to 1.0.1.
+
+The prior capstone solution failed the two cases with available partial totals. The revised practice fixture passed all five calculation tests and all nine main check steps. The fixture also retained the original 60 and corrected 70 on their protected reprints. The course pages describe the separate confirmation for individual issuance. The automated additions prove the calculation.
+
+A fresh unit 1.2 seed passed its integrity step while the missing report failed. Altering a copy of its log failed the integrity step. A unit 4.3 fixture that rounded input before parsing failed the precision test. No hosted database was used.
+
+The content index check, lint, typecheck and production build passed. The build retained two filesystem-tracing warnings. All 27 offline suites and 14 browser suites passed.

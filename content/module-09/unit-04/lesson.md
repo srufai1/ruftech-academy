@@ -8,11 +8,11 @@ A school office uses two envelopes. One holds a class report. The other holds a 
 
 **The technical way**
 
-GPIS D-02 shares tied positions. GPIS D-04 excludes inactive pupils. A missing subject prints blank (GPIS D-10 and D-219). The mock slip uses the selected sitting and has no class position (GPIS D-81).
+GPIS D-02 shares tied positions. GPIS D-04 excludes inactive pupils. A missing subject prints blank (GPIS D-10 and D-219). The mock slip uses the selected sitting and has no class position (GPIS D-81). An incomplete slip can still have totals if every core and at least two electives have submitted results (D-81 and D-218). A submitted result with one mark blank uses its available mark for the final (D-89). That subject keeps the slip incomplete.
 
 **See it**
 
-Report totals 90, 90 and 80 give positions 1, 1 and 3. The mock example gives raw 426 and aggregate 14. Without a core result, the totals are unavailable.
+Report totals 90, 90 and 80 give positions 1, 1 and 3. The mock example gives raw 426 and aggregate 14. If its uncounted elective is blank, the totals stay 426 and 14 while the slip reads INCOMPLETE. If Mathematics has CA 25 and a blank exam, the totals become 383 and 20. A missing core result leaves both totals unavailable (GPIS D-81 and D-89).
 
 **Learn more (free)**
 

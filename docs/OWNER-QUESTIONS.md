@@ -10,7 +10,7 @@
    unit 2.3. *(done)*
 5. **Hosted releases:** the owner reviews them with a throw-away practice account. Open.
 6. **Mock slips with blanks:** keep 8.2 as the bounded exercise; add the GPIS partial-totals
-   case (D-81, D-89) to the capstone checks and pages. *(to do)*
+   case (D-81, D-89) to the capstone checks and pages. *(done)*
 
 Migration 0009 and the `owner` role are applied on the live project (28 November 2026).
 

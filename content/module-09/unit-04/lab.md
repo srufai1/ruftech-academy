@@ -4,7 +4,7 @@ Continue in `~/projects/school-system` with the committed plan. Build both resul
 
 1. Expose `buildReport(rows)`, `buildSlip(offerings,mockId)` and `percentage(raw,max)` in `src/lib/capstone/results.ts`. Use the interfaces below.
 
-   **Hint.** Reuse the ranking and aggregate tests from the earlier modules. Filter the report cohort and mock sitting before calculating.
+   **Hint.** Reuse the earlier ranking and grade-band tests. Test slip completeness separately from whether the selected subjects can produce totals.
 
 2. Complete the one chosen workstream in `docs/capstone/track.txt`. It has a verified server action, database enforcement, a phone view and a refused operation.
 
@@ -30,7 +30,20 @@ Continue in `~/projects/school-system` with the committed plan. Build both resul
 
 `buildReport` takes an array of `{id,status,open,finals}`. IDs are integers and finals contain numbers or nulls. Return one row per active, open membership in order, with `id`, `total`, `position` and `marks`. In marks, use strings for values and `""` for a blank. A null beside 80 gives total 80. Compare scores 90, 90 and 80.
 
-`buildSlip` takes the unit 8.2 offerings with numeric IDs and an added numeric `mockId`. Return `countedIds`, numeric or nullable `raw` and `aggregate`, `status` as COMPLETE or INCOMPLETE, and `rawText` and `aggregateText`. Use NOT AVAILABLE when either sum is null. Omit class position and remark. The complete fixture is raw 426 and aggregate 14. A missing core makes both sums unavailable (GPIS D-81). Course unit 8.2 also defers totals until all finals are present.
+`buildSlip` takes the unit 8.2 offerings with numeric IDs and an added numeric `mockId`. Return `countedIds`, numeric or nullable `raw` and `aggregate`, `status` as COMPLETE or INCOMPLETE, and `rawText` and `aggregateText`. Return the numbers as text when totals are available and use NOT AVAILABLE when they are null. Return an empty `countedIds` when there are no totals. Omit class position and remark.
+
+For the capstone’s CA + Mock practice case (GPIS D-215), use only submitted results from the selected sitting (D-81 and D-218). Pass `partial: true` on a submitted offering with only one numeric component. Its `final` is already calculated from the available CA or scaled exam mark (D-89). Keep the missing component blank in the view.
+
+A slip is complete only when each offering has a full submitted result and the curriculum can make a Best Six. Totals can still be counted when the slip says INCOMPLETE. Count all core finals and the best two available elective finals when every core has a result and at least two electives have results (D-81 and D-89). Both totals use those same subjects. Unit 8.2 keeps its stricter exercise.
+
+| Practice case | Result status | Raw score | Aggregate |
+| --- | --- | ---: | ---: |
+| Core finals 72, 68, 75, 70 and elective finals 80, 61, 20 | COMPLETE | 426 | 14 |
+| Third elective blank, other finals unchanged | INCOMPLETE | 426 | 14 |
+| Second core has CA 25 and a blank exam, other finals unchanged | INCOMPLETE | 383 | 20 |
+| A core is missing, or only one elective has a submitted result | INCOMPLETE | NOT AVAILABLE | NOT AVAILABLE |
+
+In the practice preview, show the incomplete label beside available totals and keep missing marks visibly blank (self-review). For the Results Slip, GPIS D-81 and D-89 require an authorised individual issue with confirmation when marks are blank. Issue All Ready skips the incomplete slip. Compare this with your preview during self-review.
 
 `percentage(112,140)` gives 80. Use the stored maximum for exam scaling (GPIS D-171).
 
@@ -54,4 +67,4 @@ For the books integration, use two independent requests and verify the stock, le
 npx academy check m9-p4
 ```
 
-A pass checks both calculations, the selected workflow’s fixture, three project gates, the frozen issue, the local sign-in and both protected reprints. Review the chosen workflow on the phone and record evidence.
+A pass checks both calculations, including incomplete slips with available totals, the selected workflow’s fixture, three project gates, the frozen issue, the local sign-in and both protected reprints. Review the chosen workflow on the phone and record evidence.

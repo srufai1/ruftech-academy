@@ -44,3 +44,44 @@ test("The slip reads one sitting and shows no position or report-card remark", (
     assert.ok(!("position" in slip) && !("remark" in slip));
   }
 });
+
+test("D-81: a blank elective keeps the slip incomplete and two submitted electives still count", () => {
+  const offerings = rows.map(row => row.id === 7 ? { ...row, final: null } : row);
+  const otherSitting = { ...rows[6], mockId: 8, final: 100 };
+  const slip = buildSlip([otherSitting, ...offerings], 7);
+
+  assert.equal(slip.status, "INCOMPLETE");
+  assert.equal(slip.raw, 426);
+  assert.equal(slip.aggregate, 14);
+  assert.equal(slip.rawText, "426");
+  assert.equal(slip.aggregateText, "14");
+  assert.deepEqual(slip.countedIds, [1, 2, 3, 4, 5, 6]);
+});
+
+test("D-89: a submitted subject with one mark contributes its available final but stays partial", () => {
+  const offerings = rows.map(row => row.id === 2 ? { ...row, final: 25, partial: true } : row);
+  const slip = buildSlip(offerings, 7);
+
+  assert.equal(slip.status, "INCOMPLETE");
+  assert.equal(slip.raw, 383);
+  assert.equal(slip.aggregate, 20);
+  assert.equal(slip.rawText, "383");
+  assert.equal(slip.aggregateText, "20");
+  assert.deepEqual(slip.countedIds, [1, 2, 3, 4, 5, 6]);
+});
+
+test("D-81 and D-218: one submitted elective is insufficient even if a draft has a number", () => {
+  const offerings = rows.map(row => {
+    if (row.id === 6) return { ...row, state: "draft", final: 100 };
+    if (row.id === 7) return { ...row, final: null };
+    return row;
+  });
+  const slip = buildSlip(offerings, 7);
+
+  assert.equal(slip.status, "INCOMPLETE");
+  assert.equal(slip.raw, null);
+  assert.equal(slip.aggregate, null);
+  assert.equal(slip.rawText, "NOT AVAILABLE");
+  assert.equal(slip.aggregateText, "NOT AVAILABLE");
+  assert.deepEqual(slip.countedIds, []);
+});
