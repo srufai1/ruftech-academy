@@ -1711,6 +1711,51 @@
       "title": "Failed PDF queue example",
       "guidance": "half",
       "content_hash": "3563cdd64d6260a1064508896fb3de04e19a28845fc8ce7f1cc86ab4a673fb5a"
+    },
+    {
+      "slug": "m6-u5",
+      "kind": "unit",
+      "parent_slug": "m6",
+      "position": 5,
+      "title": "Rate limits and abuse",
+      "guidance": "half",
+      "content_hash": "b1c149d6ca38dfa2ae042b90dda0011f29e9bd16b42e70bf2b58bc962c0c8cbb"
+    },
+    {
+      "slug": "m6-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "m6-u5",
+      "position": 1,
+      "title": "Request budgets and boundaries",
+      "guidance": "half",
+      "content_hash": "c9dba485c89d6b80cfd4c0cff73a51a53915724d2efadfc17eac637d36de266b"
+    },
+    {
+      "slug": "m6-p5",
+      "kind": "project",
+      "parent_slug": "m6-u5",
+      "position": 2,
+      "title": "Rate limit design and clock",
+      "guidance": "half",
+      "content_hash": "69066a6fe6f209ff8e76c5f2214d785cae8195bed74c0b292410e5e8cbfdf309"
+    },
+    {
+      "slug": "m6-p5-debug",
+      "kind": "check",
+      "parent_slug": "m6-p5",
+      "position": 1,
+      "title": "The shared refusal",
+      "guidance": "half",
+      "content_hash": "8bedc9b9edd33774749100108288fc2cd291b3136a2bbd9c68283be4473c73c8"
+    },
+    {
+      "slug": "m6-p5-own",
+      "kind": "check",
+      "parent_slug": "m6-p5",
+      "position": 2,
+      "title": "A report-week export budget",
+      "guidance": "half",
+      "content_hash": "59397ee88a677d1db6f98b4a785f22261261cd381772a6b75eb19a0cf69cafd1"
     }
   ]
 }

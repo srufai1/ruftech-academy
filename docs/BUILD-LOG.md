@@ -315,3 +315,9 @@ Content generation, lint, typecheck and build succeeded. All 27 offline suites a
 Published the PDF and SMS queue design, duplicate-message debugging lab and failed-job variation. Opened three readings. The inherited project failed the queue checks. The solved worksheet passed all four main checks and both own-build checks. The seeded retry wrote a second receipt and failed both debugging steps. Reconciliation under the original key preserved one receipt and both passed.
 
 The simulated printer example retained one job and one receipt. With no way to read that receipt, its outcome stayed unknown. Content generation, lint, typecheck, build, all 27 offline suites and both lesson and project browser suites passed. Unit 6.3 is commit 86a3e12.
+
+## Module 6 · Unit 6.5 · Rate limits and abuse
+
+Published the graduated response for login, preview and issue requests, the class-scope debugging lab and the boundary exercise. Opened three readings. The solved project passed all four main steps and both own-build steps. The seeded case failed both debugging steps. The repair kept the unrelated class within its own allowance and passed both steps. The example let Desk B proceed while Desk A waited eight seconds, then reopened Desk A at the boundary.
+
+Content generation, lint, typecheck, build, all 27 offline suites and both lesson and project browser suites passed. Unit 6.4 is commit 9a904c6.

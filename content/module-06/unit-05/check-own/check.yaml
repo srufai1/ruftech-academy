@@ -1,0 +1,23 @@
+id: m6-p5-own
+title: A report-week export budget
+version: 1.0.0
+unit: m6-u5
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: seconds
+  kind: tests
+  title: Retry milliseconds convert to displayed seconds
+  required: true
+  files:
+  - tests/export.test.mjs
+- id: comparison
+  kind: doc
+  title: Budget assumption and measured fairness cost
+  required: true
+  expect:
+    path: notes/m6-u5.md
+    min_words: 12

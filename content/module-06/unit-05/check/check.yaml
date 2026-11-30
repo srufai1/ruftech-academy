@@ -1,0 +1,46 @@
+id: m6-p5
+title: Rate limit design and clock
+version: 1.0.0
+unit: m6-u5
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Limit worksheet and local model
+  required: true
+  expect:
+  - path: docs/design/limits.md
+    type: file
+  - path: src/lib/design/limiter.mjs
+    type: file
+- id: history
+  kind: git
+  title: Git history has no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: rationale
+  kind: doc
+  title: Budget and feedback for each operation
+  required: true
+  expect:
+    path: docs/design/limits.md
+    headings:
+    - '## Login'
+    - '## Search'
+    - '## Export'
+    - '## Limit response'
+    min_words_per_heading: 25
+- id: limiter
+  kind: tests
+  title: Independent windows and retry milliseconds
+  required: true
+  files:
+  - tests/limiter.test.mjs

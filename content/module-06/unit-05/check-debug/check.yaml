@@ -1,0 +1,31 @@
+id: m6-p5-debug
+title: The shared refusal
+version: 1.0.0
+unit: m6-u5
+requires:
+- wsl
+- node
+lab:
+  root: shared-refusal
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: desks
+  kind: tests
+  title: Each desk owns its credits
+  required: true
+  files:
+  - tests/desks.test.mjs

@@ -658,7 +658,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with sharing office time among several classes; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/sre-book/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Define a budget for one operation — [Choose a rate-limiting policy](https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern) (read · 3255 words · about 17 min)
+- Calculate the exact window boundary — [Fixed-window rate counters](https://redis.io/docs/latest/commands/incr/#pattern-rate-limiter) (read · 545 words · about 3 min)
+- Give a clear retry time — [Return HTTP 429 and Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429) (read · 281 words · about 2 min)
 
 
 | Section | Key idea and small example |
