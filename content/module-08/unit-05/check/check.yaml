@@ -1,0 +1,52 @@
+id: m8-p5
+title: Number puzzle (optional)
+version: 1.0.0
+unit: m8-u5
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Typed factorisation and its proof notes
+  required: true
+  expect:
+  - path: src/lib/algorithms/factors.ts
+    type: file
+  - path: docs/algorithms/factors.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: factors
+  kind: tests
+  title: Prime, sorted and exact factors across the bounded case
+  required: true
+  files:
+  - tests/factors.test.mjs
+- id: budget
+  kind: tests
+  title: The repeated prime case stays within the computation budget
+  required: true
+  files:
+  - tests/budget.test.mjs
+  timeout_seconds: 60
+- id: bound
+  kind: doc
+  title: Explain the supported range, stop rule and measurement
+  required: true
+  expect:
+    path: docs/algorithms/factors.md
+    headings:
+    - '## Range'
+    - '## Stopping rule'
+    - '## Measurement'
+    min_words_per_heading: 20

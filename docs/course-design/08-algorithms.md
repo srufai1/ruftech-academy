@@ -676,7 +676,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with arranging counters into equal groups; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://opendatastructures.org/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Bound the problem — [Check exact integers in JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger) (read · 394 words · about 2 min)
+- Reduce the remainder — [Find integer remainders](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder) (read · 601 words · about 4 min)
+- Verify reconstruction — [Assert the returned factor array](https://nodejs.org/api/assert.html#assertdeepstrictequalactual-expected-message) (read · 213 words · about 2 min)
 
 
 | Section | Key idea and small example |

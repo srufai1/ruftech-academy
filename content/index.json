@@ -2269,6 +2269,51 @@
       "title": "Compare short and long queries",
       "guidance": "independent",
       "content_hash": "cb1223f80bbc05a993f13f84be3f6954ca68fe05aad815d5f3ae127819638b35"
+    },
+    {
+      "slug": "m8-u5",
+      "kind": "unit",
+      "parent_slug": "m8",
+      "position": 5,
+      "title": "Number puzzle (optional)",
+      "guidance": "independent",
+      "content_hash": "d88b240069b7c40242c74cf907ee417dbd51a5aaad2f8748c805211e68c2e2b2"
+    },
+    {
+      "slug": "m8-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "m8-u5",
+      "position": 1,
+      "title": "Number puzzle",
+      "guidance": "independent",
+      "content_hash": "b45e6a5bed1b4fbd20bd59d966553c2863170a9253c4ca0145fc1db6ed75bbf7"
+    },
+    {
+      "slug": "m8-p5",
+      "kind": "project",
+      "parent_slug": "m8-u5",
+      "position": 2,
+      "title": "Number puzzle (optional)",
+      "guidance": "independent",
+      "content_hash": "59aeeb83fc73979b0850b74c43a0a22dba051d012149fe5fbbf4f1a94c995d81"
+    },
+    {
+      "slug": "m8-p5-debug",
+      "kind": "check",
+      "parent_slug": "m8-p5",
+      "position": 1,
+      "title": "The square left behind",
+      "guidance": "independent",
+      "content_hash": "1fb62fe2cd6c1af7166782ca7bfdee00801c537a9e20803c0f1ebc806b8347ad"
+    },
+    {
+      "slug": "m8-p5-own",
+      "kind": "check",
+      "parent_slug": "m8-p5",
+      "position": 2,
+      "title": "Compare repeated and distinct factors",
+      "guidance": "independent",
+      "content_hash": "34b692393e6dd65d70bc465b85cc381df302c5d7cdf180d1d448908d8a11d328"
     }
   ]
 }

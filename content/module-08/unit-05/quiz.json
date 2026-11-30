@@ -1,0 +1,109 @@
+{
+  "id": "m8-u5-quiz",
+  "title": "Number puzzle",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which prime factors reconstruct 36?",
+      "options": [
+        "2, 3",
+        "2, 2, 3, 3",
+        "4, 9",
+        "36"
+      ],
+      "answer": 1,
+      "why": "Repeated primes all contribute to the product.",
+      "wrong": {
+        "0": "This loses repetitions.",
+        "2": "Both factors are composite.",
+        "3": "The input itself is composite."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What factors does prime 97 have in this task?",
+      "options": [
+        "[]",
+        "[1, 97]",
+        "[7, 13]",
+        "[97]"
+      ],
+      "answer": 3,
+      "why": "The remainder is prime and greater than one.",
+      "wrong": {
+        "0": "That loses the remaining prime.",
+        "1": "One is not prime.",
+        "2": "The product is 91."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What should happen at divisor 7 with remainder 49?",
+      "options": [
+        "Test the equal square boundary",
+        "Stop before 7",
+        "Append 49 twice",
+        "Skip divisors equal to earlier ones"
+      ],
+      "answer": 0,
+      "why": "The divisor 7 splits the exact square.",
+      "wrong": {
+        "1": "That leaves a composite remainder.",
+        "2": "Those are not prime factors.",
+        "3": "Repeated divisors may be needed."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What should factors(1) do?",
+      "options": [
+        "Return [1]",
+        "Search without a bound",
+        "Reject with RangeError",
+        "Round up to 2"
+      ],
+      "answer": 2,
+      "why": "The course input range starts at 2.",
+      "wrong": {
+        "0": "One is not prime.",
+        "1": "The input is outside the valid range.",
+        "3": "Changing the input invents a result."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What places do 90, 90, 80 have in GPIS D-02?",
+      "options": [
+        "1, 1, 2",
+        "1, 1, 3",
+        "1, 2, 3",
+        "3, 2, 1"
+      ],
+      "answer": 1,
+      "why": "Both highest marks share the first place.",
+      "wrong": {
+        "0": "This is dense ranking.",
+        "2": "This breaks equality.",
+        "3": "Higher totals take the earlier places."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What does one second on a toy run show?",
+      "options": [
+        "Measured cost for that bounded fixture",
+        "Practical encryption is broken",
+        "Every input takes one second",
+        "The loop is optimal"
+      ],
+      "answer": 0,
+      "why": "Different inputs and scales can take very different work.",
+      "wrong": {
+        "1": "This trial uses small numbers.",
+        "2": "Costs depend on the input.",
+        "3": "One measurement cannot prove optimality."
+      }
+    }
+  ]
+}

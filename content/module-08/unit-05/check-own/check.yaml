@@ -1,0 +1,23 @@
+id: m8-p5-own
+title: Compare repeated and distinct factors
+version: 1.0.0
+unit: m8-u5
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the supported range and comparison
+  required: true
+  expect:
+    path: notes/m8-u5.md
+    min_words: 25
+- id: counts
+  kind: tests
+  title: The recorded counts match the prime square
+  required: true
+  files:
+  - tests/counts.test.mjs

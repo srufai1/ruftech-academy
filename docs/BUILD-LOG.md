@@ -389,3 +389,9 @@ The supply example split seven packs 4 and 3, then 6 and 1 after posting order c
 Published the linear and precomputed search contract, any-word debugging lab and short-versus-long workload. Opened three readings. The inherited project passed history and lacked the search and report. The solved copy passed all four main steps and both own-build steps. The debugging fixture accepted a row with a missing word, then passed after every word became required.
 
 The two implementations agreed for all 100 queries over 10,000 synthetic names. This run measured 6.8 ms to prepare the index and warmed medians of 262.1 ms for the linear workload and 21.9 ms for the indexed workload. The shelf example returned both titles for “atlas” and one title for both orderings of “roads atlas”. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.3 is commit 998598a.
+
+## Module 8 · Unit 8.5 · Number puzzle
+
+Published the optional bounded-factorisation project, exact-square debugging lab and distinct-count variation. Opened three readings. The baseline passed history and failed the other four steps. The solved project passed all five, including reconstruction for inputs 2 through 5,000 and the repeated prime fixture. One hundred warmed calls took 1.06 ms on this runner. Both own-build and both debugging steps failed then passed.
+
+The garden example printed five pairs for 36, two for 49 and one for 47. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.4 is commit 918dd45.
