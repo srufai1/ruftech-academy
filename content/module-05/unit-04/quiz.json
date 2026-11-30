@@ -1,0 +1,109 @@
+{
+  "id": "m5-u4-quiz",
+  "title": "Submitting a subject",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is 112 out of 140 scaled to 50 under D-171?",
+      "options": [
+        "56",
+        "40",
+        "112",
+        "50"
+      ],
+      "answer": 1,
+      "why": "Multiply 112 divided by the stored 140 by 50.",
+      "wrong": {
+        "0": "That uses 100 as the maximum.",
+        "2": "That is the raw mark.",
+        "3": "Only the highest possible raw mark scales to 50."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What happens to a blank part on submission under D-218?",
+      "options": [
+        "It becomes 0",
+        "Every blank blocks submission",
+        "It becomes ABS",
+        "It stays null"
+      ],
+      "answer": 3,
+      "why": "A partial submitted result can retain a blank.",
+      "wrong": {
+        "0": "That records an earned zero.",
+        "1": "Partial results are allowed.",
+        "2": "Absence is an explicit separate value."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A new draft exists after a submission. Which package feeds the preview?",
+      "options": [
+        "The current submitted package",
+        "The newest draft",
+        "Both packages added together",
+        "The package with an approved label"
+      ],
+      "answer": 0,
+      "why": "Changing the draft alone does not replace the report input.",
+      "wrong": {
+        "1": "A draft is private.",
+        "2": "Only one current package is used.",
+        "3": "D-218 removes the approval state."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The second pupil has an invalid mark during replacement. What should happen?",
+      "options": [
+        "Write the first pupil only",
+        "Clamp the invalid mark",
+        "Refuse the whole replacement",
+        "Turn only the invalid mark into an absence"
+      ],
+      "answer": 2,
+      "why": "The previous complete package remains current.",
+      "wrong": {
+        "0": "That publishes a partial write of the subject.",
+        "1": "It hides the input error.",
+        "3": "Absence is not inferred."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Before the first document issues, who may edit and submit again under D-218?",
+      "options": [
+        "Nobody after the first submit",
+        "An authorised score-entry user",
+        "Any signed-in person",
+        "Only an approval queue"
+      ],
+      "answer": 1,
+      "why": "A new submission replaces the current live package.",
+      "wrong": {
+        "0": "The issue is what locks the class and term.",
+        "2": "The score-entry permission still applies.",
+        "3": "The separate approval queue was removed."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What is raw CA 49.5 out of 60 scaled to 50?",
+      "options": [
+        "41.25",
+        "49.5",
+        "82.5",
+        "50"
+      ],
+      "answer": 0,
+      "why": "Multiply 49.5 divided by 60 by 50.",
+      "wrong": {
+        "1": "That is the raw CA.",
+        "2": "That is the percentage.",
+        "3": "That would be the maximum contribution."
+      }
+    }
+  ]
+}

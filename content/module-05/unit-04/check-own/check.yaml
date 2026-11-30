@@ -1,0 +1,23 @@
+id: m5-p4-own
+title: Subject progress before submission
+version: 1.0.0
+unit: m5-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: progress
+  kind: tests
+  title: Zero, blank and absence counts after reopening
+  required: true
+  files:
+  - tests/progress.test.mjs
+- id: comparison
+  kind: doc
+  title: Explain how progress distinguishes mark kinds
+  required: true
+  expect:
+    path: notes/m5-u4.md
+    min_words: 12

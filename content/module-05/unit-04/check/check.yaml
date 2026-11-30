@@ -1,0 +1,241 @@
+id: m5-p4
+title: Submit scores
+version: 1.0.0
+unit: m5-u4
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: plan-requirements
+  kind: doc
+  title: The milestone requirements document is present
+  required: true
+  expect:
+    path: docs/plans/5.4/requirements.md
+    headings:
+    - '## Problem'
+    - '## Users'
+    - '## Must have'
+    - '## Not now'
+    - '## How we will know it works'
+    min_words_per_heading: 1
+- id: plan-spec
+  kind: doc
+  title: The milestone spec document is present
+  required: true
+  expect:
+    path: docs/plans/5.4/spec.md
+    headings:
+    - '## Screens or commands'
+    - '## Data'
+    - '## Rules'
+    - '## Edge cases'
+    - '## Tests I will write'
+    min_words_per_heading: 1
+- id: plan-decisions
+  kind: doc
+  title: The milestone decisions document is present
+  required: true
+  expect:
+    path: docs/plans/5.4/decisions.md
+    min_words: 1
+- id: plan-first
+  kind: tests
+  title: A complete milestone plan precedes implementation
+  required: true
+  files:
+  - tests/plan-before-code.test.mjs
+- id: deliverables
+  kind: files
+  title: Subject packaging code and its migration
+  required: true
+  expect:
+  - path: src/lib/assessments/submit.ts
+    type: file
+  - path: supabase/migrations/20260504000000_subject_submit.sql
+    type: file
+- id: history
+  kind: git
+  title: Commit the milestone without a credential
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: package
+  kind: tests
+  title: Every roster member keeps the exact mark meaning
+  required: true
+  files:
+  - tests/package.test.mjs
+- id: visible
+  kind: sql
+  title: A valid package replaces the live report as a whole
+  required: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)
+
+    values (900002,900002,900001,900001,''2090-09-01''),(900003,900003,900002,900001,''2090-09-01'');
+
+    insert into public.membership_terms values (900002,900002,900001),(900003,900003,900001);
+
+    '
+  queries:
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: select membership_id::int from public.report_rows(900001,900001) order by 1
+    expect_rows: []
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":0,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100},{"membership_id":900002,"parts":{"individual":null,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100}]'::jsonb)
+  - sql: select membership_id::int from public.report_rows(900001,900001) order by 1
+    expect_rows:
+    - membership_id: 900001
+    - membership_id: 900002
+  - sql: 'select membership_id::int, marks->''individual'' as mark
+
+      from public.report_rows(900001,900001) order by membership_id'
+    expect_rows:
+    - membership_id: 900001
+      mark: 0
+    - membership_id: 900002
+      mark: null
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":0,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100},{"membership_id":900002,"parts":{"individual":15.01,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100}]'::jsonb)
+    expect_error: true
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":0,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100}]'::jsonb)
+    expect_error: true
+  - sql: "select membership_id::int,marks->'individual' as mark from public.report_rows(900001,900001)\n\
+      \ order by membership_id"
+    expect_rows:
+    - membership_id: 900001
+      mark: 0
+    - membership_id: 900002
+      mark: null
+- id: mock-sittings
+  kind: sql
+  title: Two mock sittings keep independent results and missing offerings visible
+  required: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)
+
+    values (900002,900002,900001,900001,''2090-09-01''),(900003,900003,900002,900001,''2090-09-01'');
+
+    insert into public.membership_terms values (900002,900002,900001),(900003,900003,900001);
+
+    '
+  queries:
+  - sql: insert into public.subjects(id,name) values(900003,'ZZ History')
+  - sql: "insert into public.subject_offerings(class_id,academic_year_id,subject_id,kind,display_order)\
+      \ values\n (900002,900001,900001,'core',1),(900002,900001,900002,'elective',2),(900002,900001,900003,'elective',3)"
+  - sql: "insert into public.mock_sittings(id,academic_year_id,term_id,sequence_number) values\n (900001,900001,900001,1)"
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: select public.submit_mock_subject(900002,900001,900001,900001,'[{"membership_id":900003,"ca":21,"exam":113,"exam_max":140}]'::jsonb)
+  - sql: reset role
+  - sql: "insert into public.mock_sittings(id,academic_year_id,term_id,sequence_number) values\n (900002,900001,900001,2)"
+  - sql: set local role authenticated
+  - sql: select public.submit_mock_subject(900002,900001,900001,900002,'[{"membership_id":900003,"ca":20,"exam":100,"exam_max":140}]'::jsonb)
+  - sql: select subject_id::int,total::int,complete from public.mock_slip(900003,900001) order by
+      subject_id
+    expect_rows:
+    - subject_id: 900001
+      total: 78
+      complete: false
+    - subject_id: 900002
+      total: null
+      complete: false
+    - subject_id: 900003
+      total: null
+      complete: false
+  - sql: select subject_id::int,total::int,complete from public.mock_slip(900003,900002) order by
+      subject_id
+    expect_rows:
+    - subject_id: 900001
+      total: 70
+      complete: false
+    - subject_id: 900002
+      total: null
+      complete: false
+    - subject_id: 900003
+      total: null
+      complete: false
+  - sql: select public.submit_mock_subject(900002,900001,900002,900002,'[{"membership_id":900003,"ca":24,"exam":90,"exam_max":140}]'::jsonb)
+  - sql: select public.submit_mock_subject(900002,900001,900003,900002,'[{"membership_id":900003,"ca":22,"exam":100,"exam_max":140}]'::jsonb)
+  - sql: select bool_and(complete) as complete from public.mock_slip(900003,900002)
+    expect_rows:
+    - complete: true
+- id: types
+  kind: static
+  title: Lint, typecheck and build
+  required: true
+  run:
+  - lint
+  - tsc
+  - build

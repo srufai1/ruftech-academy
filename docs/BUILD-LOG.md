@@ -265,3 +265,11 @@ Published the workbook import, moving-date debugging exercise and per-class prev
 The inherited project passed only its history check. The completed work passed all five main and both own-build steps. The two debugging steps failed before the repair and passed afterward with both locale choices. The catalogue example refused a workbook missing Price, identified sheet row 3, created two entries and preserved an existing ISBN when it appeared before confirmation.
 
 Content generation wrote 146 items and 82 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 5.2 is commit b0c2341.
+
+## Module 5 · Unit 5.4 · Submit scores
+
+Published the planned submission milestone, draft-report debugging lab and progress variation. Opened three topic readings. The inherited project passed its history and static checks and failed the submission checks. The solved in-memory schema passed all ten main steps. It refused an invalid replacement and a changed roster while keeping both original rows. Mock 1 preserved 78 while Mock 2 showed 70 for the same pupil and subject. Mock 2 became complete after both other offerings were submitted.
+
+Both debugging steps failed on the seed and passed after repair. The own build kept a zero after reopening and separated absence from blank. The choir example preserved two editions and left the second edition current after refusing an invalid draft. The SQL check also passed with the later return migration in a disposable test database.
+
+Content generation wrote 151 items and 85 checks. Lint, typecheck, build, all 27 offline suites and both lesson and project browser suites passed. Unit 5.3 is commit 69bac0a.

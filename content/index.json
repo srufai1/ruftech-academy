@@ -1396,6 +1396,51 @@
       "title": "Preview summary by class",
       "guidance": "half",
       "content_hash": "be826a21d7431f32944d122b8ef4a8472b986fd70b182e96be838338334843f3"
+    },
+    {
+      "slug": "m5-u4",
+      "kind": "unit",
+      "parent_slug": "m5",
+      "position": 4,
+      "title": "Submit scores",
+      "guidance": "half",
+      "content_hash": "196773d24086c13305bb7f34f3705e77714f6226594f9ee25209ef3cdac12bb1"
+    },
+    {
+      "slug": "m5-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m5-u4",
+      "position": 1,
+      "title": "Submitting a subject",
+      "guidance": "half",
+      "content_hash": "08d91ddff902521ba0b3dbcf48c238d7ce628e8be28e9d4f91611ce80a68fd6e"
+    },
+    {
+      "slug": "m5-p4",
+      "kind": "project",
+      "parent_slug": "m5-u4",
+      "position": 2,
+      "title": "Submit scores",
+      "guidance": "half",
+      "content_hash": "35371c9b2bc273840aad32ac746b883cafca7807b3f7bb8ef701b2a52fc26dda"
+    },
+    {
+      "slug": "m5-p4-debug",
+      "kind": "check",
+      "parent_slug": "m5-p4",
+      "position": 1,
+      "title": "A draft on the report",
+      "guidance": "half",
+      "content_hash": "37b7379936569e375987027b447fb1180b5ad05be89e41daaec741ce078f4a5e"
+    },
+    {
+      "slug": "m5-p4-own",
+      "kind": "check",
+      "parent_slug": "m5-p4",
+      "position": 2,
+      "title": "Subject progress before submission",
+      "guidance": "half",
+      "content_hash": "47d042c72de0c3ecbf4cdee65214651a51c4fa74ba1459b7f53bb8dc07d9b948"
     }
   ]
 }

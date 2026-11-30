@@ -558,7 +558,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with handing in a complete subject register; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://supabase.com/docs/guides/database) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Give entry and publication different states — [Transaction visibility](https://www.postgresql.org/docs/current/transaction-iso.html) (read · 3799 words · about 19 min)
+- Anchor the mark in its original period — [Foreign key constraints](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) (read · 1558 words · about 8 min)
+- Submit one whole subject — [Protect a write in a transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html) (read · 1099 words · about 6 min)
 
 
 | Section | Key idea and small example |
