@@ -1,0 +1,46 @@
+id: m5-p6-own
+title: Issue history links
+version: 1.0.0
+unit: m5-u6
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: history
+  kind: page
+  title: Both history links lead to the correct printed issue
+  required: true
+  url: http://localhost:3000/documents/history/910001
+  session: admin
+  sign_in_path: /login
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Issue history
+  - click:
+      role: link
+      name: Original report
+  - expect_text: Report Card
+  - expect_text: Exam mark 60
+  - expect_text: Verification ID ZZ-ISSUE-A
+  - goto: /documents/history/910001
+  - click:
+      role: link
+      name: Corrected report
+  - expect_text: Report Card
+  - expect_text: Exam mark 70
+  - expect_text: Verification ID ZZ-ISSUE-B
+- id: comparison
+  kind: doc
+  title: Compare both issued versions
+  required: true
+  expect:
+    path: notes/m5-u6.md
+    min_words: 12

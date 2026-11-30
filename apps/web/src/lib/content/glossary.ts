@@ -279,4 +279,10 @@ export const glossary = [
       ["audit-event", "Audit event", "A saved record of who did something and why.", "An append-only event identifying the actor, action, affected scope and recorded reason."],
     ],
   },
+  {
+    unit: "Unit 5.6 · Issue a document",
+    terms: [
+      ["issued-snapshot", "Issued snapshot", "The saved copy of a document at the moment it was issued.", "Immutable values and document inputs stored under a version-specific issue identity."],
+    ],
+  },
 ] as const;

@@ -1,0 +1,109 @@
+{
+  "id": "m5-u6-quiz",
+  "title": "Issue, preview and reprint",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "An exam mark changes from 60 to 70 after issue. What does the old reprint show under D-218?",
+      "options": [
+        "70",
+        "60",
+        "Blank",
+        "The average of both"
+      ],
+      "answer": 1,
+      "why": "The earlier identity reads its saved snapshot.",
+      "wrong": {
+        "0": "70 is the corrected submitted mark.",
+        "2": "The archived value is present.",
+        "3": "Reprint performs no such recalculation."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What should Preview read after the correction is submitted?",
+      "options": [
+        "The first issued record",
+        "The draft that has yet to be submitted",
+        "Both issue payloads merged",
+        "The current submitted package"
+      ],
+      "answer": 3,
+      "why": "Preview is the current report input.",
+      "wrong": {
+        "0": "The first issue is archival.",
+        "1": "Drafts are private.",
+        "2": "The preview uses one current set."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What does Issue Updated do under D-218?",
+      "options": [
+        "Creates a new immutable snapshot with a new identity",
+        "Overwrites the older record",
+        "Prints the latest draft",
+        "Reuses the former verification identity"
+      ],
+      "answer": 0,
+      "why": "Old and new issues remain separately verifiable.",
+      "wrong": {
+        "1": "The earlier issue remains immutable.",
+        "2": "The correction must be submitted.",
+        "3": "Each issued version has its own identity."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What sheet rule applies to ID cards under D-34?",
+      "options": [
+        "Use a full A4 sheet for every card",
+        "Switch all reports to landscape",
+        "Place card-sized items together on the sheet",
+        "Stretch the card to fill the page"
+      ],
+      "answer": 2,
+      "why": "The physical card layout is the exception.",
+      "wrong": {
+        "0": "Cards fit several per sheet.",
+        "1": "D-07 keeps reports portrait.",
+        "3": "The card’s size must be preserved."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What should a Report Card print for a missing numerical mark under D-10 and D-219?",
+      "options": [
+        "0",
+        "An empty cell",
+        "The class average",
+        "The last term’s score"
+      ],
+      "answer": 1,
+      "why": "A missing score and a real zero carry different meanings.",
+      "wrong": {
+        "0": "Zero is a recorded mark.",
+        "2": "That would invent a value.",
+        "3": "The report covers its selected term."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Two membership periods exist for a student. What identifies the report’s class under D-21?",
+      "options": [
+        "The selected issue’s membership and term",
+        "Today’s class",
+        "A merge of both periods",
+        "The default class in the layout"
+      ],
+      "answer": 0,
+      "why": "Historical results keep the class that owns the recorded result.",
+      "wrong": {
+        "1": "The current class may have changed.",
+        "2": "The chosen term has one relevant membership.",
+        "3": "Layout has no authority over enrolment."
+      }
+    }
+  ]
+}

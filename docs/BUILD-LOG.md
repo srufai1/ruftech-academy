@@ -281,3 +281,11 @@ Published whole-subject returns, the two-pupil debugging lab and a read-only tim
 The design and lesson apply D-230, which permits an active Admin or Root to return a submitted subject before issuance. The mock check confirmed edits remain possible after a slip issues, close when the next sitting starts and reopen for the authorised correction. The unit 5.4 submission check also passed after the return migration.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 5.4 is commit d22b396.
+
+## Module 5 · Unit 5.6 · Issue a document
+
+Published the issued-snapshot project, changed-class debugging exercise and issue history. Opened three section readings. The earlier schema failed the freeze check. The solved in-memory database retained the original payload and gave the correction a new issue and verification identity. Attempts to edit or delete the original were refused.
+
+The inherited app had no reprint routes. The solved app passed the screen and print checks and both history steps with a local synthetic Admin session. I generated both A4 PDFs. Each printed its own mark and verification ID, and neither included screen controls. The debugging seed failed both steps before repair. In the sports fixture example, Preview showed 11:00 while the first issue kept 10:00 and the corrected issue showed 11:00.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and four lesson, project and checker browser suites passed. Unit 5.5 is commit 2dd1794. The hosted practice and WSL walkthroughs remain in OWNER-QUESTIONS.md.

@@ -1486,6 +1486,51 @@
       "title": "Read-only return timeline",
       "guidance": "half",
       "content_hash": "1011920cf8837a4d3e951b23ef48c32e7cb43ec2a61688dda41f7d0cd9d9a2e5"
+    },
+    {
+      "slug": "m5-u6",
+      "kind": "unit",
+      "parent_slug": "m5",
+      "position": 6,
+      "title": "Issue a document",
+      "guidance": "half",
+      "content_hash": "30b15615e4b1c882feb22d0927859c93ddd7488c0d94a6bd611ba17671c41af4"
+    },
+    {
+      "slug": "m5-u6-quiz",
+      "kind": "quiz",
+      "parent_slug": "m5-u6",
+      "position": 1,
+      "title": "Issue, preview and reprint",
+      "guidance": "half",
+      "content_hash": "403d0399da4328fcead42c6d22d9b7b6aa50427cce8910404ae7f122b8eb5881"
+    },
+    {
+      "slug": "m5-p6",
+      "kind": "project",
+      "parent_slug": "m5-u6",
+      "position": 2,
+      "title": "Issue and reprint a document",
+      "guidance": "half",
+      "content_hash": "63588162380b50f7962bdc6c5fd86ac3e572551501d5de63059e6be209704aeb"
+    },
+    {
+      "slug": "m5-p6-debug",
+      "kind": "check",
+      "parent_slug": "m5-p6",
+      "position": 1,
+      "title": "A reprint changes class",
+      "guidance": "half",
+      "content_hash": "f03c4fae03627f1e8bb9116d061e7e8d951832a86c08726cc2e969a4a755a8a4"
+    },
+    {
+      "slug": "m5-p6-own",
+      "kind": "check",
+      "parent_slug": "m5-p6",
+      "position": 2,
+      "title": "Issue history links",
+      "guidance": "half",
+      "content_hash": "b6e9ae3150132a08de624bf63d501caa43f9bf6092726813e9004b91d9a6a303"
     }
   ]
 }

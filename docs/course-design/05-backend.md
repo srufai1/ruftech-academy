@@ -872,7 +872,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a signed report whose original stays on file; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://supabase.com/docs/guides/database) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Freeze the issued information — [Working with JSON snapshots](https://www.postgresql.org/docs/current/datatype-json.html) (read · 4551 words · about 23 min)
+- Read the right version — [Extract values from stored JSON](https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE) (read · 179 words · about 1 min)
+- Use one print layer — [Style pages for browser printing](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing) (read · 508 words · about 3 min)
 
 
 | Section | Key idea and small example |
