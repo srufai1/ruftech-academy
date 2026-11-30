@@ -1,0 +1,40 @@
+id: py-p3
+title: API consumer
+version: 1.0.0
+unit: py-u3
+requires:
+- wsl
+- node
+- python
+lab:
+  root: export
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Exporter and Python tests
+  required: true
+  expect:
+  - path: export.py
+    type: file
+  - path: tests/test_export.py
+    type: file
+- id: pages
+  kind: tests
+  title: Pagination retries the same page and writes every row once
+  required: true
+  files:
+  - tests/pages.test.mjs
+- id: bounds
+  kind: tests
+  title: Loop, JSON, retry or timeout failure preserves the previous file
+  required: true
+  files:
+  - tests/bounds.test.mjs
+- id: csv
+  kind: tests
+  title: CSV quoting, UTF-8 and spreadsheet text are safe
+  required: true
+  files:
+  - tests/csv.test.mjs

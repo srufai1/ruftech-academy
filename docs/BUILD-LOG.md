@@ -439,3 +439,9 @@ The library example printed 0.30, “not recorded” and “waived”. Strict my
 Published the byte-identical log seed, Python CLI checks, tied-order debugging lab and daily summary. Opened three readings. All four main steps failed on the seed and passed on the solved copy. Both original reports matched exactly and their input hashes stayed fixed. Empty input, missing input, and a malformed line with a good neighbour gave distinct outcomes. Both own-build and both debugging steps failed before repair and passed afterwards.
 
 The desk example counted two returns and one loan, then distinguished the empty and missing files. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit P.1 is commit 268270c.
+
+## Python track · Unit P.3 · API consumer
+
+Published the paginated exporter, bounded cursor drill and row-count manifest variation. Opened three readings. The starter failed all four main steps. The solved copy passed all four and its two Python tests. The checker’s loopback service verified the 429 retry, repeat cursor, malformed JSON, capped retry budget and slow response. Every failure preserved the previous file. Commas, quotes, newlines and Unicode survived the CSV round trip. Formula-like fields kept their teaching prefix.
+
+Both own-build and both debugging steps failed initially and passed after the repair. The three example runs reported three rows, retried B once and retained the old report on a repeated cursor. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit P.2 is commit e04c776.

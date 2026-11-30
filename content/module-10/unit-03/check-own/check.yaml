@@ -1,0 +1,23 @@
+id: py-p3-own
+title: Record a safe export manifest
+version: 1.0.0
+unit: py-u3
+requires:
+- wsl
+- node
+- python
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Describe the data boundary and failure proof
+  required: true
+  expect:
+    path: notes/py-u3.md
+    min_words: 25
+- id: manifest
+  kind: tests
+  title: The number stays in sync with the complete CSV
+  required: true
+  files:
+  - tests/manifest.test.mjs

@@ -2629,6 +2629,51 @@
       "title": "Anonymised daily report",
       "guidance": "half",
       "content_hash": "2165ffe8274d0b4933c8cf99234655c32af684f9db868964cbd90d887da1df7b"
+    },
+    {
+      "slug": "py-u3",
+      "kind": "unit",
+      "parent_slug": "py",
+      "position": 3,
+      "title": "API consumer",
+      "guidance": "half",
+      "content_hash": "0022ced685cb7601f5ef9ba6e04cea792e125f3778764805e3502ddd94777696"
+    },
+    {
+      "slug": "py-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "py-u3",
+      "position": 1,
+      "title": "API consumer",
+      "guidance": "half",
+      "content_hash": "ffbc6acb45823a4adf511a8ce65a98bd39ae88e15c4c1f5feb5b67788906301f"
+    },
+    {
+      "slug": "py-p3",
+      "kind": "project",
+      "parent_slug": "py-u3",
+      "position": 2,
+      "title": "API consumer",
+      "guidance": "half",
+      "content_hash": "f1092f32feef4d20885a891cca604d796df62a9fba09418a068cebbadf5f2450"
+    },
+    {
+      "slug": "py-p3-debug",
+      "kind": "check",
+      "parent_slug": "py-p3",
+      "position": 1,
+      "title": "The endless last page",
+      "guidance": "half",
+      "content_hash": "529ac11005e460231bd1e453f7aef092ec6f1a265fef51900a3db3d5f779899b"
+    },
+    {
+      "slug": "py-p3-own",
+      "kind": "check",
+      "parent_slug": "py-p3",
+      "position": 2,
+      "title": "Record a safe export manifest",
+      "guidance": "half",
+      "content_hash": "a8dd14de9329870934b886fcf53384ea4b49eb4cf86eb6218182d45be7e11630"
     }
   ]
 }

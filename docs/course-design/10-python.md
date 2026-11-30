@@ -363,7 +363,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with collecting a register one sheet at a time; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://docs.python.org/3/tutorial/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Follow pagination — [Request one page with a timeout](https://docs.python.org/3.11/library/urllib.request.html#urllib.request.urlopen) (read · 518 words · about 3 min)
+- Bound retries — [Read the Retry-After header](https://datatracker.ietf.org/doc/html/rfc9110#section-10.2.3) (read · 136 words · about 1 min)
+- Write safe CSV — [Write quoted CSV records](https://docs.python.org/3.11/library/csv.html#csv.writer) (read · 218 words · about 2 min)
 
 
 | Section | Key idea and small example |

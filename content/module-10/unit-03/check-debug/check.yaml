@@ -1,0 +1,32 @@
+id: py-p3-debug
+title: The endless last page
+version: 1.0.0
+unit: py-u3
+requires:
+- wsl
+- node
+- python
+lab:
+  root: endless-page
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: cursor
+  kind: tests
+  title: The repeated cursor stops without replacing output
+  required: true
+  files:
+  - tests/cursors.test.mjs

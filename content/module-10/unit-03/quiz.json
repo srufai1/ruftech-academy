@@ -1,0 +1,109 @@
+{
+  "id": "py-u3-quiz",
+  "title": "API consumer",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The service returns cursor B after you already read B. What do you do?",
+      "options": [
+        "Keep looping",
+        "Stop with an error",
+        "Finish silently",
+        "Skip the last check"
+      ],
+      "answer": 1,
+      "why": "The cursor has repeated without progress.",
+      "wrong": {
+        "0": "The same page will repeat.",
+        "2": "The export may be partial.",
+        "3": "That removes the loop guard."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "B returns 429 once before success. What should the client retry?",
+      "options": [
+        "Skip the page",
+        "Append the first page again",
+        "Move to a cursor that was never offered",
+        "The same page within the budget"
+      ],
+      "answer": 3,
+      "why": "It still needs that page once.",
+      "wrong": {
+        "0": "That loses data.",
+        "1": "That can duplicate data.",
+        "2": "The server controls pagination."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A name contains a comma. How do you export it?",
+      "options": [
+        "Use the CSV writer to quote the field",
+        "Delete the comma",
+        "Split every comma",
+        "Replace it with a newline"
+      ],
+      "answer": 0,
+      "why": "CSV quoting preserves the separator inside one value.",
+      "wrong": {
+        "1": "That changes the name.",
+        "2": "That can create extra columns.",
+        "3": "That also changes the name."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The first non-whitespace character is =. What should the export do?",
+      "options": [
+        "Evaluate it",
+        "Use only CSV column quoting",
+        "Prefix the field so it stays inert",
+        "Delete the whole row"
+      ],
+      "answer": 2,
+      "why": "The coursework uses an apostrophe for spreadsheet-safe text.",
+      "wrong": {
+        "0": "This is data.",
+        "1": "Spreadsheets may still interpret cell content.",
+        "3": "The row is still needed."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "A later page times out. What file is left?",
+      "options": [
+        "The partial file",
+        "The previous complete export",
+        "An empty replacement",
+        "Whatever finished first"
+      ],
+      "answer": 1,
+      "why": "Only a complete successful export replaces it.",
+      "wrong": {
+        "0": "That falsely looks complete.",
+        "2": "This discards earlier usable data.",
+        "3": "The replacement needs every page."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What does reprint use under GPIS D-218?",
+      "options": [
+        "The stored issue each time",
+        "A new issue for each read",
+        "The current draft",
+        "Only the first returned score"
+      ],
+      "answer": 0,
+      "why": "Reading the same issue preserves its record and identity.",
+      "wrong": {
+        "1": "That creates duplicate issues.",
+        "2": "Draft data can change.",
+        "3": "The snapshot contains the issued values."
+      }
+    }
+  ]
+}
