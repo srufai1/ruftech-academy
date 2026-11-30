@@ -1,0 +1,27 @@
+id: m8-p1-own
+title: Cross-check a new fifty-total sample
+version: 1.0.0
+unit: m8-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Explain the oracle and two warmed measurements
+  required: true
+  expect:
+    path: notes/m8-u1.md
+    headings:
+    - '## Input'
+    - '## Result'
+    - '## Difference from GPIS'
+    min_words_per_heading: 20
+- id: oracle
+  kind: tests
+  title: A fifty-total class agrees with independent count-above
+  required: true
+  files:
+  - tests/oracle.test.mjs

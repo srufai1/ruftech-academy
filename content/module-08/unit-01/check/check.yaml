@@ -1,0 +1,53 @@
+id: m8-p1
+title: Ranking at scale
+version: 1.0.0
+unit: m8-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Ranking functions and cost account
+  required: true
+  expect:
+  - path: src/lib/ranking.ts
+    type: file
+  - path: docs/algorithms/ranking.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: positions
+  kind: tests
+  title: Correct tie gaps, active cohort and original order
+  required: true
+  files:
+  - tests/positions.test.mjs
+- id: load
+  kind: tests
+  title: Every position in the large case is correct within the computation budget
+  required: true
+  files:
+  - tests/load.test.mjs
+  timeout_seconds: 60
+- id: cost
+  kind: doc
+  title: Explain sorting, scanning, memory and measurement
+  required: true
+  expect:
+    path: docs/algorithms/ranking.md
+    headings:
+    - '## Sort'
+    - '## Scan'
+    - '## Memory'
+    - '## Measurement'
+    min_words_per_heading: 20

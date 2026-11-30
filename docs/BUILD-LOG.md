@@ -365,3 +365,9 @@ The label printer reported EACCES and then printed “Library shelf 4” after t
 Published the scoped restore drill, wrong-day backup lab and second-canary variation. Opened three section readings. The starting database had no restored canary, and all new main steps failed. History already passed. The solved in-memory fixture restored the exact canary, retained the other record and passed all five main steps. Both debugging and both own-build steps failed before the repairs and passed afterwards.
 
 The PostgreSQL example returned Monday 10:00 during the rehearsal and 09:00 after restore, with a matching digest. Tuesday remained 08:30. The example rolled back its temporary tables. The hosted observation remains a learner review. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.5 is commit 8d3d8ff.
+
+## Module 8 · Unit 8.1 · Ranking at scale
+
+Published the compatible ranking upgrade, dense-rank debugging lab and independent fifty-total comparison. Opened three readings. The inherited unit 2 ranking passed the small position cases and failed the load check. The sorted implementation passed all five main steps. It matched the independent oracle for all fifty totals. Both debugging and both own-build steps failed before the changes and passed afterwards.
+
+The 100,000-total runs took 34.8 ms with repeated totals and 27.7 ms with distinct totals on this Node 24 runner. The sports-day example printed 3,1,1, then 1,1,3 and finally 1,1,1. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.6 is commit e60b030.

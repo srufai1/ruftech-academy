@@ -62,7 +62,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with ties in a sports-day finishing list; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://opendatastructures.org/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Preserve competition positions — [Sorting with a numerical comparator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) (read · 2086 words · about 11 min)
+- Return in input order — [Sort a copied array with toSorted](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted) (read · 418 words · about 3 min)
+- Measure growth — [Measure a function with performance.now](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |

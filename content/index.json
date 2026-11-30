@@ -2089,6 +2089,51 @@
       "title": "Restore a second canary",
       "guidance": "independent",
       "content_hash": "c88cebc00345500f646fdbdda2db4d3a0afac1c07ee2a0c5cefeee3963b50389"
+    },
+    {
+      "slug": "m8-u1",
+      "kind": "unit",
+      "parent_slug": "m8",
+      "position": 1,
+      "title": "Ranking at scale",
+      "guidance": "half",
+      "content_hash": "d1f06abd16b25b2461f9e76083d71f63002755bb12ac411616524d5047fe3fc5"
+    },
+    {
+      "slug": "m8-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m8-u1",
+      "position": 1,
+      "title": "Ranking at scale",
+      "guidance": "half",
+      "content_hash": "354167f13bc6b676fedec7d16d5905a989a164ab8937d94a268930912455ee99"
+    },
+    {
+      "slug": "m8-p1",
+      "kind": "project",
+      "parent_slug": "m8-u1",
+      "position": 2,
+      "title": "Ranking at scale",
+      "guidance": "half",
+      "content_hash": "374bf245357bbfea68eccf007793318cc2989e7937f5d73f3e2a44ccf71b325b"
+    },
+    {
+      "slug": "m8-p1-debug",
+      "kind": "check",
+      "parent_slug": "m8-p1",
+      "position": 1,
+      "title": "The missing gap",
+      "guidance": "half",
+      "content_hash": "0fd88ca019bddda7d2ba42dbd8c10072537a0421e8c298e1f2891e74bf57647f"
+    },
+    {
+      "slug": "m8-p1-own",
+      "kind": "check",
+      "parent_slug": "m8-p1",
+      "position": 2,
+      "title": "Cross-check a new fifty-total sample",
+      "guidance": "half",
+      "content_hash": "e85bb5d8b2c76e0f4abe8f15794afff74d6eef2e79dbd2dda9f413dda7f8a703"
     }
   ]
 }

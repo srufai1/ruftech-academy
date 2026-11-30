@@ -1,0 +1,109 @@
+{
+  "id": "m8-u1-quiz",
+  "title": "Ranking at scale",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What positions do 90, 90, 80 receive under GPIS D-02?",
+      "options": [
+        "1, 1, 2",
+        "1, 1, 3",
+        "1, 2, 3",
+        "1, 2, 2"
+      ],
+      "answer": 1,
+      "why": "Two pupils share first and leave one gap.",
+      "wrong": {
+        "0": "That is dense ranking.",
+        "2": "It breaks the tie.",
+        "3": "The equal scores should share first."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What does 80, 90, 90 return in input order?",
+      "options": [
+        "1, 1, 3",
+        "2, 1, 1",
+        "1, 2, 3",
+        "3, 1, 1"
+      ],
+      "answer": 3,
+      "why": "The two first positions belong to the second and third input items.",
+      "wrong": {
+        "0": "That is sorted order.",
+        "1": "There are two strictly higher totals.",
+        "2": "The last two pupils tie."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What total does the course model use for null and 60?",
+      "options": [
+        "60",
+        "Remove the pupil",
+        "30",
+        "0"
+      ],
+      "answer": 0,
+      "why": "The missing subject adds nothing and the pupil remains eligible under GPIS D-10.",
+      "wrong": {
+        "1": "A blank subject leaves the pupil eligible.",
+        "2": "The function uses total, rather than average.",
+        "3": "The observed result still contributes."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What happens to a withdrawn highest scorer?",
+      "options": [
+        "Rank then remove",
+        "Keep as active",
+        "Exclude before ranking",
+        "Set the withdrawn pupil’s score to zero"
+      ],
+      "answer": 2,
+      "why": "GPIS D-04 limits the class ranking pool to active pupils.",
+      "wrong": {
+        "0": "Their position would affect others.",
+        "1": "Their status excludes them.",
+        "3": "Changing the score still leaves them in the pool."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What positions do 100,000 equal totals receive?",
+      "options": [
+        "A different position by ID",
+        "Every position is 1",
+        "Every position is 0",
+        "Everyone is 100,000th"
+      ],
+      "answer": 1,
+      "why": "There are no strictly higher totals.",
+      "wrong": {
+        "0": "The school uses shared positions.",
+        "2": "Positions start at one.",
+        "3": "A tie counts the totals above it."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "How does one full scan per pupil grow?",
+      "options": [
+        "Quadratic comparisons",
+        "Linear",
+        "Logarithmic",
+        "Constant"
+      ],
+      "answer": 0,
+      "why": "A scan takes n comparisons and happens n times.",
+      "wrong": {
+        "1": "That counts only one scan.",
+        "2": "There is no repeated halving.",
+        "3": "The number of comparisons grows with input."
+      }
+    }
+  ]
+}
