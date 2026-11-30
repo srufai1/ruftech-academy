@@ -213,7 +213,12 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with choosing which subject marks count on a slip; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://opendatastructures.org/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Select the eligible curriculum — [Model a subject kind with a literal union](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types) (read · 698 words · about 4 min)
+- Use one selected set — [Filter a collection by one rule](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) (read · 959 words · about 5 min)
+- Report incompleteness — [Narrow missing results with explicit comparisons](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#equality-narrowing) (read · 306 words · about 2 min)
+- Planning a project — [Record a decision before implementation](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |

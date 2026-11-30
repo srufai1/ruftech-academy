@@ -1,0 +1,85 @@
+id: m8-p2
+title: BECE aggregate
+version: 1.0.0
+unit: m8-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: requirements
+  kind: doc
+  title: Milestone requirements
+  required: true
+  expect:
+    path: docs/plans/8.2/requirements.md
+    headings:
+    - '## Problem'
+    - '## Users'
+    - '## Must have'
+    - '## Not now'
+    - '## How we will know it works'
+    min_words_per_heading: 1
+- id: spec
+  kind: doc
+  title: Milestone specification
+  required: true
+  expect:
+    path: docs/plans/8.2/spec.md
+    headings:
+    - '## Screens or commands'
+    - '## Data'
+    - '## Rules'
+    - '## Edge cases'
+    - '## Tests I will write'
+    min_words_per_heading: 1
+- id: decisions
+  kind: doc
+  title: Two explained decision entries
+  required: true
+  expect:
+    path: docs/plans/8.2/decisions.md
+    min_words: 30
+- id: ancestry
+  kind: tests
+  title: Both implementation files follow the complete plan
+  required: true
+  files:
+  - tests/plan-before-code.test.mjs
+- id: deliverables
+  kind: files
+  title: Typed aggregate and its learner tests
+  required: true
+  expect:
+  - path: src/lib/algorithms/aggregate.ts
+    type: file
+  - path: tests/aggregate.test.ts
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: bands
+  kind: tests
+  title: Grade boundaries and the learner’s passing tests
+  required: true
+  files:
+  - tests/bands.test.mjs
+- id: selection
+  kind: tests
+  title: Both sums count the same selected subjects
+  required: true
+  files:
+  - tests/selection.test.mjs
+- id: incomplete
+  kind: tests
+  title: Every required final is present before publishing totals
+  required: true
+  files:
+  - tests/incomplete.test.mjs

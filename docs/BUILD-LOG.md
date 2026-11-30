@@ -371,3 +371,9 @@ The PostgreSQL example returned Monday 10:00 during the rehearsal and 09:00 afte
 Published the compatible ranking upgrade, dense-rank debugging lab and independent fifty-total comparison. Opened three readings. The inherited unit 2 ranking passed the small position cases and failed the load check. The sorted implementation passed all five main steps. It matched the independent oracle for all fifty totals. Both debugging and both own-build steps failed before the changes and passed afterwards.
 
 The 100,000-total runs took 34.8 ms with repeated totals and 27.7 ms with distinct totals on this Node 24 runner. The sports-day example printed 3,1,1, then 1,1,3 and finally 1,1,1. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.6 is commit e60b030.
+
+## Module 8 · Unit 8.2 · BECE aggregate
+
+Published the mock-result milestone, divergent-selection debugging lab and five-core variation. Opened four readings. The empty baseline failed eight steps and passed history. The completed milestone passed all nine main steps. Committing the plan and implementation together failed the ancestry test. The tests covered every grade boundary, the 426 raw and 14 aggregate result, a tied elective cutoff and every named incomplete case. Both own-build and both debugging steps failed before repair and passed afterwards.
+
+The exhibition example printed “A,B 57”, “A,C 57” and “Incomplete”. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.1 is commit 8cec3ba.

@@ -1,0 +1,31 @@
+id: m8-p2-debug
+title: Two sums, two lists
+version: 1.0.0
+unit: m8-u2
+requires:
+- wsl
+- node
+lab:
+  root: two-sums
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: sums
+  kind: tests
+  title: Both sums use one selected set
+  required: true
+  files:
+  - tests/sums.test.mjs

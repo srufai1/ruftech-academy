@@ -1,0 +1,23 @@
+id: m8-p2-own
+title: Five core subjects and a tied cutoff
+version: 1.0.0
+unit: m8-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the input, result and difference from GPIS
+  required: true
+  expect:
+    path: notes/m8-u2.md
+    min_words: 25
+- id: year
+  kind: tests
+  title: Stable selections and known rows in the incomplete view
+  required: true
+  files:
+  - tests/year.test.mjs

@@ -1,0 +1,109 @@
+{
+  "id": "m8-u2-quiz",
+  "title": "BECE aggregate",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What are the two totals for 72, 68, 75, 70, 80 and 61?",
+      "options": [
+        "Raw 426 and aggregate 6",
+        "Raw 426 and aggregate 14",
+        "Raw 14 and aggregate 426",
+        "Raw 446 and aggregate 14"
+      ],
+      "answer": 1,
+      "why": "The raw sum uses finals and the aggregate uses grades from the same subjects.",
+      "wrong": {
+        "0": "Six counts subjects.",
+        "2": "The total meanings are reversed.",
+        "3": "That includes an extra elective."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What grades do 80 and 79.99 get?",
+      "options": [
+        "Both 1",
+        "Both 2",
+        "2 and 1",
+        "1 and 2"
+      ],
+      "answer": 3,
+      "why": "The exact threshold of 80 is included in grade 1.",
+      "wrong": {
+        "0": "The second score is below 80.",
+        "1": "The first score reaches 80.",
+        "2": "The lower score gives grade 2."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "How many of five core offerings count?",
+      "options": [
+        "All five",
+        "Four",
+        "Just the highest core",
+        "Two"
+      ],
+      "answer": 0,
+      "why": "GPIS D-81 includes all core offerings.",
+      "wrong": {
+        "1": "Four would hard-code a particular curriculum.",
+        "2": "The core set is compulsory.",
+        "3": "The limit of two applies to electives."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The third elective has no submitted final. What can the slip calculate?",
+      "options": [
+        "Use the first two electives",
+        "Give the blank grade 9",
+        "Both totals are unavailable",
+        "Give only the raw total"
+      ],
+      "answer": 2,
+      "why": "The same complete curriculum is required for the selection.",
+      "wrong": {
+        "0": "The missing result might have changed the selection.",
+        "1": "Grade 9 requires a real score.",
+        "3": "Raw needs the same complete set."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Two elective finals tie at the cutoff. Which is named?",
+      "options": [
+        "Earlier subject name alphabetically",
+        "Earlier display order",
+        "Both electives always count",
+        "The later import"
+      ],
+      "answer": 1,
+      "why": "GPIS D-81 uses this stable presentation choice.",
+      "wrong": {
+        "0": "Names are not the stated order.",
+        "2": "Only two electives count.",
+        "3": "Import time is a different property."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "The curriculum has only one elective. What should the result be?",
+      "options": [
+        "Incomplete",
+        "Duplicate the elective",
+        "Accept one",
+        "Replace the second with a core"
+      ],
+      "answer": 0,
+      "why": "The eligibility requires at least two electives.",
+      "wrong": {
+        "1": "That invents a result.",
+        "2": "The offering boundary is unmet.",
+        "3": "Core and elective rules are separate."
+      }
+    }
+  ]
+}

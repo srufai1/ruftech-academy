@@ -2134,6 +2134,51 @@
       "title": "Cross-check a new fifty-total sample",
       "guidance": "half",
       "content_hash": "e85bb5d8b2c76e0f4abe8f15794afff74d6eef2e79dbd2dda9f413dda7f8a703"
+    },
+    {
+      "slug": "m8-u2",
+      "kind": "unit",
+      "parent_slug": "m8",
+      "position": 2,
+      "title": "BECE aggregate",
+      "guidance": "half",
+      "content_hash": "bf24df2f9339118c579b8139f4efb88195446f4a7d0730ed0e35cdb746d913c3"
+    },
+    {
+      "slug": "m8-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "m8-u2",
+      "position": 1,
+      "title": "BECE aggregate",
+      "guidance": "half",
+      "content_hash": "bf2e805dfadd1369de1a6db27359ad48bae05f37be2cf6344c6742ad99b63d1e"
+    },
+    {
+      "slug": "m8-p2",
+      "kind": "project",
+      "parent_slug": "m8-u2",
+      "position": 2,
+      "title": "BECE aggregate",
+      "guidance": "half",
+      "content_hash": "a70e4c284e39c3538ecf63b45fd83800498ef56b998748e7604d70a59a55043a"
+    },
+    {
+      "slug": "m8-p2-debug",
+      "kind": "check",
+      "parent_slug": "m8-p2",
+      "position": 1,
+      "title": "Two sums, two lists",
+      "guidance": "half",
+      "content_hash": "cfbc20c680707b86f2a352f3c741785526b4c6c7f4082ec695789acf47aadc8d"
+    },
+    {
+      "slug": "m8-p2-own",
+      "kind": "check",
+      "parent_slug": "m8-p2",
+      "position": 2,
+      "title": "Five core subjects and a tied cutoff",
+      "guidance": "half",
+      "content_hash": "83aea36a0f5e03ca1f54ec0f856521dd0df4a498dc7b15c53d42563daec3fb19"
     }
   ]
 }
