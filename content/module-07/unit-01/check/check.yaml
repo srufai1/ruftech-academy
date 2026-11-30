@@ -1,0 +1,40 @@
+id: m7-p1
+title: Negative tests
+version: 1.0.0
+unit: m7-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Access matrix and a learner test
+  required: true
+  expect:
+  - path: tests/access-matrix.test.mjs
+    type: file
+  - path: docs/security/access.csv
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: inventory
+  kind: tests
+  title: One decision per required cell and no unexpected direct grants
+  required: true
+  files:
+  - tests/inventory.test.mjs
+- id: sensitivity
+  kind: tests
+  title: One clean suite and three named failures
+  required: true
+  files:
+  - tests/sensitivity.test.mjs

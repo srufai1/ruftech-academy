@@ -62,7 +62,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with checking which doors a school key should open; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Inventory permissions — [Role-based access control](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) (read · 1333 words · about 7 min)
+- Prove a refusal — [Row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) (read · 2383 words · about 12 min)
+- Measure test sensitivity — [Run tests with node:test](https://nodejs.org/api/test.html#running-tests-from-the-command-line) (read · 158 words · about 1 min)
 
 
 | Section | Key idea and small example |

@@ -1,0 +1,109 @@
+{
+  "id": "m7-u1-quiz",
+  "title": "Negative tests",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "An empty table returns no rows. What did you prove?",
+      "options": [
+        "Row security works",
+        "The result is inconclusive without a known row",
+        "Writes are refused",
+        "Every role is inactive"
+      ],
+      "answer": 1,
+      "why": "A known row gives the test a real access decision.",
+      "wrong": {
+        "0": "An empty input can always return zero.",
+        "2": "A read says nothing about writes.",
+        "3": "No identity check ran."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "All tests refuse a read. What should the suite add?",
+      "options": [
+        "Assume the database is safe",
+        "Remove the fixture",
+        "Count more refusals",
+        "An allowed control"
+      ],
+      "answer": 3,
+      "why": "A known permitted read distinguishes denial from broken input.",
+      "wrong": {
+        "0": "A broken reader could deny everything.",
+        "1": "That removes the known case.",
+        "2": "More refusals omit the control."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What is the lock after the fifth failed GPIS login in D-170?",
+      "options": [
+        "30 minutes",
+        "5 minutes",
+        "60 minutes",
+        "Until midnight"
+      ],
+      "answer": 0,
+      "why": "The fifth failure starts the 30-minute interval.",
+      "wrong": {
+        "1": "Five is the number of failed attempts.",
+        "2": "The idle rule uses sixty minutes.",
+        "3": "The deadline comes from the fifth attempt."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "A changed CSV cell still passes. What did you find?",
+      "options": [
+        "All cells are covered",
+        "Remove the changed copy",
+        "The suite missed that permission",
+        "Rename the role"
+      ],
+      "answer": 2,
+      "why": "The changed decision provides a counterexample.",
+      "wrong": {
+        "0": "One cell was missed.",
+        "1": "That hides the missing assertion.",
+        "3": "The issue is the observed decision."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What should an inactive staff account receive on a private route?",
+      "options": [
+        "Trust the staff label",
+        "A refusal",
+        "Trust the browser screen",
+        "Allow a private read"
+      ],
+      "answer": 1,
+      "why": "Verified identity still needs an active staff check.",
+      "wrong": {
+        "0": "The label does not establish active status.",
+        "2": "The server must authorise the request.",
+        "3": "Private access requires active staff."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Where does the role come from under GPIS security rule 2?",
+      "options": [
+        "Verified app_metadata",
+        "user_metadata",
+        "A button label",
+        "A URL field"
+      ],
+      "answer": 0,
+      "why": "The server verifies the claims before using this role.",
+      "wrong": {
+        "1": "A user can edit that metadata.",
+        "2": "A label is display text.",
+        "3": "The caller can choose a URL field."
+      }
+    }
+  ]
+}

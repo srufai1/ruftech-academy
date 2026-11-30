@@ -327,3 +327,9 @@ Content generation, lint, typecheck, build, all 27 offline suites and both lesso
 Published the 50-school review and written defence, the outdated-baseline debugging lab and the outage-day exercise. Opened three section readings. The fresh review failed the three design steps, and its history already passed. The completed review passed all four main steps. Both own-build steps failed then passed. The debugging seed failed both steps. After the repair, the summary and worksheet showed 50 schools and 20,000 pupils and both steps passed.
 
 The kiosk example showed ten of ten desks receiving the notice on time, then nine of ten when one network link was down for an hour. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.5 is commit cbd4cdd.
+
+## Module 7 · Unit 7.1 · Negative tests
+
+Published the synthetic access grid, missing-fixture debugging lab and new-table variation. Opened three section readings. The inherited project failed the deliverables, inventory and sensitivity steps. History already passed. The completed grid and named assertions passed all four main steps. Each of the three altered CSV copies failed at its named cell. No database or app ran the altered decisions. The own-build and debugging checks each failed both steps before repair and passed both after.
+
+The library example printed “Two decisions match” and named the individual checkout and catalogue rows in the two altered runs. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.6 is commit 262fc1d.

@@ -1,0 +1,31 @@
+id: m7-p1-debug
+title: Always denied
+version: 1.0.0
+unit: m7-u1
+requires:
+- wsl
+- node
+lab:
+  root: always-denied
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: controls
+  kind: tests
+  title: Missing input, allowed control and refusal
+  required: true
+  files:
+  - tests/controls.test.mjs

@@ -1801,6 +1801,51 @@
       "title": "Outage-day defence",
       "guidance": "half",
       "content_hash": "bcbbffb348816a74590f5c4116be531468dfe488c8e4d4848c0b2f0d3dd76748"
+    },
+    {
+      "slug": "m7-u1",
+      "kind": "unit",
+      "parent_slug": "m7",
+      "position": 1,
+      "title": "Negative tests",
+      "guidance": "half",
+      "content_hash": "7e121dac63efa0fe32a48c8801f1af4e4563c0f575166392f976f208b580b759"
+    },
+    {
+      "slug": "m7-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m7-u1",
+      "position": 1,
+      "title": "Negative tests",
+      "guidance": "half",
+      "content_hash": "fed114bff13d84e40f4ab41b23f1806946e28336a268cdf15c0080cb46a17c24"
+    },
+    {
+      "slug": "m7-p1",
+      "kind": "project",
+      "parent_slug": "m7-u1",
+      "position": 2,
+      "title": "Negative tests",
+      "guidance": "half",
+      "content_hash": "8e80737c6162f5da8f0bfdef383df66d471fa5433023cc4e35c5f8550c7e383f"
+    },
+    {
+      "slug": "m7-p1-debug",
+      "kind": "check",
+      "parent_slug": "m7-p1",
+      "position": 1,
+      "title": "Always denied",
+      "guidance": "half",
+      "content_hash": "673eccaecc6734f3ac6f0338ac543b88d550303dfb4f438951d26ec1ceac8704"
+    },
+    {
+      "slug": "m7-p1-own",
+      "kind": "check",
+      "parent_slug": "m7-p1",
+      "position": 2,
+      "title": "One new permission grid",
+      "guidance": "half",
+      "content_hash": "145ac8c00ced02449825669a66dac28534e131e728400d8a2799065bb8ff4779"
     }
   ]
 }

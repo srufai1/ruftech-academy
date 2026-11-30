@@ -1,0 +1,23 @@
+id: m7-p1-own
+title: One new permission grid
+version: 1.0.0
+unit: m7-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: notes
+  kind: doc
+  title: Explain the added access case
+  required: true
+  expect:
+    path: notes/m7-u1.md
+    min_words: 25
+- id: variation
+  kind: tests
+  title: New table with an allowed operation and a refusal
+  required: true
+  files:
+  - tests/variation.test.mjs
