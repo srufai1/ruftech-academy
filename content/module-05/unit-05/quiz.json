@@ -1,0 +1,109 @@
+{
+  "id": "m5-u5-quiz",
+  "title": "Returns and immutable history",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A send-back reason has 501 characters after trimming. What does D-230 require?",
+      "options": [
+        "Shorten it silently",
+        "Accept it as entered",
+        "Refuse the reason",
+        "Store no reason"
+      ],
+      "answer": 2,
+      "why": "The maximum after trimming is 500.",
+      "wrong": {
+        "0": "That loses the writer’s text.",
+        "1": "It exceeds the limit.",
+        "3": "A reason is required."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Can Assessment send an issued subject back?",
+      "options": [
+        "No, an active Admin or Root must return it",
+        "Yes for their own subject",
+        "Yes with any nonblank reason",
+        "Yes if the latest marks are all blank"
+      ],
+      "answer": 0,
+      "why": "Score-entry permission and return permission are different.",
+      "wrong": {
+        "1": "The return requires an authorised administrative role.",
+        "2": "A reason alone does not supply that role.",
+        "3": "Mark completeness does not grant permission."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A subject has three pupil rows. What does its return cover?",
+      "options": [
+        "Only one pupil",
+        "Every subject in the class",
+        "Two rows and no audit item for the third",
+        "All three rows in that subject package"
+      ],
+      "answer": 3,
+      "why": "The scope is the whole submitted subject.",
+      "wrong": {
+        "0": "That leaves the subject partly locked.",
+        "1": "Other subjects have separate histories.",
+        "2": "Every affected row is recorded."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What happens to a prior issued snapshot after resubmission under D-218?",
+      "options": [
+        "It is replaced immediately",
+        "It remains unchanged",
+        "It is hidden permanently",
+        "Its ID points to the new draft"
+      ],
+      "answer": 1,
+      "why": "Reprint must reproduce what was issued.",
+      "wrong": {
+        "0": "Replacement would change the earlier report.",
+        "2": "History remains useful for a reprint.",
+        "3": "The earlier ID belongs to the earlier issue."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "A caller has a Root role and an inactive record. May they return a subject under D-230?",
+      "options": [
+        "No, the account must be active",
+        "Yes because Root is recognised",
+        "Yes for a single request",
+        "Yes when a reason is long enough"
+      ],
+      "answer": 0,
+      "why": "Active staff status is part of the permission.",
+      "wrong": {
+        "1": "The label alone is insufficient.",
+        "2": "There is no one-time exception.",
+        "3": "Reason validation is separate."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "When do corrected marks become the current preview input?",
+      "options": [
+        "As the draft saves",
+        "After a separate approval",
+        "After a corrected submission",
+        "When an issued snapshot is manually edited"
+      ],
+      "answer": 2,
+      "why": "D-218 publishes from the submitted package.",
+      "wrong": {
+        "0": "Draft changes are private.",
+        "1": "The approval state was removed.",
+        "3": "Issued snapshots are immutable."
+      }
+    }
+  ]
+}

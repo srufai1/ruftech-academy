@@ -1,0 +1,91 @@
+id: m5-p5-own
+title: Read-only return timeline
+version: 1.0.0
+unit: m5-u5
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: timeline
+  kind: sql
+  title: The same return event is visible after resubmission
+  required: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)
+
+    values (900002,900002,900001,900001,''2090-09-01''),(900003,900003,900002,900001,''2090-09-01'');
+
+    insert into public.membership_terms values (900002,900002,900001),(900003,900003,900001);
+
+    '
+  queries:
+  - sql: 'insert into public.staff_accounts(user_id,active) values
+
+      (''00000000-0000-0000-0000-000000900001'',true),
+
+      (''00000000-0000-0000-0000-000000900002'',true),
+
+      (''00000000-0000-0000-0000-000000900003'',false),
+
+      (''00000000-0000-0000-0000-000000900004'',true)'
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":0,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100},{"membership_id":900002,"parts":{"individual":null,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100}]'::jsonb)
+  - sql: reset role
+  - sql: insert into public.report_issue_locks(class_id,term_id) values (900001,900001)
+  - sql: set local role authenticated
+  - sql: select public.return_subject(900001,900001,900001,'ZZ correction')
+  - sql: create temp table before_resubmit as select event_id::int,actor::text,reason,subject_id::int
+      from public.return_timeline(900001,900001) order by event_id
+  - sql: select public.submit_subject(900001,900001,900001,'[{"membership_id":900001,"parts":{"individual":1,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100},{"membership_id":900002,"parts":{"individual":14,"class_test":15,"group_work":"ABS","project_work":12,"exam":80},"exam_max":100}]'::jsonb)
+  - sql: select count(*)::int as n from (select event_id::int,actor::text,reason,subject_id::int from
+      public.return_timeline(900001,900001) order by event_id) current_event join before_resubmit
+      using(event_id,actor,reason,subject_id) where reason='ZZ correction'
+    expect_rows:
+    - n: 1
+  - sql: select count(*)::int as n from public.return_timeline(900001,900001)
+    expect_rows:
+    - n: 1
+- id: comparison
+  kind: doc
+  title: Record one before-and-after timeline check
+  required: true
+  expect:
+    path: notes/m5-u5.md
+    min_words: 12

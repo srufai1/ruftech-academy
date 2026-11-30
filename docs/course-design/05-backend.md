@@ -36,7 +36,7 @@ Print the paths and the named inputs, outputs and routes from the check plan in 
 | D-13, D-170, D-177, D-204 | “5 failed GPIS login attempts lock the account for 30 minutes”. D-177 amends idle expiry to 60 minutes, warning two minutes before. D-204 displays the remaining lock time. |
 | D-262, D-48, D-70, D-273 | “Student · Class · Family · Photo and check”. Optional fields say (optional). ADM/GPIS/YYYY/NNN. On activation, count active students and choose the least populated House, alphabetically on ties. |
 | D-42, D-43, D-45, D-46, D-51, D-149 §6, D-172, D-223 and D-224 | Name, Class and Date of Birth are required. Gender and Parent Phone are optional. Split first word and rest. Match class canonically and exactly. Skip and name row errors. The permanent-ID phone update is a narrow exception to create-only. |
-| D-218 | “Enter scores → Submit → Preview → Issue & Print”. An issued class and term locks the whole subject. Send-back history and issued identities are immutable. |
+| D-218, D-230 | “Enter scores → Submit → Preview → Issue & Print”. An issued report card locks its class and term. A mock closes when the next sitting starts. Active Admin or Root can return a subject before or after issue. Return history and issued identities are immutable. |
 | D-10, D-27, D-80, D-162, D-171 | “Missing subject scores print blank”. Four CA parts of 15 scale to 50 below JHS 3. The exam maximum lives on its row. JHS Integrated Science uses 140. JHS 3 mocks use 30 + 70. |
 | D-07, D-33, D-34, D-254, D-257, D-266 | Portrait A4 and “one shared print layer”. ID cards have a sheet layout. Phone score entry has one bottom action. |
 
@@ -711,7 +711,7 @@ Module 4.4 and the preceding backend units as applicable. WSL, Git, Node, learne
 | module / position | 5 / 5 |
 | guidance | half |
 | minutes | `{ min: 720, max: 1080 }` |
-| gpis_part | Any issued card or slip for the class and term locks its submitted subjects. |
+| gpis_part | An issued report card locks its submitted subjects. D-230 keeps a mock open until the next sitting. |
 | requires | [wsl, node, git, supabase, lab-db] |
 
 ### Outcomes
@@ -724,13 +724,17 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with returning a marked register with a dated note; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://supabase.com/docs/guides/database) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Find which result is locked — [Lock just the rows in a transaction](https://www.postgresql.org/docs/current/explicit-locking.html) (read · 2731 words · about 14 min)
+- Check the actor and the reason — [Restrict access to a database operation](https://www.postgresql.org/docs/current/ddl-priv.html) (read · 2147 words · about 11 min)
+- Keep the dated history — [Enforce allowed values at the database boundary](https://www.postgresql.org/docs/current/ddl-constraints.html) (read · 3651 words · about 19 min)
 
 
 | Section | Key idea and small example |
 | :--- | :--- |
-| 1. Locate the lock | Any issued card or slip for the class and term locks its submitted subjects. |
-| 2. Authorise a return | An active Admin or Root supplies a reason of 1–500 characters for the whole subject. |
+| 1. Locate the lock | An issued report card locks its submitted subjects. D-230 keeps a mock open until the next sitting. |
+| 2. Authorise a return | Under D-230 an active Admin or Root may return the whole subject before or after issuance, with a reason of 1–500 characters. |
 | 3. Preserve history | Keep the actor, subject, affected items and reason. A corrected package enters results through submission again. |
 
 **Text diagram** issued → whole subject returned → corrected submission → revised preview
@@ -754,7 +758,7 @@ In a scratch folder.
 
 | # | Idea | Right answer and reason | Wrong options and why |
 | :--- | :--- | :--- | :--- |
-| 1 | Reason 501 characters? | Refuse under D-218 | Trim silently (loses text). Accept (limit 500) |
+| 1 | Reason 501 characters? | Refuse under D-230 | Trim silently (loses text). Accept (limit 500) |
 | 2 | Assessment role after issue? | Cannot send back | Permit own subject (wrong role). Permit with reason (still wrong role) |
 | 3 | Three rows in subject? | Return all three together | One learner (wrong scope). Every class (too broad) |
 | 4 | Old snapshot after resubmit? | Unchanged | Replace it (breaks reprint). Hide it (breaks history) |

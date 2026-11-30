@@ -509,6 +509,24 @@
       "version": "1.0.0",
       "sha256": "47d042c72de0c3ecbf4cdee65214651a51c4fa74ba1459b7f53bb8dc07d9b948",
       "unit": "m5-u4"
+    },
+    {
+      "id": "m5-p5",
+      "version": "1.0.0",
+      "sha256": "1f4388513bd59afcea21aa11574e8d5b25f6682649b1fabe426d78e2a286b12f",
+      "unit": "m5-u5"
+    },
+    {
+      "id": "m5-p5-debug",
+      "version": "1.0.0",
+      "sha256": "e58199b0b32d5969e06175f2d57262afe3a709cc99e1ab0f11d43c726c7eefe4",
+      "unit": "m5-u5"
+    },
+    {
+      "id": "m5-p5-own",
+      "version": "1.0.0",
+      "sha256": "1011920cf8837a4d3e951b23ef48c32e7cb43ec2a61688dda41f7d0cd9d9a2e5",
+      "unit": "m5-u5"
     }
   ]
 }

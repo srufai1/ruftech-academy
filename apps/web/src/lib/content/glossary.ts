@@ -273,4 +273,10 @@ export const glossary = [
       ["canonical-key", "Canonical key", "The standard form used to compare two labels.", "A derived value used for equality after applying a specified normalisation rule."],
     ],
   },
+  {
+    unit: "Unit 5.5 · Send back and resubmit",
+    terms: [
+      ["audit-event", "Audit event", "A saved record of who did something and why.", "An append-only event identifying the actor, action, affected scope and recorded reason."],
+    ],
+  },
 ] as const;

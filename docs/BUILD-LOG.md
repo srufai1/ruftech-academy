@@ -273,3 +273,11 @@ Published the planned submission milestone, draft-report debugging lab and progr
 Both debugging steps failed on the seed and passed after repair. The own build kept a zero after reopening and separated absence from blank. The choir example preserved two editions and left the second edition current after refusing an invalid draft. The SQL check also passed with the later return migration in a disposable test database.
 
 Content generation wrote 151 items and 85 checks. Lint, typecheck, build, all 27 offline suites and both lesson and project browser suites passed. Unit 5.3 is commit 69bac0a.
+
+## Module 5 · Unit 5.5 · Send back and resubmit
+
+Published whole-subject returns, the two-pupil debugging lab and a read-only timeline. Opened three topic readings. The inherited schema failed the return checks. The solved schema passed all six main and both own-build steps. It refused Assessment and inactive Root, rejected a 501-character reason, retained two affected items and kept the event identical after resubmission. The concert example preserved two issued running orders under distinct identifiers.
+
+The design and lesson apply D-230, which permits an active Admin or Root to return a submitted subject before issuance. The mock check confirmed edits remain possible after a slip issues, close when the next sitting starts and reopen for the authorised correction. The unit 5.4 submission check also passed after the return migration.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 5.4 is commit d22b396.

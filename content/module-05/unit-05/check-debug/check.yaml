@@ -1,0 +1,31 @@
+id: m5-p5-debug
+title: Only one pupil unlocked
+version: 1.0.0
+unit: m5-u5
+requires:
+- wsl
+- node
+lab:
+  root: locked-register
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: whole-subject
+  kind: tests
+  title: One event records both affected pupils
+  required: true
+  files:
+  - tests/scope.test.mjs

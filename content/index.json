@@ -1441,6 +1441,51 @@
       "title": "Subject progress before submission",
       "guidance": "half",
       "content_hash": "47d042c72de0c3ecbf4cdee65214651a51c4fa74ba1459b7f53bb8dc07d9b948"
+    },
+    {
+      "slug": "m5-u5",
+      "kind": "unit",
+      "parent_slug": "m5",
+      "position": 5,
+      "title": "Send back and resubmit",
+      "guidance": "half",
+      "content_hash": "377b9cb53cc9a3000cc8557da00b37f7966ca19ec57b0444e6ace1afafba7297"
+    },
+    {
+      "slug": "m5-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "m5-u5",
+      "position": 1,
+      "title": "Returns and immutable history",
+      "guidance": "half",
+      "content_hash": "6267af0a4378807edf21c506098c73b9f119e56ded9355f81e042ffb48aaec45"
+    },
+    {
+      "slug": "m5-p5",
+      "kind": "project",
+      "parent_slug": "m5-u5",
+      "position": 2,
+      "title": "Send back and resubmit",
+      "guidance": "half",
+      "content_hash": "dfc8674e6e388091ed662817388cce964a3db7963b53f03dc6699a021444b40c"
+    },
+    {
+      "slug": "m5-p5-debug",
+      "kind": "check",
+      "parent_slug": "m5-p5",
+      "position": 1,
+      "title": "Only one pupil unlocked",
+      "guidance": "half",
+      "content_hash": "e58199b0b32d5969e06175f2d57262afe3a709cc99e1ab0f11d43c726c7eefe4"
+    },
+    {
+      "slug": "m5-p5-own",
+      "kind": "check",
+      "parent_slug": "m5-p5",
+      "position": 2,
+      "title": "Read-only return timeline",
+      "guidance": "half",
+      "content_hash": "1011920cf8837a4d3e951b23ef48c32e7cb43ec2a61688dda41f7d0cd9d9a2e5"
     }
   ]
 }
