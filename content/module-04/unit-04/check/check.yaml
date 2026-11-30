@@ -1,0 +1,483 @@
+id: m4-p4
+title: School access matrix
+version: 1.0.0
+unit: m4-u4
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: negative-file
+  kind: files
+  title: Access tests and role matrix
+  required: true
+  expect:
+  - path: tests/sql/negative.sql
+    type: file
+  - path: docs/db/access.md
+    type: file
+- id: access-doc
+  kind: doc
+  title: Roles, table access and function privileges
+  required: true
+  expect:
+    path: docs/db/access.md
+    headings:
+    - '## Roles'
+    - '## Table access'
+    - '## Functions'
+    min_words_per_heading: 30
+- id: rls-everywhere
+  kind: sql
+  title: Every public table uses row-level security
+  required: true
+  queries:
+  - sql: 'select c.relname from pg_class c join pg_namespace n on n.oid=c.relnamespace
+
+      where n.nspname=''public'' and c.relkind=''r'' and not c.relrowsecurity'
+    expect_count: 0
+- id: app-role
+  kind: sql
+  title: Application role comes from server-managed metadata
+  required: true
+  queries:
+  - sql: 'select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900001",
+      "role": "authenticated", "app_metadata": {"role": "admin"}}'', true)'
+    expect_count: 1
+  - sql: select public.app_role() as role
+    expect_rows:
+    - role: admin
+  - sql: 'select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900002",
+      "role": "authenticated", "app_metadata": {"role": "assessment"}}'', true)'
+    expect_count: 1
+  - sql: select public.app_role() as role
+    expect_rows:
+    - role: assessment
+  - sql: 'select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900003",
+      "role": "authenticated", "app_metadata": {}}'', true)'
+    expect_count: 1
+  - sql: select public.app_role() as role
+    expect_rows:
+    - role: null
+  - sql: 'select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900004",
+      "role": "authenticated", "app_metadata": {}, "user_metadata": {"role": "admin"}}'', true)'
+    expect_count: 1
+  - sql: select public.app_role() as role
+    expect_rows:
+    - role: null
+  setup: set local role authenticated;
+- id: anon-nothing
+  kind: sql
+  title: Anonymous callers have no school table privileges
+  required: true
+  queries:
+  - sql: select has_table_privilege('anon','public.academic_years','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.terms','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.classes','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.students','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.class_memberships','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.membership_terms','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.subjects','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.scores','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.score_parts','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.academy_lab','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('anon','public.score_totals','select') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: 'select policyname from pg_policies where schemaname=''public''
+
+      and (''anon''=any(roles) or ''public''=any(roles))'
+    expect_count: 0
+- id: anon-no-functions
+  kind: sql
+  title: Anonymous callers cannot execute school operations
+  required: true
+  queries:
+  - sql: '
+
+      select p.proname from pg_proc p where p.pronamespace=''public''::regnamespace
+
+      and p.proname in (''app_role'',''move_student'',''withdraw_student'',''class_roll'',''class_ranking'')
+
+      and has_function_privilege(''anon'',p.oid,''execute'')'
+    expect_count: 0
+- id: no-role-nothing
+  kind: sql
+  title: A signed-in caller without an application role has no access
+  required: true
+  queries: &id001
+  - sql: select count(*)::int as n from public.students where id=900001
+    expect_rows:
+    - n: 0
+  - sql: insert into public.subjects(id,name) values (900009,'ZZ Practice subject')
+    expect_error: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900003", "role":
+    "authenticated", "app_metadata": {}}'', true);'
+- id: user-metadata-ignored
+  kind: sql
+  title: Profile metadata does not grant school permissions
+  required: true
+  queries: *id001
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900004", "role":
+    "authenticated", "app_metadata": {}, "user_metadata": {"role": "admin"}}'', true);'
+- id: admin-can
+  kind: sql
+  title: An administrator can read and modify school data
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.students where id=900001
+    expect_rows:
+    - n: 1
+  - sql: update public.students set middle_name='ZZ' where id=900001 returning middle_name
+    expect_rows:
+    - middle_name: ZZ
+  - sql: insert into public.subjects(id,name) values (900009,'ZZ Practice subject') returning id
+    expect_count: 1
+  - sql: select count(*)::int as n from public.score_totals where score_id=900001
+    expect_rows:
+    - n: 1
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900001", "role":
+    "authenticated", "app_metadata": {"role": "admin"}}'', true);'
+- id: assessment-can
+  kind: sql
+  title: Assessment can read the roster and edit scores
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.students where id=900001
+    expect_rows:
+    - n: 1
+  - sql: update public.score_parts set mark=11 where score_id=900001 and part='individual' returning
+      mark::text
+    expect_rows:
+    - mark: '11.00'
+  - sql: insert into public.scores(id,membership_id,term_id,subject_id) values(900002,900001,900001,900002)
+      returning id
+    expect_count: 1
+  - sql: insert into public.score_parts(score_id,part,max_mark,mark) values(900002,'individual',15,11)
+      returning score_id
+    expect_count: 1
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900002", "role":
+    "authenticated", "app_metadata": {"role": "assessment"}}'', true);'
+- id: assessment-cannot
+  kind: sql
+  title: Assessment has no roster write access
+  required: true
+  queries:
+  - sql: update public.students set first_name='ZZ Other' where id=900001 returning id
+    expect_count: 0
+  - sql: insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender)
+      values(900009,'ZZ/009','ZZ','Test','2015-01-01','female')
+    expect_error: true
+  - sql: insert into public.classes(id,name,category) values(900009,'ZZ Another','jhs3')
+    expect_error: true
+  - sql: insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)
+      values(900009,900002,900002,900001,'2090-09-01')
+    expect_error: true
+  - sql: insert into public.subjects(id,name) values (900009,'ZZ Practice subject')
+    expect_error: true
+  - sql: select public.move_student(900001,900002,900002)
+    expect_error: true
+  - sql: select public.withdraw_student(900001,'2090-11-06')
+    expect_error: true
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900002", "role":
+    "authenticated", "app_metadata": {"role": "assessment"}}'', true);'
+- id: nobody-deletes-history
+  kind: sql
+  title: Application roles cannot delete student or membership history
+  required: true
+  queries:
+  - sql: select has_table_privilege('authenticated','public.students','delete') as allowed
+    expect_rows:
+    - allowed: false
+  - sql: select has_table_privilege('authenticated','public.class_memberships','delete') as allowed
+    expect_rows:
+    - allowed: false
+- id: view-respects-rls
+  kind: sql
+  title: The score view applies the reader’s access
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.score_totals where score_id=900001
+    expect_rows:
+    - n: 0
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900003", "role":
+    "authenticated", "app_metadata": {}}'', true);'
+- id: functions-admin-only
+  kind: sql
+  title: The admin path works and definer functions pin their search path
+  required: true
+  queries:
+  - sql: select public.move_student(900001,900002,900002) is not null as allowed
+    expect_rows:
+    - allowed: true
+  - sql: 'select proname from pg_proc where pronamespace=''public''::regnamespace and prosecdef
+
+      and not exists (select 1 from unnest(proconfig) option where option like ''search_path=%'')'
+    expect_count: 0
+  setup: 'insert into public.academic_years(id,name,starts_on,ends_on) values(900001,''ZZ 2090/2091'',''2090-09-01'',''2091-07-31''),(900002,''ZZ
+    2091/2092'',''2091-09-01'',''2092-07-31'');
+
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values(900001,900001,1,''2090-09-01'',''2090-12-15''),(900002,900001,2,''2091-01-05'',''2091-03-31''),(900003,900001,3,''2091-04-20'',''2091-07-31''),(900004,900002,1,''2091-09-01'',''2091-12-10'');
+
+    insert into public.classes(id,name,category) values(900001,''ZZ Class A'',''creche_jhs2''),(900002,''ZZ
+    Class B'',''jhs3'');
+
+    insert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender) select
+    i,''ZZ/''||i,''ZZ'',''Test'',''2015-01-01'',''female'' from generate_series(900001,900003) i;
+
+    insert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)
+    values(900001,900001,900001,900001,''2090-09-01'',null);
+
+    insert into public.membership_terms(membership_id,student_id,term_id) select 900001,900001,i from
+    generate_series(900001,900003)i;
+
+    insert into public.subjects(id,name) values(900001,''ZZ Mathematics''),(900002,''ZZ Science'');
+
+    insert into public.scores(id,membership_id,term_id,subject_id) values(900001,900001,900001,900001);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''individual'',15,12,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''class_test'',15,13.5,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''group_work'',15,14,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''project_work'',15,10,false);
+
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values(900001,''exam'',100,68,false);
+
+    set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900001", "role":
+    "authenticated", "app_metadata": {"role": "admin"}}'', true);'
+- id: no-open-policy
+  kind: sql
+  title: The access matrix has no unconditional policy
+  required: true
+  queries:
+  - sql: '
+
+      select policyname from pg_policies
+
+      where schemaname=''public'' and (qual=''true'' or with_check=''true'')'
+    expect_count: 0

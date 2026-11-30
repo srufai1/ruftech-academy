@@ -1117,6 +1117,51 @@
       "title": "JHS 3 mock sittings",
       "guidance": "half",
       "content_hash": "f78ab316eb73ac95e0096c807f6e5412d94fcfb05ecd955388a988ccd0a0b400"
+    },
+    {
+      "slug": "m4-u4",
+      "kind": "unit",
+      "parent_slug": "m4",
+      "position": 4,
+      "title": "Who may see which row",
+      "guidance": "half",
+      "content_hash": "e5dd274af82afa793df638405e8511da3ce911c4fdf49c799b49e3aaab2286d6"
+    },
+    {
+      "slug": "m4-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m4-u4",
+      "position": 1,
+      "title": "Row-level access",
+      "guidance": "half",
+      "content_hash": "fb02ff3b4e2dbbafd609ff85bc165b6bfea6332e9b6eca0427768f3ff2e7c355"
+    },
+    {
+      "slug": "m4-p4",
+      "kind": "project",
+      "parent_slug": "m4-u4",
+      "position": 2,
+      "title": "School access matrix",
+      "guidance": "half",
+      "content_hash": "02da9d041e58c127fb3ea40974cc926d82f4dfdcffa5564e1acbd75b2f709060"
+    },
+    {
+      "slug": "m4-p4-debug",
+      "kind": "check",
+      "parent_slug": "m4-p4",
+      "position": 1,
+      "title": "Restore two authorised readers",
+      "guidance": "half",
+      "content_hash": "9a6277610b0491fa87f2bb072ca3afe15c3cdca36331e30d2763f7f65507abd5"
+    },
+    {
+      "slug": "m4-p4-own",
+      "kind": "check",
+      "parent_slug": "m4-p4",
+      "position": 2,
+      "title": "Assigned teacher roster",
+      "guidance": "half",
+      "content_hash": "35925bc5c3cd3554d26699773ee6c8db4a1ad2b729503d44b9496b28f78acab8"
     }
   ]
 }

@@ -215,3 +215,11 @@ Published the score-table milestone, the historical-marks debugging lab and the 
 The psql science-fair example showed a partial sum of 20, a blank final and separate 20- and 25-point maxima. The database refused a withdrawal flag paired with an existing mark. I verified that numeric(5,2) rounds 7.555 to 7.56 and recorded the storage contract question in OWNER-QUESTIONS.md.
 
 Content generation wrote 115 items and 63 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.2 is commit ebb497b.
+
+## Module 4 · Unit 4.4 · Who may see which row
+
+Published the access matrix, assigned-teacher exercise and debugging lab. The debugging fixture starts with access closed. Learners restore the intended staff and marks readers and verify that the other callers remain outside those permissions. Opened and measured eleven readings.
+
+The inherited schema failed the new role checks. The solved in-memory schema passed all 15 main steps, three teacher steps and five debugging steps. The seeded debugging lab failed all five steps before the repair. In the psql notice-board example, anonymous readers saw only the public notice. An editor could change the title, and the policy refused both publishing the restricted notice and a member’s attempt to insert.
+
+Content generation wrote 120 items and 66 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.3 is commit e1e9a41.

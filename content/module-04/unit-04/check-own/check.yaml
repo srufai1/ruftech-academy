@@ -1,0 +1,85 @@
+id: m4-p4-own
+title: Assigned teacher roster
+version: 1.0.0
+unit: m4-u4
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: assigned
+  kind: sql
+  title: Assigned teacher can only read the open roster
+  required: true
+  queries:
+  - sql: select id::int from public.students where id between 900001 and 900003 order by id
+    expect_rows:
+    - id: 900001
+  - sql: update public.score_parts set mark=10 where score_id=900001 and part='individual' returning
+      mark::text
+    expect_rows:
+    - mark: '10.00'
+  - sql: insert into public.teacher_classes values ('00000000-0000-0000-0000-000000900005',900002,900001)
+    expect_error: true
+  setup: "insert into public.academic_years(id,name,starts_on,ends_on) values(900001,'ZZ 2090/2091','2090-09-01','2091-07-31'),(900002,'ZZ\
+    \ 2091/2092','2091-09-01','2092-07-31');\ninsert into public.terms(id,academic_year_id,number,starts_on,ends_on)\
+    \ values(900001,900001,1,'2090-09-01','2090-12-15'),(900002,900001,2,'2091-01-05','2091-03-31'),(900003,900001,3,'2091-04-20','2091-07-31'),(900004,900002,1,'2091-09-01','2091-12-10');\n\
+    insert into public.classes(id,name,category) values(900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','jhs3');\ninsert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender)\
+    \ select i,'ZZ/'||i,'ZZ','Test','2015-01-01','female' from generate_series(900001,900003)\
+    \ i;\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)\
+    \ values(900001,900001,900001,900001,'2090-09-01',null);\ninsert into public.membership_terms(membership_id,student_id,term_id)\
+    \ select 900001,900001,i from generate_series(900001,900003)i;\ninsert into public.subjects(id,name)\
+    \ values(900001,'ZZ Mathematics'),(900002,'ZZ Science');\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values(900001,900001,900001,900001);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'individual',15,12,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'class_test',15,13.5,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'group_work',15,14,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'project_work',15,10,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'exam',100,68,false);\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)\n\
+    values (900002,900002,900002,900001,'2090-09-01',null),\n       (900003,900003,900001,900001,'2090-09-01','2090-11-06');\n\
+    update public.students set status='withdrawn' where id=900003;\ndo $assign$ begin if to_regclass('public.teacher_classes')\
+    \ is not null then\ninsert into public.teacher_classes(user_id,class_id,academic_year_id)\n\
+    values ('00000000-0000-0000-0000-000000900005',900001,900001);\nend if; end $assign$;\n\n\
+    set local role authenticated;\nselect set_config('request.jwt.claims', '{\"sub\": \"00000000-0000-0000-0000-000000900005\"\
+    , \"role\": \"authenticated\", \"app_metadata\": {\"role\": \"teacher\"}}', true);"
+- id: unassigned
+  kind: sql
+  title: Unassigned teacher cannot read the same roster
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.students where id=900001
+    expect_rows:
+    - n: 0
+  setup: "insert into public.academic_years(id,name,starts_on,ends_on) values(900001,'ZZ 2090/2091','2090-09-01','2091-07-31'),(900002,'ZZ\
+    \ 2091/2092','2091-09-01','2092-07-31');\ninsert into public.terms(id,academic_year_id,number,starts_on,ends_on)\
+    \ values(900001,900001,1,'2090-09-01','2090-12-15'),(900002,900001,2,'2091-01-05','2091-03-31'),(900003,900001,3,'2091-04-20','2091-07-31'),(900004,900002,1,'2091-09-01','2091-12-10');\n\
+    insert into public.classes(id,name,category) values(900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','jhs3');\ninsert into public.students(id,admission_number,first_name,last_name,date_of_birth,gender)\
+    \ select i,'ZZ/'||i,'ZZ','Test','2015-01-01','female' from generate_series(900001,900003)\
+    \ i;\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)\
+    \ values(900001,900001,900001,900001,'2090-09-01',null);\ninsert into public.membership_terms(membership_id,student_id,term_id)\
+    \ select 900001,900001,i from generate_series(900001,900003)i;\ninsert into public.subjects(id,name)\
+    \ values(900001,'ZZ Mathematics'),(900002,'ZZ Science');\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values(900001,900001,900001,900001);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'individual',15,12,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'class_test',15,13.5,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'group_work',15,14,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'project_work',15,10,false);\ninsert into public.score_parts(score_id,part,max_mark,mark,absent)\
+    \ values(900001,'exam',100,68,false);\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on,ended_on)\n\
+    values (900002,900002,900002,900001,'2090-09-01',null),\n       (900003,900003,900001,900001,'2090-09-01','2090-11-06');\n\
+    update public.students set status='withdrawn' where id=900003;\ndo $assign$ begin if to_regclass('public.teacher_classes')\
+    \ is not null then\ninsert into public.teacher_classes(user_id,class_id,academic_year_id)\n\
+    values ('00000000-0000-0000-0000-000000900005',900001,900001);\nend if; end $assign$;\n\n\
+    set local role authenticated;\nselect set_config('request.jwt.claims', '{\"sub\": \"00000000-0000-0000-0000-000000900006\"\
+    , \"role\": \"authenticated\", \"app_metadata\": {\"role\": \"teacher\"}}', true);"
+- id: plan
+  kind: doc
+  title: Record the index and query plan
+  required: true
+  expect:
+    path: notes/unit-4-4.md
+    min_words: 12

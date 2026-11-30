@@ -663,7 +663,19 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with different keys for different filing drawers; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.postgresql.org/docs/current/tutorial.html) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Identify the caller — [Supabase API keys](https://supabase.com/docs/guides/api/api-keys) (read · 2685 words · about 14 min)
+- Check the table and the row — [Table privileges](https://www.postgresql.org/docs/current/ddl-priv.html) (read · 2147 words · about 11 min)
+- Write a policy for a command — [Define a row policy](https://www.postgresql.org/docs/current/sql-createpolicy.html) (read · 3096 words · about 16 min)
+- Read a signed claim — [Supabase JWT claims](https://supabase.com/docs/guides/auth/jwts) (read · 1628 words · about 9 min)
+- Give role decisions one source — [Function volatility and STABLE](https://www.postgresql.org/docs/current/xfunc-volatility.html) (read · 801 words · about 5 min)
+- Write a clear access matrix — [Database roles](https://www.postgresql.org/docs/current/user-manag.html) (read · 189 words · about 1 min)
+- Test using the caller’s role — [Change the role within a transaction](https://www.postgresql.org/docs/current/sql-set-role.html) (read · 536 words · about 3 min)
+- Test a refusal and a success — [Row security policy examples](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) (read · 2383 words · about 12 min)
+- Choose whose rights a helper uses — [Invoker and definer functions](https://www.postgresql.org/docs/current/sql-createfunction.html) (read · 3748 words · about 19 min)
+- Inspect the security catalogues — [Inspect policies with pg_policies](https://www.postgresql.org/docs/current/view-pg-policies.html) (read · 124 words · about 1 min)
+- Start from closed access — [Secure data with RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) (read · 4680 words · about 24 min)
 
 
 | § | Section | Key ideas |
@@ -747,16 +759,9 @@ unless you say otherwise.
 **Finished state:** one or more migrations with grants, `app_role()` and policies;
 `tests/sql/negative.sql`; `docs/db/access.md`.
 
-### Debugging lab — "The teacher who saw everything"
+### Debugging lab — Two readers lost access
 
-| Item | Design |
-| :--- | :--- |
-| Seeded | Script: tables `ex_marks`, `ex_staff` in `public` with RLS; policies; a function `ex_my_class_marks()` |
-| Symptom | "A user with role 'assessment' can read the staff table, salaries included." Then: "After that was fixed, a brand-new account with no role can still list every mark through the 'my marks' button." |
-| Fault 1 | `create policy staff_read on ex_staff for select to authenticated using (true)`, left from development |
-| Fault 2 | `ex_my_class_marks()` is `security definer`, has no role check, and `execute` was never revoked from `public` |
-| Evidence | Observe as the role: the query and its rows (with `set local role` and claims). Causes: RLS off; a loose policy; a definer function. Tests: `select * from pg_policies where tablename = 'ex_staff'`; `select prosecdef from pg_proc where proname = …`; `\df+`. Fix 1: replace the policy by one that checks `app_role() = 'admin'`. Fix 2: make it `security invoker` (smallest), or add the check and revoke |
-| Fixed state | `assessment` reads 0 staff rows; a user with no role gets 0 rows or an error from the function; `anon` cannot execute it; both tables dropped at the end |
+The seed creates two locked practice tables with fictional staff and marks and an invoker function. Admin should read the staff row. Admin and Assessment should read the mark through the function. Restore only these permitted paths. The check also verifies that Assessment sees zero staff rows, callers without a role see zero marks and anonymous callers cannot execute the function.
 
 ### Own build — the class teacher's boundary
 

@@ -1,0 +1,143 @@
+{
+  "id": "m4-u4-quiz",
+  "title": "Row-level access",
+  "pass_mark": 6,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which claim supplies a GPIS application role?",
+      "options": [
+        "user_metadata",
+        "app_metadata",
+        "A value submitted with the form",
+        "The email address"
+      ],
+      "answer": 1,
+      "why": "GPIS AGENTS.md, security rule 2, uses server-managed metadata.",
+      "wrong": {
+        "0": "Profile metadata is editable by the account.",
+        "2": "The caller controls form values.",
+        "3": "An address identifies an account but grants no role."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "SELECT is granted, RLS is enabled and no policy matches. What does an ordinary SELECT return?",
+      "options": [
+        "All rows",
+        "A syntax error",
+        "The caller’s own rows",
+        "Zero rows"
+      ],
+      "answer": 3,
+      "why": "The table privilege and the row filter are separate.",
+      "wrong": {
+        "0": "RLS still filters the table.",
+        "1": "The SQL itself is valid.",
+        "2": "No policy grants even those rows."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "With INSERT granted and no applicable RLS policy, what happens to a new row?",
+      "options": [
+        "The database refuses the insert",
+        "Zero rows inserted without an error",
+        "The insert succeeds",
+        "It waits for an administrator"
+      ],
+      "answer": 0,
+      "why": "The proposed row cannot pass an insert policy.",
+      "wrong": {
+        "1": "An RLS write violation raises an error.",
+        "2": "A grant does not satisfy a policy.",
+        "3": "RLS evaluates at execution time."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Where do GPIS server-side secrets belong?",
+      "options": [
+        "In a Client Component",
+        "In a tracked example configuration",
+        "In private server settings",
+        "In a public build variable"
+      ],
+      "answer": 2,
+      "why": "GPIS AGENTS.md, security rule 1, keeps the secret key out of application source.",
+      "wrong": {
+        "0": "Client bundles are distributed.",
+        "1": "Tracked files travel with the repository.",
+        "3": "Public variables can appear in browser code."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What does WITH CHECK evaluate for an update?",
+      "options": [
+        "The old row only",
+        "The proposed new row",
+        "The connection name",
+        "The statement’s execution time"
+      ],
+      "answer": 1,
+      "why": "USING controls which existing rows the caller can target.",
+      "wrong": {
+        "0": "The existing-row filter uses USING.",
+        "2": "Connection names do not describe row values.",
+        "3": "RLS checks data rules."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why check roles with SET LOCAL ROLE in an isolated transaction?",
+      "options": [
+        "It gives the test the ordinary caller’s privileges",
+        "It changes the role permanently",
+        "It disables RLS",
+        "It skips the table grant"
+      ],
+      "answer": 0,
+      "why": "The owner can bypass checks an ordinary caller must satisfy.",
+      "wrong": {
+        "1": "The setting ends with the transaction.",
+        "2": "The point is to evaluate RLS.",
+        "3": "The simulated caller still needs a grant."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Which property requires special care with SECURITY DEFINER?",
+      "options": [
+        "It can never return rows",
+        "It is always slower",
+        "The function has no owner",
+        "The function runs with its owner’s privileges"
+      ],
+      "answer": 3,
+      "why": "Inspect grants, inputs, role checks and object resolution.",
+      "wrong": {
+        "0": "It may return data.",
+        "1": "Speed is separate.",
+        "2": "Every database function has an owner."
+      }
+    },
+    {
+      "id": "q8",
+      "prompt": "What should Assessment see if they try to change a pupil’s name?",
+      "options": [
+        "The update succeeds",
+        "The update succeeds and logs a warning",
+        "The database prevents the change",
+        "The page can prevent it even if the database allows it"
+      ],
+      "answer": 2,
+      "why": "Reading the roster does not grant update access.",
+      "wrong": {
+        "0": "That would violate the course matrix.",
+        "1": "Logging would still allow the write.",
+        "3": "The database must enforce the write boundary."
+      }
+    }
+  ]
+}

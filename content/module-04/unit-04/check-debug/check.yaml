@@ -1,0 +1,79 @@
+id: m4-p4-debug
+title: Restore two authorised readers
+version: 1.0.0
+unit: m4-u4
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+lab:
+  root: access-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: staff-admin
+  kind: sql
+  title: An administrator can read the practice staff row
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.ex44_staff where id=900001
+    expect_rows:
+    - n: 1
+  setup: 'set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900001", "role":
+    "authenticated", "app_metadata": {"role": "admin"}}'', true);'
+- id: staff-boundary
+  kind: sql
+  title: Assessment cannot read staff rows
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.ex44_staff where id=900001
+    expect_rows:
+    - n: 0
+  setup: 'set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900002", "role":
+    "authenticated", "app_metadata": {"role": "assessment"}}'', true);'
+- id: marks-assessment
+  kind: sql
+  title: Assessment may read the practice mark through an invoker function
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.ex44_read_marks() where id=900001
+    expect_rows:
+    - n: 1
+  setup: 'set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900002", "role":
+    "authenticated", "app_metadata": {"role": "assessment"}}'', true);'
+- id: marks-boundary
+  kind: sql
+  title: The marks helper respects role and grant boundaries
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.ex44_read_marks() where id=900001
+    expect_rows:
+    - n: 0
+  - sql: select has_function_privilege('anon','public.ex44_read_marks()','execute') as allowed
+    expect_rows:
+    - allowed: false
+  setup: 'set local role authenticated;
+
+    select set_config(''request.jwt.claims'', ''{"sub": "00000000-0000-0000-0000-000000900003", "role":
+    "authenticated", "app_metadata": {}}'', true);'

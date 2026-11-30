@@ -233,4 +233,11 @@ export const glossary = [
       ["view", "View", "A saved query that you can read like a table.", "A named database object whose defining query determines its rows and columns."],
     ],
   },
+  {
+    unit: "Unit 4.4 · Who may see which row",
+    terms: [
+      ["row-level-security", "Row-level security", "A database rule about which rows a person may read or change.", "PostgreSQL RLS applies row policies in addition to table grants."],
+      ["jwt", "JWT", "A compact set of claims the app can verify.", "A JSON Web Token encodes claims and can carry a signature so a receiver can verify its origin and integrity."],
+    ],
+  },
 ] as const;
