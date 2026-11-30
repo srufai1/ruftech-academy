@@ -370,7 +370,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a report passing several desks before release; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Build one local gate — [Pipeline failure status](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html) (read · 496 words · about 3 min)
+- Use frozen dependencies — [Frozen npm installs with npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/#description) (read · 212 words · about 2 min)
+- Prove failure locally — [Build and test Node.js in GitHub Actions](https://docs.github.com/en/actions/how-tos/use-cases-and-examples/building-and-testing/building-and-testing-nodejs) (read · 1810 words · about 10 min)
 
 
 | Section | Key idea and small example |

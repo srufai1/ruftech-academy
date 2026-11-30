@@ -1,0 +1,47 @@
+id: m7-p3
+title: CI pipeline
+version: 1.0.0
+unit: m7-u3
+requires:
+- wsl
+- node
+- git
+- github
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Local gate and hosted workflow
+  required: true
+  expect:
+  - path: scripts/ci.sh
+    type: file
+  - path: .github/workflows/ci.yml
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: workflow
+  kind: tests
+  title: A main push runs checkout, pinned Node, frozen install and local gate
+  required: true
+  files:
+  - tests/workflow.test.mjs
+- id: clean
+  kind: tests
+  title: The local stages finish and report that tests ran
+  required: true
+  files:
+  - tests/clean.test.mjs
+- id: bad
+  kind: tests
+  title: The guard stops at the inert detector marker
+  required: true
+  files:
+  - tests/bad.test.mjs

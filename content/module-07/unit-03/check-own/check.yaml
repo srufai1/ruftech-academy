@@ -1,0 +1,23 @@
+id: m7-p3-own
+title: A type error stops release
+version: 1.0.0
+unit: m7-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the clean and failing revisions
+  required: true
+  expect:
+    path: notes/m7-u3.md
+    min_words: 25
+- id: transcripts
+  kind: tests
+  title: The failing revision stops at typecheck
+  required: true
+  files:
+  - tests/transcripts.test.mjs

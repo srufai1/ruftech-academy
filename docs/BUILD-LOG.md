@@ -341,3 +341,9 @@ Published the private-function review, inherited-grant debugging lab, storage-pa
 The noticeboard example reported a public reader and an editor-only writer. The optional check failed before the simulator started, then passed in Docker. Both loopback clients read the teaching label, and the TLS client reported encryption. The certificate was generated in memory. The learner’s marked practice database was represented by an in-memory fixture.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.1 is commit d7d2087.
+
+## Module 7 · Unit 7.3 · CI pipeline
+
+Published the shared CI gate, masked-status debugging lab and disposable type-error exercise. Opened three readings. The baseline failed the four new gate steps and passed history. The solved fixture used npm ci and passed all five main steps. Its clean run executed a real test. The inert-marker commit stopped at the source guard and named only the path. The type-error transcript stopped before build. Both debugging and own-build checks failed on their starting state and passed on their solved state.
+
+The library example printed “catalogue valid” with exit 0 and “missing title” with exit 1. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.2 is commit cb1f34f. The learner’s hosted GitHub job remains a self-review.

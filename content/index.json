@@ -1900,6 +1900,51 @@
       "title": "Verify synthetic HTTP and TLS",
       "guidance": "half",
       "content_hash": "310e4f78bb8ff4fabfde6b708b5a8e82dee62a36f53d25d3956e73eea3db9dd3"
+    },
+    {
+      "slug": "m7-u3",
+      "kind": "unit",
+      "parent_slug": "m7",
+      "position": 3,
+      "title": "CI pipeline",
+      "guidance": "half",
+      "content_hash": "12c4ad318b1a56214891bda175010ec08fe7a846d6462a5b81986c6c808d636d"
+    },
+    {
+      "slug": "m7-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m7-u3",
+      "position": 1,
+      "title": "CI pipeline",
+      "guidance": "half",
+      "content_hash": "265cc4400b71b3a7ce6ff5654932db688f86a2188ee517f1667e689957f84908"
+    },
+    {
+      "slug": "m7-p3",
+      "kind": "project",
+      "parent_slug": "m7-u3",
+      "position": 2,
+      "title": "CI pipeline",
+      "guidance": "half",
+      "content_hash": "71e5fa86e89185630adf3fbeb66ff88a4fe49093bdcf0c1ae792ca8880bdd0cb"
+    },
+    {
+      "slug": "m7-p3-debug",
+      "kind": "check",
+      "parent_slug": "m7-p3",
+      "position": 1,
+      "title": "Green broken build",
+      "guidance": "half",
+      "content_hash": "92dd1378e5ce22e3c428bff42365eb1e2b254a186b7b462103020a4e708070a1"
+    },
+    {
+      "slug": "m7-p3-own",
+      "kind": "check",
+      "parent_slug": "m7-p3",
+      "position": 2,
+      "title": "A type error stops release",
+      "guidance": "half",
+      "content_hash": "ce03446c3ce6fab21cb9b2548f4daeb344cad76796cb127e289b03201c884626"
     }
   ]
 }

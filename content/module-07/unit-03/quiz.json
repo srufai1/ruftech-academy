@@ -1,0 +1,109 @@
+{
+  "id": "m7-u3-quiz",
+  "title": "CI pipeline",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What can a successful echo do after a failed check?",
+      "options": [
+        "Return both codes",
+        "Mask the failure status",
+        "Automatically retry",
+        "Turn it into a lint error"
+      ],
+      "answer": 1,
+      "why": "An unchecked script may exit with the last command’s status.",
+      "wrong": {
+        "0": "The shell reports one status.",
+        "2": "Echo does not retry.",
+        "3": "The underlying stage is unchanged."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The package lock and manifest differ. What does npm ci do?",
+      "options": [
+        "Rewrites the lock silently",
+        "Skips every install",
+        "Always takes the newest versions",
+        "Stops the install"
+      ],
+      "answer": 3,
+      "why": "The frozen install needs a matching lock.",
+      "wrong": {
+        "0": "That changes its input.",
+        "1": "A valid lock still installs dependencies.",
+        "2": "The lock records versions."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "How can you test the D-170 30-minute lock quickly?",
+      "options": [
+        "Use a fake clock",
+        "Sleep for 30 minutes",
+        "Skip the boundary",
+        "Set a timer in the browser only"
+      ],
+      "answer": 0,
+      "why": "It gives precise inputs at and before the boundary.",
+      "wrong": {
+        "1": "That slows every run.",
+        "2": "The boundary can regress.",
+        "3": "Server state determines the lock."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "CI needs a protected value. Where should it go?",
+      "options": [
+        "Commit the value",
+        "Echo it in build logs",
+        "A protected provider binding",
+        "Put it in a client variable"
+      ],
+      "answer": 2,
+      "why": "The job can read it without committing or printing it.",
+      "wrong": {
+        "0": "History would expose it.",
+        "1": "Logs would expose it.",
+        "3": "Client variables can be public."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "No tests were discovered. What should the gate do?",
+      "options": [
+        "Mark it passed",
+        "Fail and report zero tests",
+        "Count source files",
+        "Count npm scripts"
+      ],
+      "answer": 1,
+      "why": "The suite gave no execution evidence.",
+      "wrong": {
+        "0": "No test actually ran.",
+        "2": "A file count is not a run count.",
+        "3": "Script names show no execution."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why run one script locally and in CI?",
+      "options": [
+        "They run the same gate stages",
+        "It sets branch protection",
+        "It makes every machine identical",
+        "It prevents any source failure"
+      ],
+      "answer": 0,
+      "why": "The shared entry point reduces drift.",
+      "wrong": {
+        "1": "Protection is a separate setting.",
+        "2": "Versions and inputs still matter.",
+        "3": "Failures are part of the gate’s job."
+      }
+    }
+  ]
+}
