@@ -1,0 +1,36 @@
+id: py-p6-own
+title: Plan how to remove the service safely
+version: 1.0.0
+unit: py-u6
+requires:
+- wsl
+- node
+- git
+- python
+pass: all-required
+steps:
+- id: rollback
+  kind: doc
+  title: Record owner, steps, verification and recovery
+  required: true
+  expect:
+    path: services/results/rollback.md
+    headings:
+    - '## Owner'
+    - '## Steps'
+    - '## Verification'
+    - '## Recovery'
+    min_words_per_heading: 20
+- id: comparison
+  kind: doc
+  title: Record the input, result and difference from GPIS
+  required: true
+  expect:
+    path: notes/py-u6.md
+    min_words: 25
+- id: contract
+  kind: tests
+  title: Both routes expose the same ordered public shape
+  required: true
+  files:
+  - tests/rollback.test.mjs

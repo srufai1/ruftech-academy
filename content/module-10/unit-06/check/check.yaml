@@ -1,0 +1,48 @@
+id: py-p6
+title: Was it worth it?
+version: 1.0.0
+unit: py-u6
+requires:
+- wsl
+- node
+- git
+- python
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Comparative decision and paired evidence
+  required: true
+  expect:
+  - path: services/results/decision.md
+    type: file
+  - path: services/results/evidence.csv
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: decision
+  kind: doc
+  title: Explain benefit, cost, failure, decision and reconsideration
+  required: true
+  expect:
+    path: services/results/decision.md
+    headings:
+    - '## Benefit'
+    - '## Cost'
+    - '## Failure'
+    - '## Decision'
+    - '## Reconsider'
+    min_words_per_heading: 20
+- id: evidence
+  kind: tests
+  title: Ten matching warm pairs and distinct matching cold observations
+  required: true
+  files:
+  - tests/evidence.test.mjs

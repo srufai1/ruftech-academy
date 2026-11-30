@@ -1,0 +1,109 @@
+{
+  "id": "py-u6-quiz",
+  "title": "Was it worth it?",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "One timing reads a different dataset. Can you subtract the two values to find service cost?",
+      "options": [
+        "Subtract the numbers directly",
+        "Use the same workload first",
+        "Choose the faster path",
+        "Discard correctness checks"
+      ],
+      "answer": 1,
+      "why": "Different rows can change both correctness and time.",
+      "wrong": {
+        "0": "The work differs.",
+        "2": "The comparison is confounded.",
+        "3": "Outputs need to agree first."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What does P95 describe?",
+      "options": [
+        "The fastest 5 percent only",
+        "The mean",
+        "The shortest duration",
+        "A threshold covering about 95 percent of observations"
+      ],
+      "answer": 3,
+      "why": "Most sampled durations are at or below that threshold.",
+      "wrong": {
+        "0": "That is another part of the distribution.",
+        "1": "An average is a different statistic.",
+        "2": "P95 is not the minimum."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A reprint changes after a service switch. What happened?",
+      "options": [
+        "Parity failed under GPIS D-218",
+        "Prefer the faster path",
+        "Ignore the old issue",
+        "Assign the old record a new identity"
+      ],
+      "answer": 0,
+      "why": "The existing issue must retain its snapshot and identity.",
+      "wrong": {
+        "1": "Performance cannot repair changed history.",
+        "2": "The old issue is still valid evidence.",
+        "3": "The original identity must stay."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The expected mock raw total is 426 and the port says 425. What comes next?",
+      "options": [
+        "Accept the one-point drift",
+        "Rewrite the fixture to 425",
+        "Investigate the calculation before timing",
+        "Report only the runtime"
+      ],
+      "answer": 2,
+      "why": "The course must preserve the selected scores under GPIS D-81.",
+      "wrong": {
+        "0": "The result must be exact.",
+        "1": "That masks the difference.",
+        "3": "Timing does not address the defect."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "How should you report a cold first read?",
+      "options": [
+        "Mix it into the warmed sample",
+        "Separate it from warmed latency",
+        "Discard its cost entirely",
+        "Assume every request restarts the process"
+      ],
+      "answer": 1,
+      "why": "Starting a process changes the measured work.",
+      "wrong": {
+        "0": "The observations represent different states.",
+        "2": "Startup still matters operationally.",
+        "3": "Warmed requests can reuse a running process."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What makes a reversal condition useful?",
+      "options": [
+        "A measured threshold and observation period",
+        "Keep the service forever",
+        "Switch when it feels slow",
+        "Use whichever file is shorter"
+      ],
+      "answer": 0,
+      "why": "Someone can repeat the test and decide when to revisit.",
+      "wrong": {
+        "1": "There is no way to revisit the choice.",
+        "2": "That is hard to verify.",
+        "3": "Source length is unrelated to the outcome."
+      }
+    }
+  ]
+}

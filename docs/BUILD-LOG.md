@@ -1,5 +1,15 @@
 # Build log
 
+## Final report · 30 November 2026
+
+The handoff’s repository work is complete through Python unit P.6. The course now has 58 units across ten modules, including the Python track. Modules 1 and 2 were revised, and the remaining modules and their checks were published in order. The 341 numbered lesson sections each have an everyday explanation, a technical explanation, a worked example and topic-specific reading with a reading time. The generated index has 304 items and 178 checks.
+
+The platform now supports checking print views, separate Docker check badges, unit time ranges and human deployment reviews. The frontend restyle includes folded project hints and a fix for the email confirmation link. The check fixtures and release walkthroughs used disposable local services and synthetic accounts.
+
+The final content index check, `npm run lint`, `npm run typecheck` and `npm run build` passed. The build reported two existing filesystem-tracing warnings. `npm test` finished with 27 passed and 0 failed. The browser runner finished with 13 passed and 0 failed.
+
+The clean WSL walkthrough and hosted practice and sign-in reviews remain open. The owner applies `supabase/migrations/0009_deployment_reviews.sql` and sets up the reviewer role before enabling deployment reviews. The remaining teaching and verification decisions are in [Owner questions](OWNER-QUESTIONS.md). See the [runbook](runbook.md) for deployment steps.
+
 ## T34 · Unit 1.1 · The terminal and the filesystem
 
 Revised eight lesson sections and their matching design notes. Each has an everyday picture, technical explanation, example and reading. Opened all eight sources, checked the linked passages and counted their words. Reading times assume 200 words per minute.
@@ -457,3 +467,11 @@ The optional container matched the local process for an authorised read and a re
 Published the joined result view, browser credential check, timeout exercise and three-state evidence. Opened three readings. The inherited project passed history, lacked the new files and reported the missing services. The solved local Next.js and FastAPI application passed all seven main steps. Chromium read 75.25, an actual blank and a separate 0.00. A signed-out read ended on login. The transport check found no service token or direct Python call in the browser.
 
 With Next.js left running, the real Python process stopped and restarted. Chromium showed 75.25, then Results unavailable and Retry, then 75.25 again. The injected slow call ended in 2021 ms. Both own-build and both debugging steps failed initially and passed afterward. The kiosk example showed stock, unavailability and stock again. Content generation, lint, typecheck and build succeeded. All 27 offline suites and four lesson, project and checker browser suites passed. Unit P.4 is commit 0508138.
+
+## Python track · Unit P.6 · Was it worth it?
+
+Published the service decision, rollback proof, paired benchmark and mixed-sample debugging lab. Opened three readings. The baseline passed history and failed the three new main steps. The completed work passed all four main steps. The own-build and debugging checks also failed before the changes and passed afterward.
+
+Two protected Next.js paths returned the same complete ordered response across ten paired warm runs on a disposable PostgreSQL fixture. The median was 11.83 ms for the direct path and 12.84 ms through FastAPI. Cold reads were recorded separately. The rollback comparison checked decimal strings, blanks, assessed zero and ordering. The guided example matched 50 thumbnails.
+
+Content generation, lint, typecheck and build succeeded. The content index was current. All 27 offline suites and all 13 browser suites passed. Unit P.5 is commit 256c58a.

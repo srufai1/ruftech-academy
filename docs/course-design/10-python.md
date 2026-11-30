@@ -842,7 +842,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with comparing the cost of keeping two desks open; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://docs.python.org/3/tutorial/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Compare like with like — [Measure elapsed work with performance.now](https://nodejs.org/api/perf_hooks.html#performancenow) (read · 44 words · about 1 min)
+- Quantify operational cost — [Compute a median from observations](https://docs.python.org/3.11/library/statistics.html#statistics.median) (read · 138 words · about 1 min)
+- Make a reversible decision — [Record the trade-off and its consequences](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |

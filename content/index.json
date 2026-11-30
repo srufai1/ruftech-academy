@@ -2773,6 +2773,51 @@
       "title": "Record a slow read and recovery",
       "guidance": "independent",
       "content_hash": "17d7a64d9cf2be6c515fbf7c965bdc048c7a24277bb12a778a0b32a17a6669a0"
+    },
+    {
+      "slug": "py-u6",
+      "kind": "unit",
+      "parent_slug": "py",
+      "position": 6,
+      "title": "Was it worth it?",
+      "guidance": "independent",
+      "content_hash": "4c1c378e5354151e94026e10ca167a4e9c0da5cc1439fed64b21af1b4bdc4ac1"
+    },
+    {
+      "slug": "py-u6-quiz",
+      "kind": "quiz",
+      "parent_slug": "py-u6",
+      "position": 1,
+      "title": "Was it worth it?",
+      "guidance": "independent",
+      "content_hash": "452a77677e0a3b5802103a0bd3fb68a54489c15521d6fb4b5157b25266a877bf"
+    },
+    {
+      "slug": "py-p6",
+      "kind": "project",
+      "parent_slug": "py-u6",
+      "position": 2,
+      "title": "Was it worth it?",
+      "guidance": "independent",
+      "content_hash": "63224785426a9dc5da2af81657a616e73dd008678e86171aab77aa8c43965afd"
+    },
+    {
+      "slug": "py-p6-debug",
+      "kind": "check",
+      "parent_slug": "py-p6",
+      "position": 1,
+      "title": "The convincing shortcut",
+      "guidance": "independent",
+      "content_hash": "1dd9adf718f3047f426d73a3cf24454a51a1c0e57a954cddc67b8b21e74ab371"
+    },
+    {
+      "slug": "py-p6-own",
+      "kind": "check",
+      "parent_slug": "py-p6",
+      "position": 2,
+      "title": "Plan how to remove the service safely",
+      "guidance": "independent",
+      "content_hash": "c4bda40e2bd12287b30272a0051842733485d44c77951b62b8677a537438f9bb"
     }
   ]
 }
