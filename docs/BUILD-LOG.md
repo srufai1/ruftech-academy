@@ -409,3 +409,9 @@ Content generation, lint, typecheck and build succeeded. All 27 offline suites a
 Published the specification and acceptance contracts, wrong-sitting debugging lab and refusal and empty-state exercise. Opened three readings. The baseline passed history and failed the new steps. The solved specification passed all four steps while its unbuilt feature assertions were still red. A skipped test failed the contracts check. Both own-build and both debugging steps failed first and passed after the fixes.
 
 The returns example issued a receipt for the known copy, left the loan open for the unknown copy and failed the stated assertion for the unbuilt action. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 9.1 is commit c4e7156.
+
+## Module 9 · Unit 9.3 · Implementation plan
+
+Published the risk-first plan, circular-dependency debugging lab and delay exercise. Opened three readings. The baseline passed history and failed four steps. The completed plan passed all five steps. An uncommitted plan failed, and a plan first committed with the implementation failed. The delayed fixture lengthened the critical path from nine to eleven hours. Both own-build and both debugging steps failed before the repair and passed afterwards.
+
+The archive example committed a nine-hour plan and verified it was an ancestor of the query proof. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 9.2 is commit a029d49.

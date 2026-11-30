@@ -357,7 +357,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with putting school jobs in dependency order; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Break a slice into reversible tasks — [Break work into a small user outcome](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) (read · 662 words · about 4 min)
+- Estimate with dependencies — [Record task dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies) (read · 493 words · about 3 min)
+- Prove order with history — [Verify a Git ancestor](https://git-scm.com/docs/git-merge-base) (read · 1242 words · about 7 min)
 
 
 | Section | Key idea and small example |

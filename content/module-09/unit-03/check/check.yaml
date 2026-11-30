@@ -1,0 +1,53 @@
+id: m9-p3
+title: Implementation plan
+version: 1.0.0
+unit: m9-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Plan and dependency graph
+  required: true
+  expect:
+  - path: docs/capstone/plan.md
+    type: file
+  - path: docs/capstone/tasks.csv
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: plan
+  kind: doc
+  title: Describe the risk, task order, estimates, proof and revision
+  required: true
+  expect:
+    path: docs/capstone/plan.md
+    headings:
+    - '## Risk trial'
+    - '## Order'
+    - '## Estimates'
+    - '## Proof'
+    - '## Revision'
+    min_words_per_heading: 25
+- id: graph
+  kind: tests
+  title: All tasks have valid, acyclic dependencies and observable proofs
+  required: true
+  files:
+  - tests/graph.test.mjs
+- id: ancestry
+  kind: tests
+  title: The complete plan is committed before new capstone implementation
+  required: true
+  files:
+  - tests/ancestry.test.mjs

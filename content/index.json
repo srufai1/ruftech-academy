@@ -2404,6 +2404,51 @@
       "title": "Design refusal and empty states",
       "guidance": "independent",
       "content_hash": "a54cc7743b7245d09769db88df3650e2e308f7645a3a84b995f4ece29fd4e980"
+    },
+    {
+      "slug": "m9-u3",
+      "kind": "unit",
+      "parent_slug": "m9",
+      "position": 3,
+      "title": "Implementation plan",
+      "guidance": "independent",
+      "content_hash": "3cbe20d7680ffac02368d907e8d8d137b8f746423b79990401cb45e250118ee4"
+    },
+    {
+      "slug": "m9-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m9-u3",
+      "position": 1,
+      "title": "Implementation plan",
+      "guidance": "independent",
+      "content_hash": "cf71fa7a7924402c585806a5b968930f6ae65347734b8f94512f2c7777d97c86"
+    },
+    {
+      "slug": "m9-p3",
+      "kind": "project",
+      "parent_slug": "m9-u3",
+      "position": 2,
+      "title": "Implementation plan",
+      "guidance": "independent",
+      "content_hash": "e895d219c9e385cb43cbc3e860ea4f020ad7a3b46a54e7e6576ac37b4720a3f1"
+    },
+    {
+      "slug": "m9-p3-debug",
+      "kind": "check",
+      "parent_slug": "m9-p3",
+      "position": 1,
+      "title": "The convenient estimate",
+      "guidance": "independent",
+      "content_hash": "904b1539b6bdde4e4a3159efe70f82b1fa65b0a446735975e7e051269f23aa5f"
+    },
+    {
+      "slug": "m9-p3-own",
+      "kind": "check",
+      "parent_slug": "m9-p3",
+      "position": 2,
+      "title": "Replan after a delay",
+      "guidance": "independent",
+      "content_hash": "db1f0a3811bce69e315a7ce7a640d3093d242c9d5e4b363eaef54abfce840e8c"
     }
   ]
 }

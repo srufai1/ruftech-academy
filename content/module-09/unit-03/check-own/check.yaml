@@ -1,0 +1,23 @@
+id: m9-p3-own
+title: Replan after a delay
+version: 1.0.0
+unit: m9-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the delay and smaller offer
+  required: true
+  expect:
+    path: notes/m9-u3.md
+    min_words: 25
+- id: delay
+  kind: tests
+  title: Recompute the longest duration from the dependencies
+  required: true
+  files:
+  - tests/delay.test.mjs

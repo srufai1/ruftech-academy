@@ -1,0 +1,109 @@
+{
+  "id": "m9-u3-quiz",
+  "title": "Implementation plan",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which evidence proves the plan came first?",
+      "options": [
+        "An earlier filename",
+        "A complete plan commit is a strict ancestor of the implementation",
+        "An earlier timestamp alone",
+        "A longer plan"
+      ],
+      "answer": 1,
+      "why": "Parent relationships show which plan existed when code began.",
+      "wrong": {
+        "0": "A name gives no history.",
+        "2": "The wall clock can be changed.",
+        "3": "Length gives no order."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Task A requires B and B requires A. What order works?",
+      "options": [
+        "Start both in parallel",
+        "Ignore one dependency",
+        "Put the longer first",
+        "No valid order"
+      ],
+      "answer": 3,
+      "why": "Both wait for a result from the other.",
+      "wrong": {
+        "0": "Both need a predecessor.",
+        "1": "That changes the plan.",
+        "2": "Length cannot break the cycle."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What do work estimates of 2, 3 and 4 hours add to?",
+      "options": [
+        "9 work hours",
+        "Always 4 hours",
+        "24 hours",
+        "3 hours"
+      ],
+      "answer": 0,
+      "why": "The total counts effort before considering a schedule.",
+      "wrong": {
+        "1": "This assumes all work is parallel.",
+        "2": "This is not supported by the estimates.",
+        "3": "It counts items, not hours."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What is a good first risk trial for reprint under GPIS D-218?",
+      "options": [
+        "Polish the button",
+        "Read current marks for both issues",
+        "Prove the earlier snapshot stays fixed after correction",
+        "Hide the original record"
+      ],
+      "answer": 2,
+      "why": "It checks the core frozen-record guarantee.",
+      "wrong": {
+        "0": "The guarantee is untested.",
+        "1": "That can change the earlier reprint.",
+        "3": "Then a reviewer cannot compare it."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What is a vertical slice?",
+      "options": [
+        "All tables first",
+        "One small outcome through UI, action and storage",
+        "All styling first",
+        "All estimates first"
+      ],
+      "answer": 1,
+      "why": "A user can exercise one complete path.",
+      "wrong": {
+        "0": "That is one layer.",
+        "2": "There is no working flow.",
+        "3": "An estimate is not an outcome."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What should a complete risk trial record?",
+      "options": [
+        "Observed result and decision",
+        "A pass based on an estimate",
+        "Only the success cases",
+        "Just the file path"
+      ],
+      "answer": 0,
+      "why": "Evidence helps decide what to build next.",
+      "wrong": {
+        "1": "The trial must be observed.",
+        "2": "A failure informs the decision.",
+        "3": "The path does not explain the outcome."
+      }
+    }
+  ]
+}
