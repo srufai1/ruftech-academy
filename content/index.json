@@ -1666,6 +1666,51 @@
       "title": "Fourth read with a freshness budget",
       "guidance": "half",
       "content_hash": "dbf062602f4570fdcdc366ceab6e880701bf24fd3bbb357b6b2fd933cc8bb953"
+    },
+    {
+      "slug": "m6-u4",
+      "kind": "unit",
+      "parent_slug": "m6",
+      "position": 4,
+      "title": "Queues and slow work",
+      "guidance": "half",
+      "content_hash": "0e89b037e6efd8b63819db974bcc848e11d336404db0f80ce57862d3748e09c9"
+    },
+    {
+      "slug": "m6-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m6-u4",
+      "position": 1,
+      "title": "Background jobs and retries",
+      "guidance": "half",
+      "content_hash": "29ee732eae0cf43d318850a860136d83a7f1757a30dcc59f414ec13a660875c9"
+    },
+    {
+      "slug": "m6-p4",
+      "kind": "project",
+      "parent_slug": "m6-u4",
+      "position": 2,
+      "title": "Design background work",
+      "guidance": "half",
+      "content_hash": "62160ffd456ace6cacd376c117d9614662cf76aca4f493fc6129f08b4dfb4295"
+    },
+    {
+      "slug": "m6-p4-debug",
+      "kind": "check",
+      "parent_slug": "m6-p4",
+      "position": 1,
+      "title": "The second text message",
+      "guidance": "half",
+      "content_hash": "afc52897c873807a6c69ad4ef7c7f09810e19c7919170fe8f184f274b67cf8e1"
+    },
+    {
+      "slug": "m6-p4-own",
+      "kind": "check",
+      "parent_slug": "m6-p4",
+      "position": 2,
+      "title": "Failed PDF queue example",
+      "guidance": "half",
+      "content_hash": "3563cdd64d6260a1064508896fb3de04e19a28845fc8ce7f1cc86ab4a673fb5a"
     }
   ]
 }

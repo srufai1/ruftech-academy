@@ -1,0 +1,47 @@
+id: m6-p4
+title: Design background work
+version: 1.0.0
+unit: m6-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Queue design and trace table
+  required: true
+  expect:
+  - path: docs/design/jobs.md
+    type: file
+  - path: docs/design/job-traces.csv
+    type: file
+- id: history
+  kind: git
+  title: Git history contains no private settings
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: design
+  kind: doc
+  title: Five sections explain queue outcomes
+  required: true
+  expect:
+    path: docs/design/jobs.md
+    headings:
+    - '## PDF'
+    - '## SMS'
+    - '## Retry'
+    - '## Duplicate'
+    - '## User states'
+    min_words_per_heading: 25
+- id: traces
+  kind: tests
+  title: All four traces keep their logical job keys
+  required: true
+  files:
+  - tests/traces.test.mjs

@@ -1,0 +1,23 @@
+id: m6-p4-own
+title: Failed PDF queue example
+version: 1.0.0
+unit: m6-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: outcomes
+  kind: tests
+  title: Retryable and terminal jobs remain distinct
+  required: true
+  files:
+  - tests/outcomes.test.mjs
+- id: comparison
+  kind: doc
+  title: Explain the example and who may retry
+  required: true
+  expect:
+    path: notes/m6-u4.md
+    min_words: 12

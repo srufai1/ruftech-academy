@@ -309,3 +309,9 @@ Published the read-measurement case, period-key debugging lab and freshness vari
 In local PostgreSQL, the 20,000-row case returned the same 134 IDs after the access path changed. The 10,000-book example returned Book 431 in both runs. Its plan changed from a sequential scan at 0.472 ms to an index scan at 0.025 ms in that run.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.2 is commit 107cacb.
+
+## Module 6 · Unit 6.4 · Queues and slow work
+
+Published the PDF and SMS queue design, duplicate-message debugging lab and failed-job variation. Opened three readings. The inherited project failed the queue checks. The solved worksheet passed all four main checks and both own-build checks. The seeded retry wrote a second receipt and failed both debugging steps. Reconciliation under the original key preserved one receipt and both passed.
+
+The simulated printer example retained one job and one receipt. With no way to read that receipt, its outcome stayed unknown. Content generation, lint, typecheck, build, all 27 offline suites and both lesson and project browser suites passed. Unit 6.3 is commit 86a3e12.

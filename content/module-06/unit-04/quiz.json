@@ -1,0 +1,109 @@
+{
+  "id": "m6-u4-quiz",
+  "title": "Background jobs and retries",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A worker missed the provider’s acknowledgement. What can the outcome be?",
+      "options": [
+        "Definitely failed",
+        "Unknown",
+        "Definitely successful",
+        "Always safe to retry immediately"
+      ],
+      "answer": 1,
+      "why": "The provider could already have accepted the work.",
+      "wrong": {
+        "0": "The provider may have acted.",
+        "2": "The worker has not verified acceptance.",
+        "3": "Immediate retries may duplicate delivery."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What can happen when a retry uses a new provider key?",
+      "options": [
+        "The provider always knows the keys are equal",
+        "No change is possible",
+        "The existing receipt is deleted",
+        "The same logical notice may be delivered twice"
+      ],
+      "answer": 3,
+      "why": "The second key can look like new work.",
+      "wrong": {
+        "0": "Different strings are distinct keys.",
+        "1": "A provider can accept both requests.",
+        "2": "A new attempt does not remove history."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What should an old PDF job render under D-218?",
+      "options": [
+        "The selected issued snapshot",
+        "The latest draft",
+        "The corrected live data in the old issue",
+        "Every version concatenated"
+      ],
+      "answer": 0,
+      "why": "Reprint preserves that issue.",
+      "wrong": {
+        "1": "The draft is not an issued record.",
+        "2": "The old snapshot stays intact.",
+        "3": "The job selected one issue."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "A worker crashes before working on the job. How can the queue recover?",
+      "options": [
+        "Mark it sent without a receipt",
+        "Forget the job",
+        "Another worker can reclaim it after the lease expires",
+        "Use a fresh logical key for the same job"
+      ],
+      "answer": 2,
+      "why": "The durable job remains visible.",
+      "wrong": {
+        "0": "There was no output evidence.",
+        "1": "Durable queue state survives.",
+        "3": "A new key risks duplicates."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "A case allows three attempts and all fail. What should the user see?",
+      "options": [
+        "A success message",
+        "A terminal failure with useful recorded evidence",
+        "An infinite retry loop",
+        "An empty history"
+      ],
+      "answer": 1,
+      "why": "The case exhausted its bounded retries.",
+      "wrong": {
+        "0": "There is no success to report.",
+        "2": "The limit bounds retries.",
+        "3": "The last attempt helps explain the outcome."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What belongs in the original request before it returns?",
+      "options": [
+        "Validate, authorise and durably enqueue",
+        "Send all messages before returning",
+        "Trust the submitted school label",
+        "Wait until any PDF is printed"
+      ],
+      "answer": 0,
+      "why": "The worker performs the slow part.",
+      "wrong": {
+        "1": "That puts slow work on the request.",
+        "2": "The caller can choose form data.",
+        "3": "The request can return a durable job ID."
+      }
+    }
+  ]
+}

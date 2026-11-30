@@ -510,7 +510,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with jobs waiting their turn at one printer; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/sre-book/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Separate the request from the worker — [Queue-based load levelling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) (read · 1862 words · about 10 min)
+- Give retries one logical identity — [Deduplicate a queue message](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagededuplicationid-property.html) (read · 256 words · about 2 min)
+- Record a useful recovery state — [Retry and record transient failures](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry) (read · 1834 words · about 10 min)
 
 
 | Section | Key idea and small example |

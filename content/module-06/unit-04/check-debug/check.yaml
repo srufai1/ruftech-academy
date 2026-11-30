@@ -1,0 +1,31 @@
+id: m6-p4-debug
+title: The second text message
+version: 1.0.0
+unit: m6-u4
+requires:
+- wsl
+- node
+lab:
+  root: duplicate-notice
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: receipt
+  kind: tests
+  title: One logical delivery has one receipt
+  required: true
+  files:
+  - tests/receipt.test.mjs
