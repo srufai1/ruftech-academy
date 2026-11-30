@@ -1,0 +1,89 @@
+id: py-p5
+title: Join the two
+version: 1.0.0
+unit: py-u5
+requires:
+- wsl
+- node
+- git
+- python
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Server adapter, integration tests and outage evidence
+  required: true
+  expect:
+  - path: src/lib/results-service.ts
+    type: file
+  - path: services/results/tests/test_integration.py
+    type: file
+  - path: docs/ops/results-service.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: join
+  kind: page
+  title: Signed-in class results distinguish a decimal, blank and zero
+  required: true
+  url: http://localhost:3000/capstone/class/910001/results?term=910001
+  session: admin
+  sign_in_path: /login
+  expect: &id001
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Class results
+  - expect_text: '75.25'
+  - expect_count:
+      testid: total-910002
+      count: 1
+  - goto: /capstone/class/910004/results?term=910001
+  - expect_text: '0.00'
+- id: transport
+  kind: tests
+  title: The service credential and connection stay on the Next server
+  required: true
+  files:
+  - tests/transport.test.mjs
+- id: failure
+  kind: tests
+  title: The adapter distinguishes empty, unavailable and recovered reads
+  required: true
+  files:
+  - tests/failure.test.mjs
+- id: states
+  kind: doc
+  title: Explain the running, stopped and restarted evidence
+  required: true
+  expect:
+    path: docs/ops/results-service.md
+    headings:
+    - '## Running'
+    - '## Stopped'
+    - '## Restarted'
+    - '## Deployment'
+    min_words_per_heading: 20
+- id: entry
+  kind: page
+  title: Sign-in works and unauthenticated result reads redirect
+  required: true
+  url: http://localhost:3000/login
+  expect: *id001
+  actions:
+  - expect_text: School username
+  - expect_text: Sign in
+  - goto: /capstone/class/910001/results?term=910001
+  - expect_url:
+      path: /login

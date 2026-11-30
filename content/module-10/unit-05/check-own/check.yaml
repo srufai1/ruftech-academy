@@ -1,0 +1,24 @@
+id: py-p5-own
+title: Record a slow read and recovery
+version: 1.0.0
+unit: py-u5
+requires:
+- wsl
+- node
+- git
+- python
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Describe the measurement and difference from GPIS
+  required: true
+  expect:
+    path: notes/py-u5.md
+    min_words: 25
+- id: recovery
+  kind: tests
+  title: One bounded failure is followed by the expected read
+  required: true
+  files:
+  - tests/recovery.test.mjs

@@ -2728,6 +2728,51 @@
       "title": "Compare the optional container with WSL",
       "guidance": "independent",
       "content_hash": "13269bdecba50e5c6b73d29a183722379010467303a547ed69bbd084bb6b1144"
+    },
+    {
+      "slug": "py-u5",
+      "kind": "unit",
+      "parent_slug": "py",
+      "position": 5,
+      "title": "Join the two",
+      "guidance": "independent",
+      "content_hash": "fa9cadd96facb01931869c20f504dd5c85a912d6df5e5e9842838d6c05a178af"
+    },
+    {
+      "slug": "py-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "py-u5",
+      "position": 1,
+      "title": "Join the two",
+      "guidance": "independent",
+      "content_hash": "e314244356bd015053ead2668ba30d7ab35665f32d18fc33ac2c7cbb99ae5121"
+    },
+    {
+      "slug": "py-p5",
+      "kind": "project",
+      "parent_slug": "py-u5",
+      "position": 2,
+      "title": "Join the two",
+      "guidance": "independent",
+      "content_hash": "08f2c8b4a774e0ffda98c08e24ca7c36c51dba0bad20725ecbbd35889373ac34"
+    },
+    {
+      "slug": "py-p5-debug",
+      "kind": "check",
+      "parent_slug": "py-p5",
+      "position": 1,
+      "title": "False empty success",
+      "guidance": "independent",
+      "content_hash": "3722f71c8513da728c0443f959377fa8a2041def88214d704e2e96681d268afe"
+    },
+    {
+      "slug": "py-p5-own",
+      "kind": "check",
+      "parent_slug": "py-p5",
+      "position": 2,
+      "title": "Record a slow read and recovery",
+      "guidance": "independent",
+      "content_hash": "17d7a64d9cf2be6c515fbf7c965bdc048c7a24277bb12a778a0b32a17a6669a0"
     }
   ]
 }

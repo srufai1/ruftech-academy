@@ -6,7 +6,7 @@
 | P.2 | Log report again | py-p2 | Seeded lab | half | 780–1140 | 4 |
 | P.3 | API consumer | py-p3 | Seeded lab | half | 840–1260 | 4 |
 | P.4 | FastAPI service [Docker optional] | py-p4 | Repo | independent | 900–1380 | 6 |
-| P.5 | Join the two | py-p5 | Repo | independent | 840–1260 | 6 |
+| P.5 | Join the two | py-p5 | Repo | independent | 840–1260 | 7 |
 | P.6 | Was it worth it? | py-p6 | Repo | independent | 780–1200 | 4 |
 
 ## Module rules (decided here)
@@ -689,7 +689,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with two desks passing one request between them; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://docs.python.org/3/tutorial/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Authorise before calling — [Prevent secrets from entering a client module](https://nextjs.org/docs/app/getting-started/server-and-client-components#preventing-environment-poisoning) (read · 350 words · about 2 min)
+- Render three states — [Cancel a fetch with AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) (read · 1518 words · about 8 min)
+- Rehearse the outage — [Test service recovery deliberately](https://sre.google/sre-book/testing-reliability/#testing-disaster) (read · 398 words · about 2 min)
 
 
 | Section | Key idea and small example |
@@ -739,7 +743,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | :--- | :--- | :--- |
 | 1 | `src/lib/results-service.ts`, `services/results/tests/test_integration.py`, `docs/ops/results-service.md` | `deliverables` |
 | 2 | At least one commit, no_secrets true. Include the guide’s database-URL pattern. | `history` |
-| 3 | Use page actions at /capstone/class/910001/results?term=910001 using a lab staff session. With FastAPI running, show Class results, 75.25 and a blank cell for 910002; zero must remain visibly zero when supplied. Signed-out request redirects to login. Check the client/service boundary separately in the transport test. | `join` |
+| 3 | Use page actions at /capstone/class/910001/results?term=910001 using a lab staff session. With FastAPI running, show Class results, 75.25 and a blank cell for 910002; verify an assessed 0.00 in the separate synthetic class 910004 for term 910001. Signed-out request redirects to login. Check the client/service boundary separately in the transport test. | `join` |
 | 4 | Use injected server fetch in results-service.ts, public readClassResults(classId,termId,fetcher). HTTP 503, ECONNREFUSED and a fetch exceeding 2s map to unavailable; valid 200 with [] maps to empty; successful retry maps to ready. Course harness checks the abort signal at deadline. | `failure` |
 | 5 | docs/ops/results-service.md: Running, Stopped, Restarted, Deployment. Learner visits same signed-in route in each state. Record status and visible text; stopped shows Results unavailable and Retry, restart restores 75.25. Hosted verification if deployed is self-reviewed [Q3]. | `states` |
 | 6 | http://localhost:3000/login: status 200, School username and Sign in, no sideways scroll, 44px targets. Protected results are exercised by join with a session. | `entry` |
@@ -793,7 +797,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | :--- | :--- | :--- | :--- |
 | deliverables | files | yes | `src/lib/results-service.ts`, `services/results/tests/test_integration.py`, `docs/ops/results-service.md` |
 | history | git | yes | At least one commit, no_secrets true. Include the guide’s database-URL pattern. |
-| join | page | yes | Use page actions at /capstone/class/910001/results?term=910001 using a lab staff session. With FastAPI running, show Class results, 75.25 and a blank cell for 910002; zero must remain visibly zero when supplied. Signed-out request redirects to login. Check the client/service boundary separately in the transport test. |
+| join | page | yes | Use page actions at /capstone/class/910001/results?term=910001 using a lab staff session. With FastAPI running, show Class results, 75.25 and a blank cell for 910002; verify an assessed 0.00 in the separate synthetic class 910004 for term 910001. Signed-out request redirects to login. Check the client/service boundary separately in the transport test. |
 | transport | tests | yes | In the local service fixture use a synthetic per-run marker for the server credential. Inspect browser requests and client responses during the joined read and fail if any carries the marker. Report only pass or fail. |
 | failure | tests | yes | `tests/failure.test.mjs` via files. Use injected server fetch in results-service.ts, public readClassResults(classId,termId,fetcher). HTTP 503, ECONNREFUSED and a fetch exceeding 2s map to unavailable; valid 200 with [] maps to empty; successful retry maps to ready. Course harness checks the abort signal at deadline. |
 | states | doc | yes | docs/ops/results-service.md: Running, Stopped, Restarted, Deployment. Learner visits same signed-in route in each state. Record status and visible text; stopped shows Results unavailable and Retry, restart restores 75.25. Hosted verification if deployed is self-reviewed [Q3]. |

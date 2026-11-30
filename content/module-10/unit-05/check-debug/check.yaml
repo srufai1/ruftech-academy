@@ -1,0 +1,31 @@
+id: py-p5-debug
+title: False empty success
+version: 1.0.0
+unit: py-u5
+requires:
+- wsl
+- node
+lab:
+  root: false-empty-success
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: states
+  kind: tests
+  title: A failure stays distinct from a known empty class
+  required: true
+  files:
+  - tests/states.test.mjs
