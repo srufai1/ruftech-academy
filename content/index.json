@@ -1053,7 +1053,7 @@
       "position": 2,
       "title": "Membership over time",
       "guidance": "half",
-      "content_hash": "bfa03d206edfed0af648316895435bfe178b2b805b089a9c4af925168cfacd21"
+      "content_hash": "f6efcab2d91c35e3ec966c7a6565202b03e6e507fa9f47927776f604ec6c462d"
     },
     {
       "slug": "m4-p2-debug",
@@ -1071,7 +1071,7 @@
       "position": 2,
       "title": "Reinstatement and graduation",
       "guidance": "half",
-      "content_hash": "32b036bd09f4e237fe2d69bbbeb325496790c557e3f5ae255a6788a6c143076c"
+      "content_hash": "156c945bc987cfcca263f8124f62c88115d4cfc9b5ea65e83db7d3eb8dfe5a47"
     },
     {
       "slug": "m4-u3",
@@ -1098,7 +1098,7 @@
       "position": 2,
       "title": "Scores and their totals",
       "guidance": "half",
-      "content_hash": "9c54c8c52dca667a858e21e45387b15b3e972b04fefecebfda6178ce3d9f2168"
+      "content_hash": "0f5d0d6c25dbad2c009abdf09a58237105402db6b0044c271e07cb107f90c230"
     },
     {
       "slug": "m4-p3-debug",
@@ -1306,6 +1306,51 @@
       "title": "Show the time left on a lock",
       "guidance": "half",
       "content_hash": "c834d41de973c7ad979807d6afaa466663af3d709c990dcd9c0b4f130ca42e55"
+    },
+    {
+      "slug": "m5-u2",
+      "kind": "unit",
+      "parent_slug": "m5",
+      "position": 2,
+      "title": "Admit a student",
+      "guidance": "half",
+      "content_hash": "f55da307914e08e09e2e461c583d2ce8f401631e738e639ae77c7d753e68d857"
+    },
+    {
+      "slug": "m5-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "m5-u2",
+      "position": 1,
+      "title": "Admission and clearance",
+      "guidance": "half",
+      "content_hash": "b647e65f92a874117a1436ae759d12cf9f05747bde1fc23e2b315bb3a706e96e"
+    },
+    {
+      "slug": "m5-p2",
+      "kind": "project",
+      "parent_slug": "m5-u2",
+      "position": 2,
+      "title": "Admit a student",
+      "guidance": "half",
+      "content_hash": "e1653e34c4f262b1cad0708dadf53127395dc2ed1d93bedbb29adedd44a3f2cb"
+    },
+    {
+      "slug": "m5-p2-debug",
+      "kind": "check",
+      "parent_slug": "m5-p2",
+      "position": 1,
+      "title": "A half-admitted record",
+      "guidance": "half",
+      "content_hash": "95773e777f186521ae6a97a3680e68e3b946512fd6064b8905d95dd8fa2f928d"
+    },
+    {
+      "slug": "m5-p2-own",
+      "kind": "check",
+      "parent_slug": "m5-p2",
+      "position": 2,
+      "title": "Admission receipt after clearance",
+      "guidance": "half",
+      "content_hash": "383d3b5fda9c95d8b2c6deace58203a77b678faee2440579a1dcd9d898d40b42"
     }
   ]
 }

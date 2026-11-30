@@ -1,0 +1,109 @@
+{
+  "id": "m5-u2-quiz",
+  "title": "Admission and clearance",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "House A and House B have two active students each. Under D-70, which wins the tie?",
+      "options": [
+        "House B",
+        "House A",
+        "A random house",
+        "The one in the admitted pupil’s class"
+      ],
+      "answer": 1,
+      "why": "The allocator orders equal counts alphabetically.",
+      "wrong": {
+        "0": "A is first by name.",
+        "2": "The rule is deterministic.",
+        "3": "The class does not choose a House."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Two admissions request a number simultaneously. Where should the number be allocated?",
+      "options": [
+        "In the browser’s count",
+        "From the academic year alone",
+        "From the surname’s initial",
+        "In a transaction backed by a database constraint"
+      ],
+      "answer": 3,
+      "why": "The database can co-ordinate the writers and protect uniqueness.",
+      "wrong": {
+        "0": "A browser’s count can become stale.",
+        "1": "Many pupils share an academic year.",
+        "2": "Many names share an initial."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "During clearance, the membership insert fails. What should happen under D-273?",
+      "options": [
+        "Roll back activation and the House assignment",
+        "Keep the active status",
+        "Report that clearance succeeded",
+        "Delete the earlier admission history"
+      ],
+      "answer": 0,
+      "why": "The pupil waits until the required changes can complete together.",
+      "wrong": {
+        "1": "It would leave a half-completed activation.",
+        "2": "That would hide the failed write.",
+        "3": "The earlier waiting history remains meaningful."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "How does the class change under D-19?",
+      "options": [
+        "Overwrite a class on the student row",
+        "Rewrite the earlier admission number",
+        "Create a new dated membership",
+        "Move the old score to the new class"
+      ],
+      "answer": 2,
+      "why": "History keeps the earlier periods.",
+      "wrong": {
+        "0": "That loses the old period.",
+        "1": "A transfer is a different event.",
+        "3": "D-21 preserves the scoring membership."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What is the third screen under D-262?",
+      "options": [
+        "Student",
+        "Family",
+        "Class",
+        "Photo and check"
+      ],
+      "answer": 1,
+      "why": "The sequence is Student, Class, Family, Photo and check.",
+      "wrong": {
+        "0": "Student is first.",
+        "2": "Class is second.",
+        "3": "Photo and check is last."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "How does D-262 mark an optional field?",
+      "options": [
+        "With “(optional)” in the visible label",
+        "With an asterisk",
+        "With no label",
+        "With a required indicator"
+      ],
+      "answer": 0,
+      "why": "The text explains that the field can be left blank.",
+      "wrong": {
+        "1": "The current design drops asterisks.",
+        "2": "A visible label names the field.",
+        "3": "Required would give the opposite instruction."
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 id: m4-p2
 title: Membership over time
-version: 1.0.0
+version: 1.0.1
 unit: m4-u2
 requires:
 - wsl
@@ -227,6 +227,9 @@ steps:
   - sql: select pg_temp.load_membership_fixture() as ready
     expect_rows:
     - ready: true
+  - sql: >-
+      select set_config('request.jwt.claims', '{"app_metadata":{"role":"admin"}}', true)
+    expect_count: 1
   - sql: select public.move_student(900001,900002,900002) is not null as moved
     expect_rows:
     - moved: true
@@ -280,6 +283,9 @@ steps:
   - sql: select pg_temp.load_membership_fixture() as ready
     expect_rows:
     - ready: true
+  - sql: >-
+      select set_config('request.jwt.claims', '{"app_metadata":{"role":"admin"}}', true)
+    expect_count: 1
   - sql: select public.move_student(900003,900002,900002)
     expect_error: true
   - sql: select count(*)::int as n from public.class_memberships where student_id=900001 and ended_on
@@ -330,6 +336,9 @@ steps:
   - sql: select pg_temp.load_membership_fixture() as ready
     expect_rows:
     - ready: true
+  - sql: >-
+      select set_config('request.jwt.claims', '{"app_metadata":{"role":"admin"}}', true)
+    expect_count: 1
   - sql: select public.withdraw_student(900001,'2090-11-06')
     expect_count: 1
   - sql: select status from public.students where id=900001

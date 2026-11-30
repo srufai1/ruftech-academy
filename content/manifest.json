@@ -344,8 +344,8 @@
     },
     {
       "id": "m4-p2",
-      "version": "1.0.0",
-      "sha256": "4acf1bbe753df31b008529b4fd15b35d9a605e6d3b08dd488c4ebec28265f956",
+      "version": "1.0.1",
+      "sha256": "f953e073546a0418b52f419e5ed0954e1938de9caccd7cc0c738b062dd9e2ea2",
       "unit": "m4-u2"
     },
     {
@@ -356,14 +356,14 @@
     },
     {
       "id": "m4-p2-own",
-      "version": "1.0.0",
-      "sha256": "32b036bd09f4e237fe2d69bbbeb325496790c557e3f5ae255a6788a6c143076c",
+      "version": "1.0.1",
+      "sha256": "156c945bc987cfcca263f8124f62c88115d4cfc9b5ea65e83db7d3eb8dfe5a47",
       "unit": "m4-u2"
     },
     {
       "id": "m4-p3",
-      "version": "1.0.0",
-      "sha256": "c7883ba8fb7bb0ccd9f8773fb07d6a59b78a7292d4f7e9d67ecdd09194b26374",
+      "version": "1.0.1",
+      "sha256": "2cd57a9134c212f05ef1df73884b4e08cb9ace55ea455ac3bf16b82f8a62f35a",
       "unit": "m4-u3"
     },
     {
@@ -455,6 +455,24 @@
       "version": "1.0.0",
       "sha256": "c834d41de973c7ad979807d6afaa466663af3d709c990dcd9c0b4f130ca42e55",
       "unit": "m5-u1"
+    },
+    {
+      "id": "m5-p2",
+      "version": "1.0.0",
+      "sha256": "5aac6dea4ba3cbab108a87f7c2c2851a72204426daa2b1cbfea2247bccf212ec",
+      "unit": "m5-u2"
+    },
+    {
+      "id": "m5-p2-debug",
+      "version": "1.0.0",
+      "sha256": "95773e777f186521ae6a97a3680e68e3b946512fd6064b8905d95dd8fa2f928d",
+      "unit": "m5-u2"
+    },
+    {
+      "id": "m5-p2-own",
+      "version": "1.0.0",
+      "sha256": "383d3b5fda9c95d8b2c6deace58203a77b678faee2440579a1dcd9d898d40b42",
+      "unit": "m5-u2"
     }
   ]
 }

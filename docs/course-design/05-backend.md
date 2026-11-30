@@ -245,7 +245,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a numbered admissions receipt; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://supabase.com/docs/guides/database) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Validate at three boundaries — [Server-side form validation](https://nextjs.org/docs/app/guides/forms) (read · 1666 words · about 9 min)
+- Allocate once and clear together — [Database transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html) (read · 1099 words · about 6 min)
+- Keep the four screens in order — [Divide a long form into steps](https://www.w3.org/WAI/tutorials/forms/multi-page/) (read · 438 words · about 3 min)
 
 
 | Section | Key idea and small example |

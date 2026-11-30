@@ -1,6 +1,6 @@
 id: m4-p2-own
 title: Reinstatement and graduation
-version: 1.0.0
+version: 1.0.1
 unit: m4-u2
 requires:
 - wsl
@@ -18,6 +18,9 @@ steps:
   - sql: select pg_temp.load_membership_fixture() as ready
     expect_rows:
     - ready: true
+  - sql: >-
+      select set_config('request.jwt.claims', '{"app_metadata":{"role":"admin"}}', true)
+    expect_count: 1
   - sql: select public.withdraw_student(900001,'2090-11-06')
     expect_count: 1
   - sql: select public.reinstate_student(900001,900002,900002)
@@ -68,6 +71,9 @@ steps:
   - sql: select pg_temp.load_membership_fixture() as ready
     expect_rows:
     - ready: true
+  - sql: >-
+      select set_config('request.jwt.claims', '{"app_metadata":{"role":"admin"}}', true)
+    expect_count: 1
   - sql: select public.graduate_student(900001,'2091-07-31')
     expect_count: 1
   - sql: select status from public.students where id=900001

@@ -1,0 +1,277 @@
+id: m5-p2
+title: Admit a student
+version: 1.0.0
+unit: m5-u2
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Admission validator and forward migration
+  required: true
+  expect:
+  - path: src/lib/admissions/admit.ts
+    type: file
+  - glob: supabase/migrations/*admit*.sql
+    type: file
+- id: history
+  kind: git
+  title: History contains no credential pattern
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: wizard
+  kind: page
+  title: Four phone screens preserve a synthetic admission
+  required: true
+  url: http://localhost:3000/admit
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Step 1 of 4
+  - expect_text: Student
+  - click:
+      role: button
+      name: Next
+  - expect_text: Last name is required
+  - fill:
+      label: First name
+      value: ZZ Browser
+  - fill:
+      label: Last name
+      value: Learner
+  - fill:
+      label: Date of birth
+      value: '2015-01-01'
+  - click:
+      role: radio
+      name: Other
+  - click:
+      role: button
+      name: Next
+  - expect_text: Step 2 of 4
+  - click:
+      role: button
+      name: Back
+  - expect_text: Step 1 of 4
+  - expect_attribute:
+      label: Last name
+      name: value
+      value: Learner
+  - click:
+      role: button
+      name: Next
+  - click:
+      role: radio
+      name: Basic 3
+  - click:
+      role: button
+      name: Next
+  - expect_text: Step 3 of 4
+  - expect_text: Family
+  - expect_text: Parent phone (optional)
+  - click:
+      role: button
+      name: Next
+  - expect_text: Step 4 of 4
+  - expect_text: Photo and check
+  - expect_text: ZZ Browser Learner
+  - click:
+      role: button
+      name: Save admission
+  - expect_text: Waiting for fees
+  - expect_text: ZZ Browser Learner
+  - reload: true
+  - expect_text: Waiting for fees
+  - expect_text: ZZ Browser Learner
+  session: admin
+  sign_in_path: /login
+- id: server
+  kind: tests
+  title: Validation and role checks run before a database write
+  required: true
+  files:
+  - tests/server.test.mjs
+- id: atomic
+  kind: sql
+  title: A waiting pupil receives a house and membership only on authorised clearance
+  required: true
+  setup: "insert into public.academic_years(id,name,starts_on,ends_on) values\n  (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31');\ninsert into public.classes(id,name,category)\
+    \ values (900001,'ZZ Basic 3','creche_jhs2');\n\ncreate temporary table observation (label text\
+    \ primary key, id bigint);\ngrant select,insert,update on observation to authenticated;\n"
+  queries:
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: 'insert into observation values (''student'', public.admit_student(''{"first_name": "ZZ",
+      "last_name": "Learner", "date_of_birth": "2015-01-01", "gender": "female", "academic_year_id":
+      900001, "class_id": 900001, "term_id": 900001, "year_start": 2090}''::jsonb))'
+  - sql: select s.status,(s.house_id is null) as no_house,not exists(select 1 from public.class_memberships
+      m where m.student_id=s.id) as no_membership from public.students s where s.id=(select id from
+      observation where label='student')
+    expect_rows:
+    - status: waiting_for_fees
+      no_house: true
+      no_membership: true
+  - sql: select public.clear_admission((select id from observation where label='student'))
+    expect_error: true
+  - sql: reset role
+  - sql: select count(*)::int as houses from public.houses
+    expect_rows:
+    - houses: 4
+  - sql: 'insert into observation
+
+      select ''house'',h.id from public.houses h
+
+      left join public.students s on s.house_id=h.id and s.status=''active''
+
+      group by h.id,h.name order by count(s.id),h.name limit 1'
+  - sql: update public.admission_bills set cleared_funds=amount_due where student_id=(select id from
+      observation where label='student')
+  - sql: insert into public.staff_finance_access(user_id) values('00000000-0000-0000-0000-000000900001')
+      on conflict do nothing
+  - sql: set local role authenticated
+  - sql: select public.clear_admission((select id from observation where label='student'))
+  - sql: reset role
+  - sql: "select s.status,s.house_id=(select id from observation where label='house') as right_house,m.class_id::int,\n\
+      \  s.admission_number ~ '^ADM/GPIS/2090/[0-9]{3,}$' as valid_number\nfrom public.students s\
+      \ join public.class_memberships m on m.student_id=s.id and m.ended_on is null\nwhere s.id=(select\
+      \ id from observation where label='student')"
+    expect_rows:
+    - status: active
+      right_house: true
+      class_id: 900001
+      valid_number: true
+  - sql: set local role authenticated
+  - sql: 'select public.admit_student(''{"first_name": "ZZ", "last_name": "ZZRejected", "date_of_birth":
+      "2015-01-01", "gender": "female", "academic_year_id": 900001, "class_id": 999999, "term_id":
+      900001, "year_start": 2090}''::jsonb)'
+    expect_error: true
+  - sql: reset role
+  - sql: select count(*)::int as found from public.students where last_name='ZZRejected'
+    expect_rows:
+    - found: 0
+- id: permanent-id
+  kind: sql
+  title: Two admissions and a return preserve distinct permanent identities
+  required: true
+  setup: "insert into public.academic_years(id,name,starts_on,ends_on) values\n  (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31');\ninsert into public.classes(id,name,category)\
+    \ values (900001,'ZZ Basic 3','creche_jhs2');\n\ncreate temporary table observation (label text\
+    \ primary key, id bigint);\ngrant select,insert,update on observation to authenticated;\n"
+  queries:
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: 'insert into observation values (''student'', public.admit_student(''{"first_name": "ZZ",
+      "last_name": "Learner", "date_of_birth": "2015-01-01", "gender": "female", "academic_year_id":
+      900001, "class_id": 900001, "term_id": 900001, "year_start": 2090}''::jsonb))'
+  - sql: 'insert into observation values (''second'',public.admit_student(''{"first_name": "ZZ", "last_name":
+      "Other", "date_of_birth": "2015-01-01", "gender": "other", "academic_year_id": 900001, "class_id":
+      900001, "term_id": 900001, "year_start": 2090}''::jsonb))'
+  - sql: reset role
+  - sql: update public.admission_bills set cleared_funds=amount_due where student_id=(select id from
+      observation where label='student')
+  - sql: insert into public.staff_finance_access(user_id) values('00000000-0000-0000-0000-000000900001')
+      on conflict do nothing
+  - sql: set local role authenticated
+  - sql: select public.clear_admission((select id from observation where label='student'))
+  - sql: select public.withdraw_student((select id from observation where label='student'),'2090-11-06')
+  - sql: reset role
+  - sql: create temp table permanent_before as select permanent_id from public.students where id=(select
+      id from observation where label='student')
+  - sql: select public.reinstate_student((select id from observation where label='student'),900001,900002)
+  - sql: 'select s.permanent_id ~ ''^STU-[0-9]{6,}$'' as format,
+
+      s.permanent_id=(select permanent_id from permanent_before) as same,
+
+      s.permanent_id<>other.permanent_id as distinct_id, other.gender as next_gender
+
+      from public.students s cross join public.students other
+
+      where s.id=(select id from observation where label=''student'') and other.id=(select id from
+      observation where label=''second'')'
+    expect_rows:
+    - format: true
+      same: true
+      distinct_id: true
+      next_gender: other
+- id: parent-phone
+  kind: sql
+  title: Identity is checked again and only a changed phone adds an event
+  required: true
+  setup: "insert into public.academic_years(id,name,starts_on,ends_on) values\n  (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31');\ninsert into public.classes(id,name,category)\
+    \ values (900001,'ZZ Basic 3','creche_jhs2');\n\ncreate temporary table observation (label text\
+    \ primary key, id bigint);\ngrant select,insert,update on observation to authenticated;\n"
+  queries:
+  - sql: 'select set_config(''request.jwt.claims'',
+
+      ''{"sub":"00000000-0000-0000-0000-000000900001","role":"authenticated","app_metadata":{"role":"admin"}}'',true)'
+  - sql: set local role authenticated
+  - sql: 'insert into observation values (''student'', public.admit_student(''{"first_name": "ZZ",
+      "last_name": "Learner", "date_of_birth": "2015-01-01", "gender": "female", "academic_year_id":
+      900001, "class_id": 900001, "term_id": 900001, "year_start": 2090}''::jsonb))'
+  - sql: reset role
+  - sql: "create temp table phone_identity as\n select permanent_id as code from public.students where\
+      \ id=(select id from observation where label='student')"
+  - sql: grant select on phone_identity to authenticated
+  - sql: set local role authenticated
+  - sql: select public.change_parent_phone((select code from phone_identity),'ZZ Learner','2015-01-01','+1
+      202 555 0104') as changed
+    expect_rows:
+    - changed: true
+  - sql: select public.change_parent_phone((select code from phone_identity),'ZZ Learner','2015-01-01','')
+      as changed
+    expect_rows:
+    - changed: false
+  - sql: select public.change_parent_phone((select code from phone_identity),'ZZ Learner','2015-01-01','+1
+      202 555 0104') as changed
+    expect_rows:
+    - changed: false
+  - sql: select public.change_parent_phone((select code from phone_identity),'ZZ Learner','2015-01-02','+1
+      202 555 0105') as changed
+    expect_rows:
+    - changed: false
+  - sql: 'select has_table_privilege(''authenticated'',''public.student_phone_events'',''update'')
+
+      or has_table_privilege(''authenticated'',''public.student_phone_events'',''delete'') as mutable'
+    expect_rows:
+    - mutable: false
+  - sql: reset role
+  - sql: 'select s.parent_phone,count(e.id)::int as events from public.students s
+
+      left join public.student_phone_events e on e.student_id=s.id group by s.id
+
+      having s.id=(select id from observation where label=''student'')'
+    expect_rows:
+    - parent_phone: +1 202 555 0104
+      events: 1
+- id: layout
+  kind: page
+  title: The entry page has its school username label
+  required: true
+  url: http://localhost:3000/login
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: School username

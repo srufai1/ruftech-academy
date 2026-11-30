@@ -1,0 +1,36 @@
+id: m5-p2-own
+title: Admission receipt after clearance
+version: 1.0.0
+unit: m5-u2
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: receipt
+  kind: page
+  title: The cleared practice receipt uses the membership and needs no photo
+  required: true
+  url: http://localhost:3000/admit/receipt/910001
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: Admission receipt
+  - expect_text: ZZ Receipt Pupil
+  - expect_text: Basic 3
+  - expect_text: No photo attached
+  session: admin
+  sign_in_path: /login
+- id: comparison
+  kind: doc
+  title: Compare the practice admission receipt
+  required: true
+  expect:
+    path: notes/m5-u2.md
+    min_words: 12

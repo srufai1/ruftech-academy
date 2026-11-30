@@ -261,4 +261,10 @@ export const glossary = [
       ["idle-timeout", "Idle timeout", "The time you can leave a signed-in screen without using it.", "A session is revoked or denied after the configured interval since the last genuine activity."],
     ],
   },
+  {
+    unit: "Unit 5.2 · Admit a student",
+    terms: [
+      ["transaction", "Transaction", "A group of changes that can succeed or roll back together.", "A database unit of work with one commit boundary."],
+    ],
+  },
 ] as const;

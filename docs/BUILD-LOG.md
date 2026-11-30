@@ -247,3 +247,13 @@ Published the staff sign-in project, the moving-deadline debugging lab and the c
 The simulated clock preserved 09:30 through two locked retries, accepted a valid attempt at 09:30 and reset failure counts after success. Both debugging steps failed on the seed and passed after repair. All three countdown steps passed after the variation was added. The library example allowed one active reader, refused an expired pass, then renewed one reader without changing the other.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites passed. The lesson, project, checker page and checker action browser suites passed. Unit 4.6 is commit 73d16f3.
+
+## Module 5 · Unit 5.2 · Admit a student
+
+Published the four-step wizard, waiting record, clearance, permanent identity, audited phone change and receipt exercise. Opened three topic readings. The inherited project failed the admission checks. The solved app passed the wizard and receipt using an isolated local session and an in-memory database. The three SQL steps passed for the House and membership at clearance, stable IDs across withdrawal and return, and a single immutable event for a changed phone.
+
+The debugging seed left one pupil without a membership and failed both steps. Both passed after repair. Two native PostgreSQL sessions registered library copies with distinct stock numbers. The failed shelf reference left both counts at two, and the successful retry raised both to three.
+
+The regression run exposed that unit 4.4’s authorisation wrappers required Admin claims for earlier move and withdrawal tests. Updated the main and own checks for 4.2 and the main check for 4.3 to version 1.0.1. All their required steps passed on the extended schema. The required 4.1 steps also passed. Its optional initial no-policy check reports policies after unit 4.4 as designed.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and the lesson, project and checker action browser suites passed. Unit 5.1 is commit 6ce065a.
