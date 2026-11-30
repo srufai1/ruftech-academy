@@ -1,0 +1,31 @@
+id: m5-p1-debug
+title: Repair a lock deadline that moves
+version: 1.0.0
+unit: m5-u1
+requires:
+- wsl
+- node
+lab:
+  root: lock-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: deadline
+  kind: tests
+  title: Both retries preserve the first deadline
+  required: true
+  files:
+  - tests/lock.test.mjs

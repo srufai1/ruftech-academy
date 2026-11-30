@@ -77,7 +77,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a staff badge with an expiry time; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://supabase.com/docs/guides/database) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Resolve the school username — [Password-based login](https://supabase.com/docs/guides/auth/passwords) (read · 3822 words · about 20 min)
+- Authorise each private request — [Verify sessions in server code](https://supabase.com/docs/guides/auth/server-side/nextjs) (read · 4888 words · about 25 min)
+- Keep two clocks separate — [Session lifetime and inactivity](https://supabase.com/docs/guides/auth/sessions) (read · 1886 words · about 10 min)
 
 
 | Section | Key idea and small example |

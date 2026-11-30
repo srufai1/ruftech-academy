@@ -239,3 +239,11 @@ Published the backup and restore drill and a separate live Docker replica check.
 The two Docker steps passed on a live primary and standby. The standby followed 100 rows and then 50, and the direct write was refused as read-only. The printed walkthrough includes the observed 118 ms and 98 ms delays. The guided example restored 20 notes and confirmed that the three later notes were absent.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.5 is commit 07f28b5. The clean WSL and hosted practice walkthroughs remain in OWNER-QUESTIONS.md.
+
+## Module 5 · Unit 5.1 · Login and roles
+
+Published the staff sign-in project, the moving-deadline debugging lab and the countdown exercise. Opened three topic readings. The inherited app failed the access tests and had no saved session. The completed local app passed all eight main steps, including Chromium sign-out and a protected-page revisit. It used an isolated Auth test double for the saved session. The learner workflow uses the marked Supabase practice project and still needs a hosted walkthrough.
+
+The simulated clock preserved 09:30 through two locked retries, accepted a valid attempt at 09:30 and reset failure counts after success. Both debugging steps failed on the seed and passed after repair. All three countdown steps passed after the variation was added. The library example allowed one active reader, refused an expired pass, then renewed one reader without changing the other.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites passed. The lesson, project, checker page and checker action browser suites passed. Unit 4.6 is commit 73d16f3.

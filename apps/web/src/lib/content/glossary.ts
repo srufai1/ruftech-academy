@@ -254,4 +254,11 @@ export const glossary = [
       ["replica", "Replica", "A second database that follows the first one’s changes.", "A standby server that keeps its state current by replaying the primary’s write-ahead log."],
     ],
   },
+  {
+    unit: "Unit 5.1 · Login and roles",
+    terms: [
+      ["lockout", "Lockout", "A temporary pause on sign-in after repeated failures.", "A server-enforced interval with a fixed deadline after a defined failure threshold."],
+      ["idle-timeout", "Idle timeout", "The time you can leave a signed-in screen without using it.", "A session is revoked or denied after the configured interval since the last genuine activity."],
+    ],
+  },
 ] as const;

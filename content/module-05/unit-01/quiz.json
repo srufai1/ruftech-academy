@@ -1,0 +1,109 @@
+{
+  "id": "m5-u1-quiz",
+  "title": "Login roles and expiry",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The fifth failure is at 09:00. When does the lock end under D-170?",
+      "options": [
+        "09:45",
+        "09:05",
+        "09:30",
+        "When the next attempt arrives"
+      ],
+      "answer": 2,
+      "why": "The lock starts at the fifth failure and lasts thirty minutes.",
+      "wrong": {
+        "0": "That was the earlier time.",
+        "1": "The failure count is separate from time.",
+        "3": "The deadline is fixed."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "A retry happens at 09:20 while the lock runs until 09:30. How much time remains?",
+      "options": [
+        "Ten minutes",
+        "Thirty minutes",
+        "Zero minutes",
+        "Twenty minutes"
+      ],
+      "answer": 0,
+      "why": "The retry preserves the first deadline.",
+      "wrong": {
+        "1": "The window does not restart.",
+        "2": "The current time is before expiry.",
+        "3": "That is the time already elapsed."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What should a server do with a role in a sign-in form?",
+      "options": [
+        "Trust it if hidden",
+        "Trust the visible role label",
+        "Accept the role if it is spelled correctly",
+        "Ignore the role and verify the session and staff record"
+      ],
+      "answer": 3,
+      "why": "GPIS AGENTS.md, security rules 2 and 8, require trusted role and claim checks.",
+      "wrong": {
+        "0": "A hidden field is still caller input.",
+        "1": "Labels are for display.",
+        "2": "Recognised spelling grants no authority."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "There are no verified claims. What does a private roster do?",
+      "options": [
+        "Choose Admin by default",
+        "Refuse the private page",
+        "Choose Assessment by default",
+        "Show the roster and require login to edit"
+      ],
+      "answer": 1,
+      "why": "A session and role are required.",
+      "wrong": {
+        "0": "The caller has no Admin grant.",
+        "2": "The caller has no Assessment grant.",
+        "3": "Reading is also protected."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What happens at 58 idle minutes under D-177?",
+      "options": [
+        "Show the warning with two minutes left",
+        "Start the failed-password lock",
+        "Erase the user’s data",
+        "Extend the idle deadline automatically"
+      ],
+      "answer": 0,
+      "why": "Expiry is at 60 idle minutes.",
+      "wrong": {
+        "1": "Password failures use a separate clock.",
+        "2": "Sign-out does not delete school records.",
+        "3": "Genuine activity is required to refresh."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What happens to four failures after a valid login before lockout?",
+      "options": [
+        "Keep all four failures",
+        "Stop counting failures forever",
+        "The failed-attempt count resets",
+        "Start the 30-minute lock"
+      ],
+      "answer": 2,
+      "why": "D-170 preserves the reset on success.",
+      "wrong": {
+        "0": "They are no longer consecutive.",
+        "1": "Future attempts remain subject to the rule.",
+        "3": "The lock begins after five failures."
+      }
+    }
+  ]
+}

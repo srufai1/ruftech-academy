@@ -1261,6 +1261,51 @@
       "title": "Streaming replica",
       "guidance": "half",
       "content_hash": "057432af7453430372d5cb5f0a7fe69790291c736f78f81d229cd5648e25d84a"
+    },
+    {
+      "slug": "m5-u1",
+      "kind": "unit",
+      "parent_slug": "m5",
+      "position": 1,
+      "title": "Login and roles",
+      "guidance": "half",
+      "content_hash": "5f0f4e456c4c0fccbc167ece53d50765df64a5dd8671ea2dc80c193b9cccb2cc"
+    },
+    {
+      "slug": "m5-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m5-u1",
+      "position": 1,
+      "title": "Login roles and expiry",
+      "guidance": "half",
+      "content_hash": "21a0af11de7606add6aaa6f1066c41d64aebcb77d851f5bebb341f571ab46567"
+    },
+    {
+      "slug": "m5-p1",
+      "kind": "project",
+      "parent_slug": "m5-u1",
+      "position": 2,
+      "title": "Login and roles",
+      "guidance": "half",
+      "content_hash": "3b5298bcf3edc1e5f7cfe7ca813892ad43a2fa9f9a1a1be4f2af43b4b0b18818"
+    },
+    {
+      "slug": "m5-p1-debug",
+      "kind": "check",
+      "parent_slug": "m5-p1",
+      "position": 1,
+      "title": "Repair a lock deadline that moves",
+      "guidance": "half",
+      "content_hash": "c5ee37fbd6108cb75dd97c13c3dc688b24f89f44731fabc8933806369d9a04c9"
+    },
+    {
+      "slug": "m5-p1-own",
+      "kind": "check",
+      "parent_slug": "m5-p1",
+      "position": 2,
+      "title": "Show the time left on a lock",
+      "guidance": "half",
+      "content_hash": "c834d41de973c7ad979807d6afaa466663af3d709c990dcd9c0b4f130ca42e55"
     }
   ]
 }

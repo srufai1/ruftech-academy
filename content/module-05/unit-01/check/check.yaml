@@ -1,0 +1,94 @@
+id: m5-p1
+title: Login and roles
+version: 1.0.0
+unit: m5-u1
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Role and sign-in files are present
+  required: true
+  expect:
+  - path: src/lib/auth/access.ts
+    type: file
+  - path: src/lib/auth/login.ts
+    type: file
+- id: history
+  kind: git
+  title: The history contains no credentials
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: role
+  kind: tests
+  title: Only verified active staff can receive an application role
+  required: true
+  files:
+  - tests/role.test.mjs
+- id: clock
+  kind: tests
+  title: A fixed lock window and a uniform public failure
+  required: true
+  files:
+  - tests/clock.test.mjs
+- id: source
+  kind: tests
+  title: Private settings stay out of source and Git
+  required: true
+  files:
+  - tests/source.test.mjs
+- id: login
+  kind: page
+  title: The phone sign-in form
+  required: true
+  url: http://localhost:3000/login
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: School username
+  - expect_text: Password
+  - expect_text: Sign in
+- id: protected
+  kind: page
+  title: A signed-out visitor is sent to sign-in
+  required: true
+  url: http://localhost:3000/students
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_url:
+      path: /login
+- id: session
+  kind: page
+  title: A saved staff session can sign out
+  required: true
+  url: http://localhost:3000/students
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_url:
+      path: /students
+  - click:
+      role: button
+      name: Sign out
+  - goto: /students
+  - expect_url:
+      path: /login
+  session: admin
+  sign_in_path: /login
