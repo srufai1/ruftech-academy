@@ -32,7 +32,7 @@ Print the paths and the named inputs, outputs and routes from the check plan in 
 
 | Source in the read-only GPIS | Text to use |
 | :--- | :--- |
-| GPIS AGENTS.md, repository boundary | “Single school. Not multi-tenant.” |
+| GPIS AGENTS.md, What this project is | “Single school. Not multi-tenant.” |
 | D-218 | “Reprint reproduces the issued snapshot”. |
 | D-170 | “5 failed GPIS login attempts lock the account for 30 minutes”. |
 | D-21 | “Every score references the membership record it was earned under” (GPIS AGENTS.md). |
@@ -63,7 +63,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with counting chairs for the busiest assembly; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/sre-book/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Find the peak — [The four golden signals](https://sre.google/sre-book/monitoring-distributed-systems/#xref_monitoring_golden-signals) (read · 559 words · about 3 min)
+- Keep units visible — [Decimal SI prefixes](https://www.bipm.org/en/measurement-units/si-prefixes) (read · 252 words · about 2 min)
+- Change one assumption — [Read PostgreSQL table I/O counts](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STATIO-ALL-TABLES-VIEW) (read · 197 words · about 1 min)
 
 
 | Section | Key idea and small example |

@@ -289,3 +289,9 @@ Published the issued-snapshot project, changed-class debugging exercise and issu
 The inherited app had no reprint routes. The solved app passed the screen and print checks and both history steps with a local synthetic Admin session. I generated both A4 PDFs. Each printed its own mark and verification ID, and neither included screen controls. The debugging seed failed both steps before repair. In the sports fixture example, Preview showed 11:00 while the first issue kept 10:00 and the corrected issue showed 11:00.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and four lesson, project and checker browser suites passed. Unit 5.5 is commit 2dd1794. The hosted practice and WSL walkthroughs remain in OWNER-QUESTIONS.md.
+
+## Module 6 · Unit 6.1 · Capacity estimate
+
+Published the 50-school paper estimate, unit-conversion debugging lab and cache-hit variation. Opened and measured three targeted readings. The inherited fixture passed only history. The solved worksheet passed all four main steps and both variation steps. The debugging check failed both steps before repair and then verified 100 requests per second. The library example produced 60 cards, 120 original pages and 240 doubled pages. Spreading the doubled run over two hours reduced the rate from four to two pages per minute.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 5.6 is commit 430f58b.

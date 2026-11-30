@@ -1,0 +1,23 @@
+id: m6-p1-own
+title: Vary the cache hit rate
+version: 1.0.0
+unit: m6-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: release
+  kind: tests
+  title: The two release rows differ only in cache hit rate
+  required: true
+  files:
+  - tests/cache.test.mjs
+- id: comparison
+  kind: doc
+  title: Explain what measurement would replace the assumption
+  required: true
+  expect:
+    path: notes/m6-u1.md
+    min_words: 12

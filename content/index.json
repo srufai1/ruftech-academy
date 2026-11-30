@@ -1531,6 +1531,51 @@
       "title": "Issue history links",
       "guidance": "half",
       "content_hash": "b6e9ae3150132a08de624bf63d501caa43f9bf6092726813e9004b91d9a6a303"
+    },
+    {
+      "slug": "m6-u1",
+      "kind": "unit",
+      "parent_slug": "m6",
+      "position": 1,
+      "title": "Capacity estimate",
+      "guidance": "half",
+      "content_hash": "b0525e50d132b6345739dd6a96c5e95c069e49b2a7b934ecc20f363bb7b18962"
+    },
+    {
+      "slug": "m6-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "m6-u1",
+      "position": 1,
+      "title": "Capacity arithmetic",
+      "guidance": "half",
+      "content_hash": "959644bbf4185b8d215035f27fd009c929056b3b3b3186eb196410eb9819175c"
+    },
+    {
+      "slug": "m6-p1",
+      "kind": "project",
+      "parent_slug": "m6-u1",
+      "position": 2,
+      "title": "Capacity estimate",
+      "guidance": "half",
+      "content_hash": "11c9ffb6dcbb2218a881a415f418d08be532c6d0b6d672064b3edc52dfda47ea"
+    },
+    {
+      "slug": "m6-p1-debug",
+      "kind": "check",
+      "parent_slug": "m6-p1",
+      "position": 1,
+      "title": "Minutes used as seconds",
+      "guidance": "half",
+      "content_hash": "7a2e6ec26bfef01c5805fcbc3945002e7f7533ba3de1a2a02adb718158f2d221"
+    },
+    {
+      "slug": "m6-p1-own",
+      "kind": "check",
+      "parent_slug": "m6-p1",
+      "position": 2,
+      "title": "Vary the cache hit rate",
+      "guidance": "half",
+      "content_hash": "30e539c4ba81f97cf1a0c67f17a0c901181b8641a8036700057dd2f7349ed0f1"
     }
   ]
 }

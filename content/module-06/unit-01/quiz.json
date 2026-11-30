@@ -1,0 +1,109 @@
+{
+  "id": "m6-u1-quiz",
+  "title": "Capacity arithmetic",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is 50 schools with 400 pupils each?",
+      "options": [
+        "450 pupils",
+        "20,000 pupils",
+        "2,000 pupils",
+        "400 pupils"
+      ],
+      "answer": 1,
+      "why": "Multiply the two quantities with compatible units.",
+      "wrong": {
+        "0": "Adding the quantities does not give total pupils.",
+        "2": "The product is ten times larger.",
+        "3": "That counts only one school."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "With 20,000 reports and three reads per report, how many requests are there?",
+      "options": [
+        "20,003 reads",
+        "6,667 reads",
+        "20,000 bytes",
+        "60,000 reads"
+      ],
+      "answer": 3,
+      "why": "Multiply reports by reads per report.",
+      "wrong": {
+        "0": "Adding the rate factor is incorrect.",
+        "1": "Dividing answers a different question.",
+        "2": "Bytes measure storage."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What is 60,000 reads over 600 seconds?",
+      "options": [
+        "100 reads per second",
+        "10 reads per second",
+        "600 reads per second",
+        "6,000 reads per second"
+      ],
+      "answer": 0,
+      "why": "Divide by the number of seconds.",
+      "wrong": {
+        "1": "Divide by 600 rather than 6,000.",
+        "2": "600 is the window length.",
+        "3": "That uses minutes as the denominator."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Convert bytes to decimal MB. What is the divisor?",
+      "options": [
+        "1,024",
+        "1,048,576",
+        "1,000,000",
+        "100"
+      ],
+      "answer": 2,
+      "why": "Mega is the decimal million prefix.",
+      "wrong": {
+        "0": "That gives KiB.",
+        "1": "That gives MiB.",
+        "3": "That is too small."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What does a GPIS reprint read under D-218?",
+      "options": [
+        "A new issue every time",
+        "The stored issued snapshot",
+        "The live draft",
+        "All reports for the pupil"
+      ],
+      "answer": 1,
+      "why": "Reprint reproduces the named earlier issue.",
+      "wrong": {
+        "0": "Reprint is a read.",
+        "2": "Drafts were not issued.",
+        "3": "Read the chosen issue."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "The request total stays the same but the peak doubles. What can explain it?",
+      "options": [
+        "A shorter release window",
+        "Storage must double",
+        "There must be more pupils",
+        "Each stored report is larger"
+      ],
+      "answer": 0,
+      "why": "The same work arriving sooner raises the rate.",
+      "wrong": {
+        "1": "The number of reports did not change.",
+        "2": "The question keeps total demand fixed.",
+        "3": "Bytes do not set the rate in this model."
+      }
+    }
+  ]
+}

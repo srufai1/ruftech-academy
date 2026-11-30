@@ -1,0 +1,46 @@
+id: m6-p1
+title: Capacity estimate
+version: 1.0.0
+unit: m6-u1
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Capacity worksheet and assumptions
+  required: true
+  expect:
+  - path: docs/design/capacity.md
+    type: file
+  - path: docs/design/capacity.csv
+    type: file
+- id: history
+  kind: git
+  title: Git history contains no credentials
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: assumptions
+  kind: doc
+  title: Four named assumption sections
+  required: true
+  expect:
+    path: docs/design/capacity.md
+    headings:
+    - '## Schools'
+    - '## Peak window'
+    - '## Storage'
+    - '## Sensitivity'
+    min_words_per_heading: 25
+- id: totals
+  kind: tests
+  title: Both rows reconcile in requests per second and bytes
+  required: true
+  files:
+  - tests/totals.test.mjs

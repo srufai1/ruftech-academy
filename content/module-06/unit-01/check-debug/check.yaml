@@ -1,0 +1,31 @@
+id: m6-p1-debug
+title: Minutes used as seconds
+version: 1.0.0
+unit: m6-u1
+requires:
+- wsl
+- node
+lab:
+  root: impossible-peak
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: peak
+  kind: tests
+  title: The same release gives 100 requests per second
+  required: true
+  files:
+  - tests/peak.test.mjs

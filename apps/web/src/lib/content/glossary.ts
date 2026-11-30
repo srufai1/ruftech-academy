@@ -285,4 +285,11 @@ export const glossary = [
       ["issued-snapshot", "Issued snapshot", "The saved copy of a document at the moment it was issued.", "Immutable values and document inputs stored under a version-specific issue identity."],
     ],
   },
+  {
+    unit: "Unit 6.1 · Capacity estimate",
+    terms: [
+      ["peak-rate", "Peak rate", "How fast work arrives during a busy window.", "The request rate measured or estimated over the busiest specified interval."],
+      ["sensitivity-analysis", "Sensitivity analysis", "Checking what changes when one assumption moves.", "A comparison that varies one model input while holding the other assumptions constant."],
+    ],
+  },
 ] as const;
