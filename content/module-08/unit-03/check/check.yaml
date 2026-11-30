@@ -1,0 +1,40 @@
+id: m8-p3
+title: Oldest debt first
+version: 1.0.0
+unit: m8-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Typed allocator and learner tests
+  required: true
+  expect:
+  - path: src/lib/algorithms/allocation.ts
+    type: file
+  - path: tests/allocation.test.ts
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: allocation
+  kind: tests
+  title: Sort by original period, posting time and ID
+  required: true
+  files:
+  - tests/allocation.test.mjs
+- id: exact
+  kind: tests
+  title: Preserve exact amounts and reject invalid whole calls
+  required: true
+  files:
+  - tests/exact.test.mjs

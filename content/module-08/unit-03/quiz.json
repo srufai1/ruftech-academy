@@ -1,0 +1,109 @@
+{
+  "id": "m8-u3-quiz",
+  "title": "Oldest debt first",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "GHS 6 pays toward GHS 4 then GHS 5. What are the new lines?",
+      "options": [
+        "3 and 3",
+        "4 and 2",
+        "4 and 5",
+        "2 and 4"
+      ],
+      "answer": 1,
+      "why": "The oldest debt is settled first and the remainder goes to the next.",
+      "wrong": {
+        "0": "The rule does not split evenly.",
+        "2": "The result exceeds the payment.",
+        "3": "The first debt can be fully settled."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Two charges share period and posting time. What comes first under GPIS D-124?",
+      "options": [
+        "The largest debt",
+        "A random charge",
+        "The last input",
+        "The lower original ID"
+      ],
+      "answer": 3,
+      "why": "The ID is the deterministic final key.",
+      "wrong": {
+        "0": "Amount is not the tie-breaker.",
+        "1": "The allocation should be repeatable.",
+        "2": "Input order need not be chronological."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "The older period’s charge was posted later. Which period receives the first payment?",
+      "options": [
+        "The older original period",
+        "Whichever posted first",
+        "Split equally",
+        "The newer period"
+      ],
+      "answer": 0,
+      "why": "Posting time only sorts charges within a period.",
+      "wrong": {
+        "1": "Posting comes after period in the comparison.",
+        "2": "Equal division ignores period.",
+        "3": "The older period has priority."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What is GHS 0.10 plus GHS 0.20 in pesewas?",
+      "options": [
+        "Binary residual rounded later",
+        "3 pesewas",
+        "30 pesewas",
+        "300 pesewas"
+      ],
+      "answer": 2,
+      "why": "Each value can be represented as a whole number of pesewas.",
+      "wrong": {
+        "0": "Exact integers avoid that residual.",
+        "1": "Three is ten times too small.",
+        "3": "Three hundred is ten times too large."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What does GPIS D-90 do with GHS 10.01 against GHS 10.00?",
+      "options": [
+        "Store credit",
+        "Refuses the overpayment",
+        "Drop the extra pesewa",
+        "Create an extra charge"
+      ],
+      "answer": 1,
+      "why": "It does not create credit from the extra amount.",
+      "wrong": {
+        "0": "The no-credit rule forbids this.",
+        "2": "Dropping it loses money.",
+        "3": "There is no new charge in this payment."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What happens to original lines when another payment arrives?",
+      "options": [
+        "They remain immutable",
+        "Redistribute them",
+        "Delete settled rows",
+        "Replace the original period with today’s"
+      ],
+      "answer": 0,
+      "why": "GPIS D-124 records new allocations and preserves earlier lines.",
+      "wrong": {
+        "1": "That rewrites the earlier settlement.",
+        "2": "That loses history.",
+        "3": "Period belongs to the original debt."
+      }
+    }
+  ]
+}

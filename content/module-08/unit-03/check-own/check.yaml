@@ -1,0 +1,23 @@
+id: m8-p3-own
+title: Reconcile a partial payment
+version: 1.0.0
+unit: m8-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Explain the input, result and difference from GPIS
+  required: true
+  expect:
+    path: notes/m8-u3.md
+    min_words: 25
+- id: reconcile
+  kind: tests
+  title: Every period reconciles exactly
+  required: true
+  files:
+  - tests/reconcile.test.mjs

@@ -2179,6 +2179,51 @@
       "title": "Five core subjects and a tied cutoff",
       "guidance": "half",
       "content_hash": "83aea36a0f5e03ca1f54ec0f856521dd0df4a498dc7b15c53d42563daec3fb19"
+    },
+    {
+      "slug": "m8-u3",
+      "kind": "unit",
+      "parent_slug": "m8",
+      "position": 3,
+      "title": "Oldest debt first",
+      "guidance": "independent",
+      "content_hash": "bd438a27ff0c3040f63902c5efa488e81e73e618f292ae30798aff0717371580"
+    },
+    {
+      "slug": "m8-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m8-u3",
+      "position": 1,
+      "title": "Oldest debt first",
+      "guidance": "independent",
+      "content_hash": "79f78d94e9346a9a46939477135b3913988877e8dc44d5de3644894d2f8f643a"
+    },
+    {
+      "slug": "m8-p3",
+      "kind": "project",
+      "parent_slug": "m8-u3",
+      "position": 2,
+      "title": "Oldest debt first",
+      "guidance": "independent",
+      "content_hash": "c07ab5bc77fd314a5fdda631f70552b82c1cac11ad2a5369894d2fa46a48b1d1"
+    },
+    {
+      "slug": "m8-p3-debug",
+      "kind": "check",
+      "parent_slug": "m8-p3",
+      "position": 1,
+      "title": "The newest arrear wins",
+      "guidance": "independent",
+      "content_hash": "604e7f9b9fa56c4c8e98afbf69a6043eb8362862bf35e46fc1c169899d266cbd"
+    },
+    {
+      "slug": "m8-p3-own",
+      "kind": "check",
+      "parent_slug": "m8-p3",
+      "position": 2,
+      "title": "Reconcile a partial payment",
+      "guidance": "independent",
+      "content_hash": "1ef884ae3ebd5633e428ad02c5be7b1460aa958f0c7871d7ace32c37b3e0788c"
     }
   ]
 }

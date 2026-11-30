@@ -380,7 +380,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with paying the oldest unpaid receipt first; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://opendatastructures.org/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Compare original periods — [Sort records with a comparator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) (read · 2086 words · about 11 min)
+- Preserve exact money — [Exact integer values with BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) (read · 1754 words · about 9 min)
+- Reconcile allocations — [Reduce allocation lines to a total](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (read · 2317 words · about 12 min)
 
 
 | Section | Key idea and small example |

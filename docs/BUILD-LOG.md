@@ -377,3 +377,9 @@ The 100,000-total runs took 34.8 ms with repeated totals and 27.7 ms with distin
 Published the mock-result milestone, divergent-selection debugging lab and five-core variation. Opened four readings. The empty baseline failed eight steps and passed history. The completed milestone passed all nine main steps. Committing the plan and implementation together failed the ancestry test. The tests covered every grade boundary, the 426 raw and 14 aggregate result, a tied elective cutoff and every named incomplete case. Both own-build and both debugging steps failed before repair and passed afterwards.
 
 The exhibition example printed “A,B 57”, “A,C 57” and “Incomplete”. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.1 is commit 8cec3ba.
+
+## Module 8 · Unit 8.3 · Oldest debt first
+
+Published the exact allocator, posted-date debugging lab and period reconciliation exercise. Opened three readings. The baseline passed history and failed the three new main steps. All four passed on the solved copy. The check confirmed original-period priority, tied posting time, exact pesewas, refusal of an extra pesewa and the preserved earlier result. Both own-build and both debugging steps failed initially and passed after repair.
+
+The supply example split seven packs 4 and 3, then 6 and 1 after posting order changed. It refused fourteen packs when thirteen were due. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.2 is commit 4a83f86.
