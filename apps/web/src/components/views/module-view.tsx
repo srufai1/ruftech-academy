@@ -1,6 +1,7 @@
 import { moduleEstimate, unitEstimate } from "@/lib/content/time";
 import Link from "next/link";
 import { CheckCircle2, Circle } from "lucide-react";
+import { SITE } from "@/config/site";
 import { RaisedRow } from "@/components/raised-row";
 import { isFinished, unitItems, type OutlineModule, type ProgressMap } from "@/lib/progress/summary";
 
@@ -15,6 +16,12 @@ export function ModuleView({ module, progress }: { module: OutlineModule; progre
         <h1 className="text-xl font-semibold">{module.label} {module.title}</h1>
         <p className="text-sm text-muted-foreground">{module.guidanceLabel} · {module.weeks} weeks{module.units.length > 0 && ` · ${moduleEstimate(module.units)}`}</p>
       </div>
+      {module.slug === "m3" ? (
+        <div className="rounded-xl border bg-card px-4 pt-3">
+          <p className="text-sm text-muted-foreground">{SITE.setup.module3Intro}</p>
+          <Link href="/setup#browser" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">{SITE.setup.module3}</Link>
+        </div>
+      ) : null}
       {module.units.length === 0 ? (
         <p className="rounded-xl border bg-card p-4">This module&apos;s units are not written yet. You can read the plan in the curriculum.</p>
       ) : module.units.map((unit) => (

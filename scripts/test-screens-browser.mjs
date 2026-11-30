@@ -12,7 +12,7 @@ import { audit, mainButtons } from "./lib/quality.mjs";
 import { OUTLINE } from "./lib/sample-outline.mjs";
 import { itemLine, moduleRows, nextItem } from "../apps/web/src/lib/progress/summary.ts";
 import { projectFacts } from "../apps/web/src/lib/progress/facts.ts";
-import { renderMarkdown } from "../apps/web/src/lib/content/markdown.ts";
+import { renderLesson, renderMarkdown } from "../apps/web/src/lib/content/markdown.ts";
 import { countItems, projectParts } from "../apps/web/src/lib/content/sections.ts";
 import { formatWhen, toRunViews } from "../apps/web/src/lib/check-runs/read.ts";
 
@@ -30,10 +30,12 @@ const map = (progress, isNew) => {
   const next = nextItem(OUTLINE, progress);
   return renderView("components/views/map-view.tsx", "MapView", { next, nextLine: next ? itemLine(next, progress) : "", modules: moduleRows(OUTLINE, progress), isNew });
 };
+const firstLesson = renderLesson(read("lesson.md"));
 const lesson = (isRead) => renderView("components/views/lesson-view.tsx", "LessonView", {
     minutes: 360,
   moduleHref: "/map/m1", moduleLabel: "Module 1", label: "1.1", title: "The terminal and the filesystem",
-  lessonHtml: renderMarkdown(read("lesson.md")), exampleHtml: renderMarkdown(read("example.md")),
+  readingKey: "sample-lesson", sections: firstLesson.sections, projectHref: "/project/m1-p1",
+  lessonHtml: firstLesson.html, exampleHtml: renderMarkdown(read("example.md")),
   gpisPart: "The folder layout of the GPIS repository", read: isRead,
 });
 const steps = [
@@ -46,15 +48,16 @@ async function project(runs, revisions) {
   const p = projectParts(read("lab.md"));
   const fold = (s) => (s ? { count: countItems(s.body), html: renderMarkdown(s.body) } : null);
   const shown = toRunViews(runs, new Map([["m1-p1", "1.0.0"]])).map((r) => ({ ...r, when: formatWhen(r.recordedAt, "Africa/Accra") }));
-  const passed = shown.some((r) => r.passed && r.currentVersion);
+  const facts = projectFacts({ slug: "m1-p1", label: "1.1", title: "Find your way", currentVersion: "1.0.0" }, [],
+    shown.map(r => ({ item_slug: r.checkId, version: r.version, passed: r.passed })), revisions ? [{ item_slug: "m1-p1" }] : [], new Date());
   const html = await renderView("components/views/project-view.tsx", "ProjectView", {
     moduleHref: "/map/m1", moduleLabel: "Module 1", label: "1.1", title: "Find your way", guidanceLabel: "Guided",
-    checks: [{ id: "m1-p1", kind: "main", runs: shown }], passedNow: passed,
+    checks: [{ id: "m1-p1", kind: "main", runs: shown }], facts,
     introHtml: renderMarkdown(p.intro), task: p.task.map((s) => ({ heading: s.heading, html: renderMarkdown(s.body) })),
     steps: fold(p.steps), hints: fold(p.hints), debuggingHtml: renderMarkdown(read("debugging-lab.md")), ownBuildHtml: renderMarkdown(read("own-build.md")),
   });
-  const review = inner(await renderView("app/(app)/project/[id]/review-link.tsx", "ReviewLink", { href: "/project/m1-p1/review", passed, revisions }));
-  return insertAfter(html, 'After a pass</h2>', review);
+  const review = inner(await renderView("app/(app)/project/[id]/review-link.tsx", "ReviewLink", { href: "/project/m1-p1/review", passed: facts.checker === true, revisions, quiet: !shown[0]?.passed }));
+  return insertAfter(html, '<div data-slot="project-review">', review);
 }
 const now = new Date("2026-12-10T12:00:00Z");
 const ref = (slug, label, title) => ({ slug, label, title, currentVersion: "1.0.0" });
@@ -88,6 +91,7 @@ const SCREENS = [
   ["02 map · new learner", () => map({}, true), 1],
   ["02 map · in progress", () => map({ "m1-u1": "done", "m1-p1": "active" }, false), 0],
   ["02 map · all started", () => map({ "m1-u1": "done", "m1-u2": "read", "m2-u1": "read" }, false), 0],
+  ["setup · new learner", () => renderView("components/views/setup-view.tsx", "SetupView", {}), 1],
   ["03 lesson · not read", () => lesson(false), 0],
   ["03 lesson · read", () => lesson(true), 0],
   // Mockup 04: Copy is the main action; after a pass of the current version, the self-review is.

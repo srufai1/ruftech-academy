@@ -33,7 +33,7 @@ export function Quiz({ quiz, last, labHref, submit }: {
   const again = () => { setResult(null); setAnswers({}); };
 
   return (
-    <section id="quiz" aria-labelledby="quiz-title" className="space-y-4 border-t pt-6">
+    <section id="quiz" tabIndex={-1} aria-labelledby="quiz-title" className="scroll-mt-20 space-y-4 border-t pt-6">
       <div className="space-y-1">
         <h2 id="quiz-title" className="text-lg font-semibold">Quiz · {quiz.questions.length} questions</h2>
         {result ? (

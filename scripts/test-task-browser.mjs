@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderView } from "./lib/render-view.mjs";
 import { noSideways, withPhone } from "./lib/browser.mjs";
+import { projectFacts } from "../apps/web/src/lib/progress/facts.ts";
 import { renderMarkdown, renderSteps } from "../apps/web/src/lib/content/markdown.ts";
 import { countItems, projectParts, splitSections } from "../apps/web/src/lib/content/sections.ts";
 
@@ -24,7 +25,8 @@ const props = (guidance) => {
   const p = projectParts(lab);
   const fold = (s) => (s ? { count: countItems(s.body), html: renderMarkdown(s.body) } : null);
   return {
-    checks: [{ kind: "main", id: "m1-p1", runs: [] }], passedNow: false,
+    checks: [{ kind: "main", id: "m1-p1", runs: [] }],
+    facts: projectFacts({ slug: "m1-p1", label: "1.1", title: "Find your way", currentVersion: "1.0.0" }, [], [], [], new Date()),
     moduleHref: "/map/m1", moduleLabel: "Module 1", label: "1.1", title: "Find your way",
     guidanceLabel: { guided: "Guided", half: "Half guided", independent: "Independent" }[guidance],
     introHtml: renderMarkdown(p.intro), task: p.task.map((s) => ({ heading: s.heading, html: renderMarkdown(s.body) })),

@@ -1,6 +1,10 @@
 import { unitEstimate } from "@/lib/content/time";
 import type { UnitMinutes } from "@ruftech-academy/shared/content-schema";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ReadingPlace } from "@/components/reading-place";
+import { SITE } from "@/config/site";
+import type { LessonSection } from "@/lib/content/markdown";
 
 export type LessonViewProps = {
   minutes: UnitMinutes;
@@ -9,6 +13,9 @@ export type LessonViewProps = {
   title: string;
   label: string;
   lessonHtml: string;
+  readingKey: string;
+  sections: LessonSection[];
+  projectHref: string;
   exampleHtml: string;
   gpisPart: string;
   read: boolean;
@@ -32,8 +39,21 @@ export function LessonView(props: LessonViewProps) {
         <p className="text-sm text-muted-foreground">Lesson{props.read ? " · read" : ""} · Unit {unitEstimate(props.minutes)}</p>
         <Link href="/glossary" className="inline-flex min-h-11 items-center text-sm underline">Course glossary</Link>
       </header>
-      <section aria-label="Lesson" className="md lesson-reading" dangerouslySetInnerHTML={{ __html: props.lessonHtml }} />
-      <section aria-label="Guided example" className="md lesson-reading border-t pt-6" dangerouslySetInnerHTML={{ __html: props.exampleHtml }} />
+      <nav aria-label={SITE.lessonNav.label} className="sticky top-0 z-[5] grid grid-cols-4 gap-1.5 border-b bg-background py-2">
+        {[
+          ["#lesson-text", SITE.lessonNav.read],
+          ["#lesson-example", SITE.lessonNav.example],
+          ["#quiz", SITE.lessonNav.quiz],
+          [props.projectHref, SITE.lessonNav.build],
+        ].map(([href, label]) => (
+          <Button key={label} asChild variant="outline" className="min-w-0 px-1">
+            {href!.startsWith("#") ? <a href={href}>{label}</a> : <Link href={href!}>{label}</Link>}
+          </Button>
+        ))}
+      </nav>
+      <ReadingPlace key={props.readingKey} storageKey={props.readingKey} sections={props.sections} />
+      <section id="lesson-text" tabIndex={-1} aria-label="Lesson" className="md lesson-reading scroll-mt-20" dangerouslySetInnerHTML={{ __html: props.lessonHtml }} />
+      <section id="lesson-example" tabIndex={-1} aria-label="Guided example" className="md lesson-reading scroll-mt-20 border-t pt-6" dangerouslySetInnerHTML={{ __html: props.exampleHtml }} />
       <details className="rounded-xl border bg-card px-4">
         <summary className="flex min-h-11 cursor-pointer items-center font-medium">In GPIS</summary>
         <p className="pb-4 text-sm text-muted-foreground">{props.gpisPart}. Open it after your own attempt.</p>

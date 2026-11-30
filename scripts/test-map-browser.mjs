@@ -25,7 +25,10 @@ await withPhone(async (page) => {
 
   await page.setContent(await renderView("components/views/map-view.tsx", "MapView", props({}, true)));
   assert.ok(await page.getByText("Start with Module 1").isVisible(), "new learner sees Start with Module 1"); checks++;
-  assert.equal(await page.getByRole("link", { name: "Start" }).getAttribute("href"), "/learn/m1-u1", "one button to the first lesson"); checks++;
+  assert.equal(await page.getByRole("link", { name: "Set up my computer" }).getAttribute("href"), "/setup", "one button to the setup guide"); checks++;
+  const firstModule = page.getByRole("link", { name: /Command line/ });
+  assert.equal(await firstModule.getByText("estimate 18–24 hours").count(), 1, "the time is on its own line"); checks++;
+  assert.ok(await firstModule.locator("span").evaluateAll(items => items.every(el => el.scrollWidth <= el.clientWidth)), "module copy fits without clipping"); checks++;
 
   await page.setContent(await renderView("components/views/module-view.tsx", "ModuleView", { module: OUTLINE[0], progress: { "m1-u1": "read" } }));
   assert.ok(await page.getByText(/estimate 18–24 hours/).isVisible()); checks++;

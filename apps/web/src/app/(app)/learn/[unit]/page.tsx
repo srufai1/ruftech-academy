@@ -4,7 +4,7 @@ import { PageError } from "@/components/page-error";
 import { LessonView } from "@/components/views/lesson-view";
 import { requireLearner } from "@/lib/auth/learner";
 import { getUnit, moduleOfUnit, publicQuiz } from "@/lib/content/load";
-import { renderLessonMarkdown, renderMarkdown } from "@/lib/content/markdown";
+import { renderLesson, renderMarkdown } from "@/lib/content/markdown";
 import { stripTitle } from "@/lib/content/sections";
 import { readProgress } from "@/lib/progress/read";
 import { Quiz, type LastAttempt } from "./quiz";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LessonPage({ params }: Props) {
-  const { supabase } = await requireLearner();
+  const { claims, supabase } = await requireLearner();
   const unit = getUnit((await params).unit);
   if (!unit) notFound();
   const progress = await readProgress(supabase);
@@ -32,6 +32,8 @@ export default async function LessonPage({ params }: Props) {
     : null;
   const unitId = unit.meta.id;
   const mod = moduleOfUnit(unit);
+  const lesson = renderLesson(stripTitle(unit.lesson));
+  const projectHref = `/project/${unit.check.id}`;
   const state = progress[unit.meta.id];
   const read = state === "read" || state === "quiz_passed" || state === "done";
   return (
@@ -41,12 +43,15 @@ export default async function LessonPage({ params }: Props) {
       moduleLabel={`Module ${mod.label ?? mod.number}`}
       label={`${mod.label ?? mod.number}.${unit.meta.position}`}
       title={unit.meta.title}
-      lessonHtml={renderLessonMarkdown(stripTitle(unit.lesson))}
+      lessonHtml={lesson.html}
+      sections={lesson.sections}
+      readingKey={`academy:reading:${claims.sub}:${unitId}`}
+      projectHref={projectHref}
       exampleHtml={renderMarkdown(unit.example)}
       gpisPart={unit.meta.gpis_part}
       read={read}
       readForm={<ReadButton unitId={unitId} read={read} />}
-      quiz={<Quiz quiz={publicQuiz(unit)} last={last} labHref={`/project/${unit.check.id}`} submit={submitQuiz.bind(null, unitId)} />}
+      quiz={<Quiz quiz={publicQuiz(unit)} last={last} labHref={projectHref} submit={submitQuiz.bind(null, unitId)} />}
     />
   );
 }

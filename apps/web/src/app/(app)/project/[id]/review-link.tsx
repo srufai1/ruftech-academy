@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button";
  * check version the self-review is the screen's main action; before it, a quiet row says when
  * it opens.
  */
-export function ReviewLink({ href, passed, revisions }: { href: string; passed: boolean; revisions: number }) {
+export function ReviewLink({ href, passed, revisions, quiet }: { href: string; passed: boolean; revisions: number; quiet?: boolean }) {
   if (!passed) return <RaisedRow href={href} title="Self-review" line="Opens after your work passes the current check" />;
   return (
     <div className="space-y-1">
-      <Button asChild size="lg" className="w-full">
+      <Button asChild size="lg" variant={quiet ? "outline" : "default"} className="w-full">
         <Link href={href}>{revisions ? "Add to your self-review" : "Write self-review"}</Link>
       </Button>
       <p className="text-sm text-muted-foreground">

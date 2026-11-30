@@ -475,3 +475,13 @@ Published the service decision, rollback proof, paired benchmark and mixed-sampl
 Two protected Next.js paths returned the same complete ordered response across ten paired warm runs on a disposable PostgreSQL fixture. The median was 11.83 ms for the direct path and 12.84 ms through FastAPI. Cold reads were recorded separately. The rollback comparison checked decimal strings, blanks, assessed zero and ordering. The guided example matched 50 thumbnails.
 
 Content generation, lint, typecheck and build succeeded. The content index was current. All 27 offline suites and all 13 browser suites passed. Unit P.5 is commit 256c58a.
+
+## Beginner setup, lesson navigation and project feedback · 30 November 2026
+
+New learners can open the computer setup guide from the Map. The guide walks through Ubuntu, the editor and checker, and Module 3 links straight to the test-browser instructions. On phones, the Map gives module names and time estimates room to wrap.
+
+Lessons now have Read, Try it, Quiz and Build links and a section list. The last section reached is saved in this browser for that learner and lesson. A project page shows the first issue in the latest main check, the command to try again, or a self-review link after a pass. Done, the main check, self-review and timing still use their separate rules.
+
+GitHub has no published checker v0.1.0 release. Building the checker from the course repository, installing the archive in a fresh practice folder and running doctor reported Ready on Linux. A first-hour walkthrough with people new to coding on Windows and Ubuntu remains open.
+
+Lint, typecheck, production build and the content index check passed. The build retained two filesystem-tracing warnings. All 27 offline suites and 14 browser suites passed, including the full learner journey at 360px with sample data.

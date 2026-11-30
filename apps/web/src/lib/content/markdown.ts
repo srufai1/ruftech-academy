@@ -10,7 +10,8 @@ import MarkdownIt from "markdown-it";
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
 
 const shift = (tag: string) => `h${Math.min(Number(tag.slice(1)) + 1, 6)}`;
-md.renderer.rules.heading_open = (tokens, idx) => `<${shift(tokens[idx]!.tag)}>`;
+md.renderer.rules.heading_open = (tokens, idx, _options, _env, self) =>
+  `<${shift(tokens[idx]!.tag)}${self.renderAttrs(tokens[idx]!)}>`;
 md.renderer.rules.heading_close = (tokens, idx) => `</${shift(tokens[idx]!.tag)}>`;
 
 md.renderer.rules.table_open = () => '<div class="md-scroll"><table>';
@@ -64,15 +65,33 @@ md.core.ruler.after("inline", "lesson_glossary", state => {
   }
 });
 
-export function renderLessonMarkdown(source: string): string {
+export type LessonSection = { id: string; title: string };
+
+export function renderLesson(source: string): { html: string; sections: LessonSection[] } {
   const env = { lessonGlossary: true };
   const tokens = md.parse(source, env);
+  const sections: LessonSection[] = [];
+  const seen = new Map<string, number>();
   for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i]!;
+    if (token.type === "heading_open" && token.tag === "h2" && token.level === 0) {
+      const title = tokens[i + 1]!.children?.map((child) => child.type === "image" ? child.content : child.type === "html_inline" ? "" : child.content).join("").trim();
+      if (title) {
+        const name = title.replace(/^\d+\.\s+/, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "heading";
+        const count = (seen.get(name) ?? 0) + 1;
+        seen.set(name, count);
+        const id = `reading-${name}--${count}`;
+        token.attrSet("id", id);
+        token.attrSet("class", "scroll-mt-20");
+        token.attrSet("tabindex", "-1");
+        sections.push({ id, title });
+      }
+    }
     if (tokens[i]?.type !== "paragraph_open" || tokens[i+1]?.content !== "**In simple words**") continue;
     tokens[i]!.attrJoin("class", "simple-label");
     if (tokens[i+3]?.type === "paragraph_open") tokens[i+3]!.attrJoin("class", "simple-picture");
   }
-  return md.renderer.render(tokens, md.options, env);
+  return { html: md.renderer.render(tokens, md.options, env), sections };
 }
 
 /** Build disclosures from Markdown tokens so lesson input is escaped by the same renderer. */

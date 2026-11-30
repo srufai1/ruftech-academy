@@ -10,7 +10,9 @@ const checks = ["main", "debug", "own"].map(kind => ({
   runs: kind === "own" ? [] : [{ id: 1, passed: kind === "main", currentVersion: true, version, when: "Today", steps: [] }],
 }));
 await withPhone(async page => {
-  await page.setContent(await renderView("components/views/project-view.tsx", "ProjectView", { checks, task: [], title: "Practice" }));
+  const project = { slug, title: "Practice", label: "1.1", currentVersion: version };
+  const factsOnTask = projectFacts(project, [], [{ item_slug: slug, version, passed: true }], [], new Date());
+  await page.setContent(await renderView("components/views/project-view.tsx", "ProjectView", { checks, facts: factsOnTask, task: [], title: "Practice" }));
   for (const [i, label] of ["Main check", "Debugging lab", "Own build"].entries()) {
     const block = page.getByRole("region", { name: label, exact: true });
     assert.ok(await block.getByText(["Passed", "Not passed", "No result yet. Run the command in your terminal."][i], { exact: true }).isVisible());

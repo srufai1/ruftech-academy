@@ -3,19 +3,29 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderView } from "./lib/render-view.mjs";
 import { noSideways, withPhone } from "./lib/browser.mjs";
-import { renderLessonMarkdown, renderMarkdown } from "../apps/web/src/lib/content/markdown.ts";
+import { renderLesson, renderMarkdown } from "../apps/web/src/lib/content/markdown.ts";
 
 const read = (f) => readFileSync(new URL(`../content/module-01/unit-01/${f}`, import.meta.url), "utf8");
 const wide = "```bash\n" + "x".repeat(300) + "\n```\n\n<script>window.ran = true</script>\n";
 let checks = 0;
 
 await withPhone(async (page) => {
+  const lesson = renderLesson("A **working tree** and another **working tree**.\n\n" + read("lesson.md") + "\n\n" + wide);
   await page.setContent(await renderView("components/views/lesson-view.tsx", "LessonView", {
     minutes: 360,
     moduleHref: "/map/m1", moduleLabel: "Module 1", label: "1.1", title: "The terminal and the filesystem",
-    lessonHtml: renderLessonMarkdown("A **working tree** and another **working tree**.\n\n" + read("lesson.md") + "\n\n" + wide), exampleHtml: renderMarkdown(read("example.md")),
+    readingKey: "test-lesson", sections: lesson.sections, projectHref: "/project/m1-p1",
+    lessonHtml: lesson.html, exampleHtml: renderMarkdown(read("example.md")),
     gpisPart: "The folder layout of the GPIS repository", read: false,
   }));
+  const nav = page.getByRole("navigation", { name: "Lesson navigation" });
+  assert.deepEqual(await nav.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href"))),
+    ["#lesson-text", "#lesson-example", "#quiz", "/project/m1-p1"]); checks++;
+  await page.getByText("See the lesson sections").click();
+  const section = page.getByRole("link", { name: "1. Why the terminal" });
+  assert.ok(await section.isVisible()); checks++;
+  const target = await section.getAttribute("href");
+  assert.equal(await page.locator(target).textContent(), "1. Why the terminal"); checks++;
   assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, "one h1: the page title"); checks++;
   assert.ok(await page.locator(".md pre").first().isVisible(), "code blocks render"); checks++;
   assert.ok(await noSideways(page), "no sideways scroll at 360px, even with a 300-character line"); checks++;
