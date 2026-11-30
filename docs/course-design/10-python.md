@@ -64,7 +64,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with writing the same marking rule in a second language; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://docs.python.org/3/tutorial/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Port a typed boundary — [Define dictionary types with TypedDict](https://docs.python.org/3.11/library/typing.html#typing.TypedDict) (read · 875 words · about 5 min)
+- Prove cross-language parity — [Compare results with pytest assertions](https://docs.pytest.org/en/stable/how-to/assert.html) (read · 2276 words · about 12 min)
+- Keep decimal boundaries — [Start with decimal strings](https://docs.python.org/3.11/library/decimal.html#quick-start-tutorial) (read · 889 words · about 5 min)
 
 
 | Section | Key idea and small example |

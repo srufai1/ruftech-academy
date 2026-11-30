@@ -1,0 +1,24 @@
+id: py-p1-own
+title: Compare generated boundaries
+version: 1.0.0
+unit: py-u1
+requires:
+- wsl
+- node
+- git
+- python
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Describe one wrong answer that passes typing
+  required: true
+  expect:
+    path: notes/py-u1.md
+    min_words: 25
+- id: vectors
+  kind: tests
+  title: Python and TypeScript agree on new boundary inputs
+  required: true
+  files:
+  - tests/parity-own.test.mjs

@@ -1,0 +1,32 @@
+id: py-p1-debug
+title: The disappearing zero
+version: 1.0.0
+unit: py-u1
+requires:
+- wsl
+- node
+- python
+lab:
+  root: disappearing-zero
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: states
+  kind: tests
+  title: Zero, blank and absence stay distinct
+  required: true
+  files:
+  - tests/states.test.mjs

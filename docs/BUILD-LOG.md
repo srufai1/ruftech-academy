@@ -427,3 +427,9 @@ The own-build and debugging checks each failed before repair and passed afterwar
 Published the release and defence, stale-release debugging lab and local recorded alternative. Opened three readings. The baseline passed history, lacked the new records and reported that the local app was missing. All five main steps passed on the completed records and local Next.js fixture. Both own-build and both debugging steps failed before the repairs and passed afterwards. A 115-second generated WAV exercised the format and duration check. The spoken defence remains a learner review.
 
 The library example served a receipt and refusal on v2, then returned the v1 schema after rollback. The staging walkthrough awaits human review. Content generation, lint, typecheck and build succeeded. All 27 offline suites and four lesson, project and checker browser suites passed. Unit 9.4 is commit e68f83a.
+
+## Python track · Unit P.1 · Python core
+
+Published the typed results port, disappearing-zero debugging lab and generated boundary comparison. Opened three readings. The baseline passed history and failed the four new steps. The solved Python implementation passed all five steps, including the exact 75.25 total and mock totals 426 and 14. Pytest printed eight passes, and strict mypy reported no issues. Both own-build and both debugging steps failed before the changes and passed afterward.
+
+The library example printed 0.30, “not recorded” and “waived”. Strict mypy accepted it. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 9.5 is commit 8c83e3e.

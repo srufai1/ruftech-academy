@@ -2539,6 +2539,51 @@
       "title": "Defend an alternative design",
       "guidance": "independent",
       "content_hash": "cd326066d394e2188d317f24fdf4abd96c03e75e6bba026fa6b66faeaa14d3cf"
+    },
+    {
+      "slug": "py-u1",
+      "kind": "unit",
+      "parent_slug": "py",
+      "position": 1,
+      "title": "Python core",
+      "guidance": "half",
+      "content_hash": "4857577af9c11192bc8e77f6c5e1702fa6e0539f61f9a04f1fdae65daee70582"
+    },
+    {
+      "slug": "py-u1-quiz",
+      "kind": "quiz",
+      "parent_slug": "py-u1",
+      "position": 1,
+      "title": "Python core",
+      "guidance": "half",
+      "content_hash": "1edee9542b65297fa767f4cfc6245a556fa178d26492e1e1bd589506e8461f87"
+    },
+    {
+      "slug": "py-p1",
+      "kind": "project",
+      "parent_slug": "py-u1",
+      "position": 2,
+      "title": "Python core",
+      "guidance": "half",
+      "content_hash": "bcc7b446de318cd5ff296c0aea8daf56d76061cef741a71ba77f3cbefbec48bd"
+    },
+    {
+      "slug": "py-p1-debug",
+      "kind": "check",
+      "parent_slug": "py-p1",
+      "position": 1,
+      "title": "The disappearing zero",
+      "guidance": "half",
+      "content_hash": "74b75fd3e92c323d099676558ed077cc7bd1efccc842f66e4d4d12cd2e9f9560"
+    },
+    {
+      "slug": "py-p1-own",
+      "kind": "check",
+      "parent_slug": "py-p1",
+      "position": 2,
+      "title": "Compare generated boundaries",
+      "guidance": "half",
+      "content_hash": "753a50c49f0ccb14a9eabb7494be01fececf13e6b582ab4c815a4bab37e71287"
     }
   ]
 }

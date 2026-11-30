@@ -1,0 +1,109 @@
+{
+  "id": "py-u1-quiz",
+  "title": "Python core",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is 49.5 out of 60 scaled to 50 under GPIS D-162?",
+      "options": [
+        "49.5",
+        "41.25",
+        "82.5",
+        "34"
+      ],
+      "answer": 1,
+      "why": "Multiply by 50 and divide by 60.",
+      "wrong": {
+        "0": "This is the raw value.",
+        "2": "This is the percentage.",
+        "3": "This is a separate exam example."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What do zero and None mean in the input?",
+      "options": [
+        "Both are missing",
+        "Both record absence",
+        "Zero should convert to None",
+        "Zero is an assessed mark and None is missing"
+      ],
+      "answer": 3,
+      "why": "The two inputs keep different facts.",
+      "wrong": {
+        "0": "A real zero still counts.",
+        "1": "ABS records an absence.",
+        "2": "This loses the recorded mark."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What ranks do [90,90,80] get under GPIS D-02?",
+      "options": [
+        "[1,1,3]",
+        "[1,1,2]",
+        "[1,2,3]",
+        "[3,1,1]"
+      ],
+      "answer": 0,
+      "why": "Two equal scores share first and leave a gap.",
+      "wrong": {
+        "1": "That is dense ranking.",
+        "2": "It breaks the tie.",
+        "3": "That matches a different input order."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What point value does an eligible mock final of 80 get?",
+      "options": [
+        "2",
+        "Highest",
+        "1",
+        "80"
+      ],
+      "answer": 2,
+      "why": "The inclusive GPIS D-80 threshold for grade 1 is 80.",
+      "wrong": {
+        "0": "Grade 2 stops below 80.",
+        "1": "This is a report-card remark.",
+        "3": "That is the final score."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What does the complete GPIS D-81 fixture return?",
+      "options": [
+        "Raw 14 and aggregate 426",
+        "Raw 426 and aggregate 14",
+        "Aggregate 6",
+        "Raw 446 and aggregate 14"
+      ],
+      "answer": 1,
+      "why": "The two totals add finals and grade points for the same subjects.",
+      "wrong": {
+        "0": "The sums are swapped.",
+        "2": "Six is the number of subjects.",
+        "3": "This includes an unselected elective."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What does a type check passing tell you?",
+      "options": [
+        "The annotated types are consistent",
+        "Every school rule is proved",
+        "Runtime inputs are trusted automatically",
+        "Every boundary has been tested"
+      ],
+      "answer": 0,
+      "why": "Run examples to verify the numbers and the school rules.",
+      "wrong": {
+        "1": "Types can permit a wrong value.",
+        "2": "Runtime validation is separate.",
+        "3": "The tool does not run every fixture."
+      }
+    }
+  ]
+}
