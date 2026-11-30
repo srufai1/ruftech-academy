@@ -13,7 +13,7 @@ units exist. `module-01/unit-01/` is the **template**. Every later unit has the 
 | `quiz.json` | 3 Quiz | 5–8 questions; every wrong answer has a reason |
 | `lab.md` | 4 Lab | The project task; steps only if guided; the checker command |
 | `debugging-lab.md` | 5 Debugging lab | Something broken on purpose; find the cause first |
-| `own-build.md` | 6 Own build | The learner's own version, in `gpis-rebuild` when it fits |
+| `own-build.md` | 6 Own build | The learner's own version, in `school-system` when it fits |
 | `review.md` | 7 Review and 8 Mastery check | Self-review checklist, GPIS comparison, questions to answer without notes |
 | `check/check.yaml` | (checker) | The check for the lab; `check/fixtures/` holds its seed and data |
 
