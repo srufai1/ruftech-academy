@@ -247,4 +247,11 @@ export const glossary = [
       ["window-function", "Window function", "A calculation that can compare nearby or related rows.", "A SQL function with an OVER clause computes across a set of rows and returns a result for each row."],
     ],
   },
+  {
+    unit: "Unit 4.6 · Losing data and getting it back",
+    terms: [
+      ["logical-backup", "Logical backup", "A portable copy of the database’s structure and data.", "A SQL or archive representation of schema definitions, rows, or both."],
+      ["replica", "Replica", "A second database that follows the first one’s changes.", "A standby server that keeps its state current by replaying the primary’s write-ahead log."],
+    ],
+  },
 ] as const;

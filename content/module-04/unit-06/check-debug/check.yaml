@@ -1,0 +1,37 @@
+id: m4-p6-debug
+title: Detect a failed or empty backup
+version: 1.0.0
+unit: m4-u6
+requires:
+- wsl
+- node
+lab:
+  root: backup-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: failed
+  kind: tests
+  title: A dump failure does not publish a backup
+  required: true
+  files:
+  - tests/failure.test.mjs
+- id: data
+  kind: tests
+  title: A successful command requests schema and data
+  required: true
+  files:
+  - tests/data.test.mjs

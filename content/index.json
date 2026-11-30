@@ -1207,6 +1207,60 @@
       "title": "Historical roster and subject summary",
       "guidance": "half",
       "content_hash": "e8fb4bc8adbe6ff29db809992e4a518329213d716c292713f50e0d43284e477c"
+    },
+    {
+      "slug": "m4-u6",
+      "kind": "unit",
+      "parent_slug": "m4",
+      "position": 6,
+      "title": "Losing data and getting it back",
+      "guidance": "half",
+      "content_hash": "276ba175624717f0d6dec555c89ec896179852cc8d21ce63b6f4182b36b5f6ab"
+    },
+    {
+      "slug": "m4-u6-quiz",
+      "kind": "quiz",
+      "parent_slug": "m4-u6",
+      "position": 1,
+      "title": "Recovery and replicas",
+      "guidance": "half",
+      "content_hash": "0f9135d22511c56cb4449cb3834df638bafd63295db0fc2a336f6c8c1164eb8b"
+    },
+    {
+      "slug": "m4-p6",
+      "kind": "project",
+      "parent_slug": "m4-u6",
+      "position": 2,
+      "title": "Backup and restore",
+      "guidance": "half",
+      "content_hash": "5dc5c8cdd05c3421d7e6e7d1e03ad15e5007339ed9ce87802f88c1154edbda9f"
+    },
+    {
+      "slug": "m4-p6-debug",
+      "kind": "check",
+      "parent_slug": "m4-p6",
+      "position": 1,
+      "title": "Detect a failed or empty backup",
+      "guidance": "half",
+      "content_hash": "be4b19c6785f01efef2e6151389ed067880e99edeadddd9c7fca3f9431b876fc"
+    },
+    {
+      "slug": "m4-p6-own",
+      "kind": "check",
+      "parent_slug": "m4-p6",
+      "position": 2,
+      "title": "Monthly restore check",
+      "guidance": "half",
+      "content_hash": "b1ef9787d676d389c989209fc8020b932ba2413766e969f48e8cc10df214341d"
+    },
+    {
+      "slug": "m4-p6-docker",
+      "kind": "check",
+      "parent_slug": "m4-p6",
+      "position": 3,
+      "title": "Streaming replica",
+      "guidance": "half",
+      "content_hash": "057432af7453430372d5cb5f0a7fe69790291c736f78f81d229cd5648e25d84a"
     }
   ]
 }

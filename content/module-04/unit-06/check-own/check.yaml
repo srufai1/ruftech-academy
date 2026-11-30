@@ -1,0 +1,38 @@
+id: m4-p6-own
+title: Monthly restore check
+version: 1.0.0
+unit: m4-u6
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: script
+  kind: files
+  title: Executable restore-check script
+  required: true
+  expect:
+  - path: scripts/restore-check.sh
+    type: file
+    mode_any_of:
+    - '700'
+    - '750'
+    - '755'
+- id: monthly
+  kind: doc
+  title: A recorded monthly restore drill
+  required: true
+  expect:
+    path: docs/db/recovery.md
+    headings:
+    - '## Monthly drill'
+    min_words_per_heading: 12
+- id: matching-and-missing
+  kind: tests
+  title: An archive can be compared and a missing table is flagged
+  required: true
+  files:
+  - tests/restore.test.mjs

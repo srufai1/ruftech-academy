@@ -1038,7 +1038,16 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a spare copy that also receives mistaken deletions; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.postgresql.org/docs/current/tutorial.html) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Notice how data can disappear — [Why PostgreSQL needs recoverable backups](https://www.postgresql.org/docs/current/backup.html) (read · 168 words · about 1 min)
+- Take a logical backup — [Logical backup with pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) (read · 6661 words · about 34 min)
+- Measure two times — [Recovery objectives](https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide) (read · 2864 words · about 15 min)
+- Inspect before copying back — [Restore from an archive with pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) (read · 3862 words · about 20 min)
+- Follow a primary server — [Warm standby and streaming replication](https://www.postgresql.org/docs/current/warm-standby.html) (read · 5473 words · about 28 min)
+- Choose an earlier recovery point — [Archive and replay the write-ahead log](https://www.postgresql.org/docs/current/continuous-archiving.html) (read · 7227 words · about 37 min)
+- Keep archives private — [Keep private practice files out of Git](https://git-scm.com/docs/gitignore) (read · 1351 words · about 7 min)
+- Prove a school backup is usable — [Protect database data with encryption](https://www.postgresql.org/docs/current/encryption-options.html) (read · 665 words · about 4 min)
 
 
 | § | Section | Key ideas |

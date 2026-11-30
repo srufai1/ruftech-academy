@@ -413,6 +413,30 @@
       "version": "1.0.0",
       "sha256": "e8fb4bc8adbe6ff29db809992e4a518329213d716c292713f50e0d43284e477c",
       "unit": "m4-u5"
+    },
+    {
+      "id": "m4-p6",
+      "version": "1.0.0",
+      "sha256": "8737f3f9a3ba73870df0551e2ef842ef62dc721c5ce61f15ae1d7d3777d01754",
+      "unit": "m4-u6"
+    },
+    {
+      "id": "m4-p6-debug",
+      "version": "1.0.0",
+      "sha256": "be4b19c6785f01efef2e6151389ed067880e99edeadddd9c7fca3f9431b876fc",
+      "unit": "m4-u6"
+    },
+    {
+      "id": "m4-p6-own",
+      "version": "1.0.0",
+      "sha256": "b1ef9787d676d389c989209fc8020b932ba2413766e969f48e8cc10df214341d",
+      "unit": "m4-u6"
+    },
+    {
+      "id": "m4-p6-docker",
+      "version": "1.0.0",
+      "sha256": "057432af7453430372d5cb5f0a7fe69790291c736f78f81d229cd5648e25d84a",
+      "unit": "m4-u6"
     }
   ]
 }

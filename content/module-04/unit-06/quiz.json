@@ -1,0 +1,109 @@
+{
+  "id": "m4-u6-quiz",
+  "title": "Recovery and replicas",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A committed delete runs on the primary. What does a streaming replica eventually show?",
+      "options": [
+        "The old rows remain indefinitely",
+        "The same deletion",
+        "A warning instead of changed rows",
+        "Only changes that were intentional"
+      ],
+      "answer": 1,
+      "why": "It replays the committed change.",
+      "wrong": {
+        "0": "Replication follows the primary.",
+        "2": "The change itself is replayed.",
+        "3": "It cannot infer intent."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "An 08:00 backup is restored after a 10:40 failure. Which writes can be missing?",
+      "options": [
+        "No writes",
+        "Every change since yesterday",
+        "Only tables named in the failure message",
+        "Changes made after the backup and before the failure"
+      ],
+      "answer": 3,
+      "why": "That archive only includes its captured state.",
+      "wrong": {
+        "0": "The archive predates later writes.",
+        "1": "The 08:00 state is available.",
+        "2": "The archive cannot contain later changes to any table."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What is the measured restore time in this drill?",
+      "options": [
+        "Time from failure to verified recovery",
+        "How long the dump took",
+        "How old the backup is",
+        "How long an archive is retained"
+      ],
+      "answer": 0,
+      "why": "It includes the work needed to make the service usable again.",
+      "wrong": {
+        "1": "That measures creation.",
+        "2": "That measures age.",
+        "3": "Retention is a separate policy."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Why keep backups/ out of Git?",
+      "options": [
+        "Every archive exceeds Git’s file size limit",
+        "Compression would make it safe to commit",
+        "An archive may hold the school’s private data",
+        "Only the file extension matters"
+      ],
+      "answer": 2,
+      "why": "Its contents can remain in repository history.",
+      "wrong": {
+        "0": "Even a tiny archive can expose data.",
+        "1": "Compression changes size.",
+        "3": "Changing an extension does not remove contents."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What is the first safe restore step for one damaged table?",
+      "options": [
+        "Drop the current table",
+        "Restore beside it and compare",
+        "Replace the entire database immediately",
+        "Rerun every migration"
+      ],
+      "answer": 1,
+      "why": "Keep the current data available while checking the backup.",
+      "wrong": {
+        "0": "That removes evidence and good rows.",
+        "2": "Other tables could lose newer good changes.",
+        "3": "Schema changes do not recreate lost records."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why practise a restore even when the backup job reports success?",
+      "options": [
+        "A restore verifies the archive and measures recovery time",
+        "Backups can only be used once",
+        "To consume the storage quota",
+        "A restore is unnecessary"
+      ],
+      "answer": 0,
+      "why": "A success log cannot prove that rows can be recovered.",
+      "wrong": {
+        "1": "Reading an archive does not consume it.",
+        "2": "The drill is for recovery evidence.",
+        "3": "An untested archive can fail when needed."
+      }
+    }
+  ]
+}

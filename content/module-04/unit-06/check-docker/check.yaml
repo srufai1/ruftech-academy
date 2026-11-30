@@ -1,0 +1,22 @@
+id: m4-p6-docker
+title: Streaming replica
+version: 1.0.0
+unit: m4-u6
+requires:
+- wsl
+- node
+- docker
+pass: all-required
+steps:
+- id: replica-running
+  kind: tests
+  title: The second server is in recovery
+  required: true
+  files:
+  - tests/running.test.mjs
+- id: replica-follows
+  kind: tests
+  title: A new isolated practice row reaches the replica
+  required: true
+  files:
+  - tests/follow.test.mjs

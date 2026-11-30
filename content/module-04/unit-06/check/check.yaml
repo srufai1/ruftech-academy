@@ -1,0 +1,100 @@
+id: m4-p6
+title: Backup and restore
+version: 1.0.0
+unit: m4-u6
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: backups-ignored
+  kind: tests
+  title: Git ignores backups and tracks no archive
+  required: true
+  files:
+  - tests/ignore.test.mjs
+- id: backup-script
+  kind: files
+  title: Executable backup shell script
+  required: true
+  expect:
+  - path: scripts/backup.sh
+    type: file
+    mode_any_of:
+    - '700'
+    - '750'
+    - '755'
+- id: backup-script-refuses
+  kind: tests
+  title: Missing connection value is refused
+  required: true
+  run:
+    command: LAB_DATABASE_URL= ./scripts/backup.sh
+    cwd: project
+    timeout_seconds: 15
+    expect_exit: 1
+- id: recovery-doc
+  kind: doc
+  title: The two measured recovery times and evidence
+  required: true
+  expect:
+    path: docs/db/recovery.md
+    headings:
+    - '## Backup'
+    - '## What I deleted'
+    - '## Restore'
+    - '## Data-loss window'
+    - '## Restore time'
+    - '## What could not come back'
+    - '## Replica'
+    min_words_per_heading: 25
+- id: drill-table
+  kind: sql
+  title: The recovery exercise has its own table
+  required: true
+  queries:
+  - sql: 'select count(*)::int as n from information_schema.tables
+
+      where table_schema=''public'' and table_name=''recovery_drill'''
+    expect_rows:
+    - n: 1
+- id: restored-rows
+  kind: sql
+  title: Restored IDs and original notes
+  required: true
+  queries:
+  - sql: 'select id::int,note from public.recovery_drill
+
+      where id between 1 and 10 order by id'
+    expect_rows:
+    - id: 1
+      note: drill row 1
+    - id: 2
+      note: drill row 2
+    - id: 3
+      note: drill row 3
+    - id: 4
+      note: drill row 4
+    - id: 5
+      note: drill row 5
+    - id: 6
+      note: drill row 6
+    - id: 7
+      note: drill row 7
+    - id: 8
+      note: drill row 8
+    - id: 9
+      note: drill row 9
+    - id: 10
+      note: drill row 10
+- id: lost-rows-honest
+  kind: sql
+  title: The restore did not invent unbacked records
+  required: true
+  queries:
+  - sql: select count(*)::int as n from public.recovery_drill where id in (11,12)
+    expect_rows:
+    - n: 0

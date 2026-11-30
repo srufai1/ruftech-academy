@@ -231,3 +231,11 @@ Published the current roll, competition positions, historical roster and report 
 The inherited schema failed all ten main steps. The solved in-memory project passed all ten main and three own-build steps. The fresh debugging fixture put four pupils in a two-pupil ranking and split a tie. The repaired check passed all three steps. The sports example ran in psql with 50,000 generated times. The lookup changed from a sequential scan discarding 50,005 rows to an index scan returning one row. Tied runners shared first place.
 
 Content generation wrote 125 items and 69 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.4 is commit 7bae128.
+
+## Module 4 · Unit 4.6 · Losing data and getting it back
+
+Published the backup and restore drill and a separate live Docker replica check. Opened eight topic readings. The fresh project failed all seven main steps, all three own-build steps and both Docker steps. On local PostgreSQL 17.12, I archived IDs 1–10, added 11 and 12, deleted IDs 4–12 and restored the archived rows beside the damaged table. The main check confirmed all ten original rows and no 11 or 12. The own-build check accepted a complete archive, refused an incomplete one and left no scratch schema. The seeded backup script failed all three debugging steps before repair.
+
+The two Docker steps passed on a live primary and standby. The standby followed 100 rows and then 50, and the direct write was refused as read-only. The printed walkthrough includes the observed 118 ms and 98 ms delays. The guided example restored 20 notes and confirmed that the three later notes were absent.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.5 is commit 07f28b5. The clean WSL and hosted practice walkthroughs remain in OWNER-QUESTIONS.md.
