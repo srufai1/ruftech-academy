@@ -353,3 +353,9 @@ The library example printed “catalogue valid” with exit 0 and “missing tit
 Published the deployment milestone, stale-alias debugging lab and rollback drill. Opened four section readings. All nine main steps passed on the local Next.js fixture and synthetic evidence files. The empty fixture lacked plans and deliverables, and the local app showed a prerequisite. A plan committed with the first deliverables failed the ancestry test. Both debugging and both own-build steps failed initially and passed after repair.
 
 The timetable rehearsal returned status 200 for v1, v2, the repeated v2 and the restored v1. The hosted review and practice sign-in are in OWNER-QUESTIONS.md. Content generation, lint, typecheck and build succeeded. All 27 offline suites and four lesson, project and checker browser suites passed. Unit 7.3 is commit cd22f66.
+
+## Module 7 · Unit 7.5 · Web stack debugging
+
+Published the three-fault stack, supplied-log path, stale-mount debugging lab and layer-specific incident cards. Opened three readings. The fresh written check failed all three steps, and the unstarted Docker check failed. The live stack reproduced the wrong-route 404, denied config read, and exhausted pool after one successful request. After the repairs and full restart, the checker verified new start times and three successful queries through the proxy. The written, debugging and own-build checks passed on their repaired copies.
+
+The label printer reported EACCES and then printed “Library shelf 4” after the owner read bit was restored. The Docker image uses Debian’s node-pg package. The container’s npm download could not verify the proxy certificate. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.4 is commit 7d2324d.

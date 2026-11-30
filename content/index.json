@@ -1990,6 +1990,60 @@
       "title": "Drill a staging rollback",
       "guidance": "independent",
       "content_hash": "c1042d2e7f7aa31f55a2beef01a9140b943fe9fbb92b9b69949fb43f60240c74"
+    },
+    {
+      "slug": "m7-u5",
+      "kind": "unit",
+      "parent_slug": "m7",
+      "position": 5,
+      "title": "Web stack debugging",
+      "guidance": "independent",
+      "content_hash": "89407be1b8e1d29859516793307a1a2e6dd6f1ad468b97ccbeb762c34b1c85ad"
+    },
+    {
+      "slug": "m7-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "m7-u5",
+      "position": 1,
+      "title": "Web stack debugging",
+      "guidance": "independent",
+      "content_hash": "8f197633ccbe11c7a62127558bf207a2be941d3b0823b36260b981d78a64eb11"
+    },
+    {
+      "slug": "m7-p5",
+      "kind": "project",
+      "parent_slug": "m7-u5",
+      "position": 2,
+      "title": "Web stack debugging",
+      "guidance": "independent",
+      "content_hash": "95d81223f857dea4d19040bd3342b023b90b43b72470c5196919002d3eb43263"
+    },
+    {
+      "slug": "m7-p5-debug",
+      "kind": "check",
+      "parent_slug": "m7-p5",
+      "position": 1,
+      "title": "Yesterday’s config",
+      "guidance": "independent",
+      "content_hash": "5f90165ebb67807ea1eadc43cb8ebd51684b1e4cd7713da5873a791a693872fa"
+    },
+    {
+      "slug": "m7-p5-own",
+      "kind": "check",
+      "parent_slug": "m7-p5",
+      "position": 2,
+      "title": "Write layer-specific incident cards",
+      "guidance": "independent",
+      "content_hash": "251d2d2f2084f69b9d28b60ab796c630a52ea074eaa9cfd90b64f1ddd29ade4a"
+    },
+    {
+      "slug": "m7-p5-docker",
+      "kind": "check",
+      "parent_slug": "m7-p5",
+      "position": 3,
+      "title": "Verify the live stack after restart",
+      "guidance": "independent",
+      "content_hash": "e0380deaa251e10e59ef8aae7d746c8f359c1f8354eccb98756940414d6b726d"
     }
   ]
 }

@@ -1,0 +1,45 @@
+id: m7-p5
+title: Web stack debugging
+version: 1.0.0
+unit: m7-u5
+requires:
+- wsl
+- node
+lab:
+  root: stack
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Stack, start script and written evidence
+  required: true
+  expect:
+  - path: diagnosis.md
+    type: file
+  - path: compose.yaml
+    type: file
+  - path: start.sh
+    type: file
+    mode: '755'
+  - path: repaired-map.csv
+    type: file
+- id: diagnosis
+  kind: doc
+  title: Record the reasoning and repeatable verification
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 20
+- id: logs
+  kind: tests
+  title: Identify the expected layer and repaired result for each supplied log
+  required: true
+  files:
+  - tests/logs.test.mjs

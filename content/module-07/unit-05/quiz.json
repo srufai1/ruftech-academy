@@ -1,0 +1,109 @@
+{
+  "id": "m7-u5-quiz",
+  "title": "Web stack debugging",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A service port is open. What still needs checking?",
+      "options": [
+        "It proves database access",
+        "The query result",
+        "It proves the upstream path",
+        "It proves a restart happened"
+      ],
+      "answer": 1,
+      "why": "A listening socket does not read configuration or prove the database result.",
+      "wrong": {
+        "0": "A socket is one boundary.",
+        "2": "Check the actual request.",
+        "3": "Use service start evidence."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The proxy returns 404. What do you compare first?",
+      "options": [
+        "Increase the pool",
+        "Change the fixture mode",
+        "Reset the database",
+        "Upstream route and request"
+      ],
+      "answer": 3,
+      "why": "The route evidence distinguishes a missing endpoint from service or data failures.",
+      "wrong": {
+        "0": "That is a different layer.",
+        "1": "A route error happens before file access in the exercise.",
+        "2": "That would destroy context."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A GPIS account remains locked 29 minutes after the fifth failed attempt. How should you classify this?",
+      "options": [
+        "Expected within the D-170 30-minute window",
+        "Restart the database",
+        "Extend the lock",
+        "Treat it as a pool timeout"
+      ],
+      "answer": 0,
+      "why": "The observed time is inside the specified lock.",
+      "wrong": {
+        "1": "The database restart does not explain the time.",
+        "2": "The deadline stays fixed.",
+        "3": "The login lock and the pool are separate."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The app cannot read its config. What repair do you test?",
+      "options": [
+        "Make it world writable",
+        "Change the port",
+        "Read access for the app identity",
+        "Ignore the read error"
+      ],
+      "answer": 2,
+      "why": "The permitted user needs a scoped read.",
+      "wrong": {
+        "0": "Write access for everyone is excessive.",
+        "1": "The port does not change file access.",
+        "3": "The config still cannot load."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "The connection pool is exhausted after one request. What should the app do?",
+      "options": [
+        "Open unlimited connections",
+        "Release the borrowed connection",
+        "Hide the pool warning",
+        "Increase the user’s idle time"
+      ],
+      "answer": 1,
+      "why": "Cleanup returns the connection for the next request.",
+      "wrong": {
+        "0": "That can exhaust the database.",
+        "2": "The pool still has no free connection.",
+        "3": "The staff timer is separate."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Docker is unavailable. What evidence can you complete?",
+      "options": [
+        "The supplied-log diagnosis",
+        "Claim a live repair",
+        "Use a real system",
+        "Skip all written work"
+      ],
+      "answer": 0,
+      "why": "The written path verifies diagnostic reasoning.",
+      "wrong": {
+        "1": "The live result needs running containers.",
+        "2": "The lab specifies a synthetic target.",
+        "3": "The main check has an offline path."
+      }
+    }
+  ]
+}

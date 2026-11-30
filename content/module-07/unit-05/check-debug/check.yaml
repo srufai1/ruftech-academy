@@ -1,0 +1,31 @@
+id: m7-p5-debug
+title: Yesterday’s config
+version: 1.0.0
+unit: m7-u5
+requires:
+- wsl
+- node
+lab:
+  root: yesterdays-config
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: mount
+  kind: tests
+  title: Restart reads the approved fixture
+  required: true
+  files:
+  - tests/mount.test.mjs

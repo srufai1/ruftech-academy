@@ -686,7 +686,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with tracing a missing notice from printer to classroom; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Trace a working request — [Service discovery in Docker Compose](https://docs.docker.com/compose/how-tos/networking/) (read · 1988 words · about 10 min)
+- Localise three failures — [Borrow and release database connections](https://node-postgres.com/features/pooling) (read · 631 words · about 4 min)
+- Prove recovery — [Test and treat each candidate cause](https://sre.google/sre-book/effective-troubleshooting/#test-and-treat-EvsWceuj) (read · 498 words · about 3 min)
 
 
 | Section | Key idea and small example |

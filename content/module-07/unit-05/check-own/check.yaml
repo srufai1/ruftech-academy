@@ -1,0 +1,23 @@
+id: m7-p5-own
+title: Write layer-specific incident cards
+version: 1.0.0
+unit: m7-u5
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record an input and the difference from GPIS
+  required: true
+  expect:
+    path: notes/m7-u5.md
+    min_words: 25
+- id: cards
+  kind: tests
+  title: Three layer-specific incident cards are complete
+  required: true
+  files:
+  - tests/cards.test.mjs

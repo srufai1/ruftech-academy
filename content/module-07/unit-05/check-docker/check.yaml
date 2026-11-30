@@ -1,0 +1,16 @@
+id: m7-p5-docker
+title: Verify the live stack after restart
+version: 1.0.0
+unit: m7-u5
+requires:
+- wsl
+- node
+- docker
+pass: all-required
+steps:
+- id: health
+  kind: tests
+  title: Three working health queries after restart
+  required: true
+  files:
+  - tests/health.test.mjs
