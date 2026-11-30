@@ -1,0 +1,23 @@
+id: m5-p3-own
+title: Preview summary by class
+version: 1.0.0
+unit: m5-u3
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: summary
+  kind: tests
+  title: Per-class results retain the original skipped spreadsheet rows
+  required: true
+  files:
+  - tests/summary.test.mjs
+- id: comparison
+  kind: doc
+  title: Explain the preview summary and compare it with GPIS
+  required: true
+  expect:
+    path: notes/m5-u3.md
+    min_words: 12

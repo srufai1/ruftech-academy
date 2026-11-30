@@ -1,0 +1,49 @@
+id: m5-p3
+title: Student import
+version: 1.0.0
+unit: m5-u3
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Workbook preview and confirmation code
+  required: true
+  expect:
+  - path: src/lib/import/preview.ts
+    type: file
+  - path: src/lib/import/confirm.ts
+    type: file
+- id: history
+  kind: git
+  title: Committed work has no private credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: preview
+  kind: tests
+  title: Workbook errors, defaults and optional columns
+  required: true
+  files:
+  - tests/preview.test.mjs
+- id: confirm
+  kind: tests
+  title: Owner-bound confirmation and atomic failure
+  required: true
+  files:
+  - tests/confirm.test.mjs
+- id: phone
+  kind: tests
+  title: Phone-only updates with identity recheck and audit
+  required: true
+  files:
+  - tests/phone.test.mjs

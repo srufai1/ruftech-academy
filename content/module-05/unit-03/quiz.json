@@ -1,0 +1,109 @@
+{
+  "id": "m5-u3-quiz",
+  "title": "Workbook preview and commit",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The Status header is absent. What does the preview explain under D-45 and D-149 §6?",
+      "options": [
+        "Guess a status silently",
+        "Active is the default and an enrolment is created",
+        "Refuse the file",
+        "Create a withdrawn pupil"
+      ],
+      "answer": 1,
+      "why": "The operator can see the default before confirming.",
+      "wrong": {
+        "0": "A default affects what will be written.",
+        "2": "Status is optional.",
+        "3": "The default is active."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Will J.H.S 3 match the class JHS 3 under D-45?",
+      "options": [
+        "Create a separate class",
+        "Choose the nearest existing class",
+        "Refuse every label containing a dot",
+        "Yes, both have the same canonical key"
+      ],
+      "answer": 3,
+      "why": "The comparison ignores casing, spacing and punctuation.",
+      "wrong": {
+        "0": "The canonical key is already present.",
+        "1": "Matching uses equality after normalisation.",
+        "2": "Punctuation is ignored for class comparison."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A full name has one word. What happens under D-46?",
+      "options": [
+        "The row is flagged with a name error",
+        "Duplicate the word as surname",
+        "Move the word into middle name",
+        "Guess a surname from the class"
+      ],
+      "answer": 0,
+      "why": "The rule needs a first word and a remaining surname.",
+      "wrong": {
+        "1": "That invents an identity detail.",
+        "2": "The import does not infer a middle name.",
+        "3": "The class does not identify a surname."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Class is missing from the workbook headers. What may be written?",
+      "options": [
+        "Rows with clear names",
+        "Every pupil in the current class",
+        "Nothing",
+        "All rows except the first data row"
+      ],
+      "answer": 2,
+      "why": "A missing required header is a file-level error.",
+      "wrong": {
+        "0": "Names do not supply the missing column.",
+        "1": "The input gives no class.",
+        "3": "The header applies to every row."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "One of three rows has an ambiguous birthday. How does amended D-51 handle it?",
+      "options": [
+        "Reject every valid row",
+        "Name the skipped row and keep the valid rows eligible to commit",
+        "Swap day and month automatically",
+        "Use today’s date"
+      ],
+      "answer": 1,
+      "why": "The bad date is neither guessed nor written.",
+      "wrong": {
+        "0": "The amendment allows valid rows through.",
+        "2": "Both interpretations may be valid.",
+        "3": "That would invent a birth date."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "A permanent Student ID and birth date match every name word. What may the D-223 path change?",
+      "options": [
+        "Only the parent phone number",
+        "The date of birth",
+        "The current class",
+        "Every imported profile field"
+      ],
+      "answer": 0,
+      "why": "An applied change gets an immutable audit entry.",
+      "wrong": {
+        "1": "Birth date is an identity check.",
+        "2": "This path does not create a membership.",
+        "3": "The permission is deliberately narrow."
+      }
+    }
+  ]
+}

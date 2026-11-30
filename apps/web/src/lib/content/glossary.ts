@@ -267,4 +267,10 @@ export const glossary = [
       ["transaction", "Transaction", "A group of changes that can succeed or roll back together.", "A database unit of work with one commit boundary."],
     ],
   },
+  {
+    unit: "Unit 5.3 · Student import",
+    terms: [
+      ["canonical-key", "Canonical key", "The standard form used to compare two labels.", "A derived value used for equality after applying a specified normalisation rule."],
+    ],
+  },
 ] as const;

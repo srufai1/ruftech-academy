@@ -399,7 +399,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with checking a pile of forms before filing any; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://supabase.com/docs/guides/database) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Separate a file error from a row error — [Read XLSX workbooks with ExcelJS](https://github.com/exceljs/exceljs/tree/v4.4.0#reading-xlsx) (read · 124 words · about 1 min)
+- Match names and classes carefully — [Split a string with a separator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) (read · 1613 words · about 9 min)
+- Confirm the exact preview once — [Row-level locks during confirmation](https://www.postgresql.org/docs/current/explicit-locking.html) (read · 2731 words · about 14 min)
 
 
 | Section | Key idea and small example |

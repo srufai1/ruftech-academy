@@ -257,3 +257,11 @@ The debugging seed left one pupil without a membership and failed both steps. Bo
 The regression run exposed that unit 4.4’s authorisation wrappers required Admin claims for earlier move and withdrawal tests. Updated the main and own checks for 4.2 and the main check for 4.3 to version 1.0.1. All their required steps passed on the extended schema. The required 4.1 steps also passed. Its optional initial no-policy check reports policies after unit 4.4 as designed.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and the lesson, project and checker action browser suites passed. Unit 5.1 is commit 6ce065a.
+
+## Module 5 · Unit 5.3 · Student import
+
+Published the workbook import, moving-date debugging exercise and per-class preview summary. Opened and measured three section readings. The main check uses four real XLSX workbooks and an isolated transactional store. It verified exact row numbers, the active default, rejected token reuse, transaction rollback and one audited phone change. The stale identity fixture produced a skip without a write.
+
+The inherited project passed only its history check. The completed work passed all five main and both own-build steps. The two debugging steps failed before the repair and passed afterward with both locale choices. The catalogue example refused a workbook missing Price, identified sheet row 3, created two entries and preserved an existing ISBN when it appeared before confirmation.
+
+Content generation wrote 146 items and 82 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 5.2 is commit b0c2341.

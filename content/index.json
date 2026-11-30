@@ -1351,6 +1351,51 @@
       "title": "Admission receipt after clearance",
       "guidance": "half",
       "content_hash": "383d3b5fda9c95d8b2c6deace58203a77b678faee2440579a1dcd9d898d40b42"
+    },
+    {
+      "slug": "m5-u3",
+      "kind": "unit",
+      "parent_slug": "m5",
+      "position": 3,
+      "title": "Student import",
+      "guidance": "half",
+      "content_hash": "d98f41c1760d37ad673c22d7216542de0466eb445ce4bfa5c7aed4756144107a"
+    },
+    {
+      "slug": "m5-u3-quiz",
+      "kind": "quiz",
+      "parent_slug": "m5-u3",
+      "position": 1,
+      "title": "Workbook preview and commit",
+      "guidance": "half",
+      "content_hash": "06811b5e28f2fef873264c8553ff03b7e6b1ce3892899c841d7630e33070329c"
+    },
+    {
+      "slug": "m5-p3",
+      "kind": "project",
+      "parent_slug": "m5-u3",
+      "position": 2,
+      "title": "Student import",
+      "guidance": "half",
+      "content_hash": "5c44706fafbfd85085e52265d6112d2bce752b82fe2a245e94537fbca3d66b68"
+    },
+    {
+      "slug": "m5-p3-debug",
+      "kind": "check",
+      "parent_slug": "m5-p3",
+      "position": 1,
+      "title": "An ambiguous birthday",
+      "guidance": "half",
+      "content_hash": "0a1e36cc90752bc76304e3bb1bdc4e48a5ad12115aaca2a8ceac3df2e2163601"
+    },
+    {
+      "slug": "m5-p3-own",
+      "kind": "check",
+      "parent_slug": "m5-p3",
+      "position": 2,
+      "title": "Preview summary by class",
+      "guidance": "half",
+      "content_hash": "be826a21d7431f32944d122b8ef4a8472b986fd70b182e96be838338334843f3"
     }
   ]
 }

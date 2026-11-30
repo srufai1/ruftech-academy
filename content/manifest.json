@@ -473,6 +473,24 @@
       "version": "1.0.0",
       "sha256": "383d3b5fda9c95d8b2c6deace58203a77b678faee2440579a1dcd9d898d40b42",
       "unit": "m5-u2"
+    },
+    {
+      "id": "m5-p3",
+      "version": "1.0.0",
+      "sha256": "f02a1047d9dc278e67b2efc731e21a468ab65069d86c40b3d62181c9adcb8c23",
+      "unit": "m5-u3"
+    },
+    {
+      "id": "m5-p3-debug",
+      "version": "1.0.0",
+      "sha256": "0a1e36cc90752bc76304e3bb1bdc4e48a5ad12115aaca2a8ceac3df2e2163601",
+      "unit": "m5-u3"
+    },
+    {
+      "id": "m5-p3-own",
+      "version": "1.0.0",
+      "sha256": "be826a21d7431f32944d122b8ef4a8472b986fd70b182e96be838338334843f3",
+      "unit": "m5-u3"
     }
   ]
 }
