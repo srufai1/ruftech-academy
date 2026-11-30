@@ -446,8 +446,10 @@ Build one unit at a time, in position order. For each unit:
 
 1. `unit.md` (front matter from the module file).
 2. `check/`: fixtures and seed first, then `check.yaml`, then tests.
-3. **Prove the check**: on a fresh seed (or an empty project) every required step fails; on a
-   solved copy every required step passes. Keep the solved copy outside the repository.
+3. **Prove the check**: the overall check fails on a fresh seed (or empty project). A
+   required integrity step may already pass on a sound seed. Damage the protected input
+   in a separate copy and show that the integrity step refuses it. Every required step
+   passes on the solved copy. Keep the damaged and solved copies outside the repository.
 4. `lab.md`, then `debugging-lab.md` and `own-build.md`.
 5. `lesson.md`, `example.md` (run every command of the example yourself).
 6. `quiz.json`, `review.md`.
@@ -457,8 +459,9 @@ Build one unit at a time, in position order. For each unit:
 
 - [ ] all nine files exist and `npm test` is green;
 - [ ] `index.json` and `manifest.json` are rebuilt and committed;
-- [ ] the check fails on the start state and passes on a solved state, and both runs are
-      pasted in the commit message or the report;
+- [ ] the overall check fails on the start state and passes on a solved state. Any
+      integrity step that protects seeded input also fails on a damaged copy. Record
+      these runs in the commit message or the report;
 - [ ] every requirement in `lab.md` is covered by a step or marked "(self-review)";
 - [ ] every message says what is wrong and none says how to fix it;
 - [ ] every command in `example.md` was run and its output matches;

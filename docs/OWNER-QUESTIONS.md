@@ -3,7 +3,7 @@
 ## Owner's answers (30 November 2026)
 
 1. **Fresh checks:** yes. The overall check must fail on a fresh seed; integrity steps are
-   proven on damaged copies. Update guide §14 wording. *(to do)*
+   proven on damaged copies. Update guide §14 wording. *(done)*
 2. **WSL walkthrough:** the owner does it. Open.
 3. **Hosted module 4:** the owner tests it on a separate throw-away Supabase project. Open.
 4. **Unit 4.3 decimals:** keep `numeric(5,2)`; reject extra decimals in the input parser, as in
