@@ -403,3 +403,9 @@ Published the capstone scope, two-workstream debugging lab and sponsor brief. Op
 Clarified that unit 8.2 requires complete input as a course exercise. GPIS D-81 and D-89 allow totals for some incomplete slips and allow authorised individual issue with confirmation. The calculator's checker contract stays the same. The capstone verifies the complete issue and a missing-core case. The owner question records the remaining parity choice.
 
 Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.5 is commit 7c51ff0.
+
+## Module 9 · Unit 9.2 · MVP specification
+
+Published the specification and acceptance contracts, wrong-sitting debugging lab and refusal and empty-state exercise. Opened three readings. The baseline passed history and failed the new steps. The solved specification passed all four steps while its unbuilt feature assertions were still red. A skipped test failed the contracts check. Both own-build and both debugging steps failed first and passed after the fixes.
+
+The returns example issued a receipt for the known copy, left the loan open for the unknown copy and failed the stated assertion for the unbuilt action. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 9.1 is commit c4e7156.

@@ -1,0 +1,23 @@
+id: m9-p2-own
+title: Design refusal and empty states
+version: 1.0.0
+unit: m9-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the cases and difference from GPIS
+  required: true
+  expect:
+    path: notes/m9-u2.md
+    min_words: 25
+- id: states
+  kind: tests
+  title: Both states name an observable story outcome
+  required: true
+  files:
+  - tests/states.test.mjs

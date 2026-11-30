@@ -2359,6 +2359,51 @@
       "title": "Explain the proposal to a sponsor",
       "guidance": "independent",
       "content_hash": "3be4890aa5fd2117ae1dea17d6df59b7e787959209bf74d07c21ec9c0633b165"
+    },
+    {
+      "slug": "m9-u2",
+      "kind": "unit",
+      "parent_slug": "m9",
+      "position": 2,
+      "title": "MVP specification",
+      "guidance": "independent",
+      "content_hash": "198b4823c30e8b154df40460bda81a2595326cc7e749f14fcdf9705a6fa03d1f"
+    },
+    {
+      "slug": "m9-u2-quiz",
+      "kind": "quiz",
+      "parent_slug": "m9-u2",
+      "position": 1,
+      "title": "MVP specification",
+      "guidance": "independent",
+      "content_hash": "214e39444102b0adc560189ae7401f811c7666b5b6a9a1e6e59276266faa8e8e"
+    },
+    {
+      "slug": "m9-p2",
+      "kind": "project",
+      "parent_slug": "m9-u2",
+      "position": 2,
+      "title": "MVP specification",
+      "guidance": "independent",
+      "content_hash": "7bf66480b1c7159e34471d06b55e66d1f51f01954e5522aac9166234d47157d3"
+    },
+    {
+      "slug": "m9-p2-debug",
+      "kind": "check",
+      "parent_slug": "m9-p2",
+      "position": 1,
+      "title": "The shape that lost the sitting",
+      "guidance": "independent",
+      "content_hash": "d6429b4b8d770fc7293615cce784565835ea2d75fa38a6d93e7862620a3562ae"
+    },
+    {
+      "slug": "m9-p2-own",
+      "kind": "check",
+      "parent_slug": "m9-p2",
+      "position": 2,
+      "title": "Design refusal and empty states",
+      "guidance": "independent",
+      "content_hash": "a54cc7743b7245d09769db88df3650e2e308f7645a3a84b995f4ece29fd4e980"
     }
   ]
 }

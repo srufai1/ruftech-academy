@@ -1,0 +1,109 @@
+{
+  "id": "m9-u2-quiz",
+  "title": "MVP specification",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "How many eligible electives count with all cores under GPIS D-81?",
+      "options": [
+        "The best one",
+        "The best two by final score",
+        "Every elective",
+        "Two electives chosen at random"
+      ],
+      "answer": 1,
+      "why": "Both sums use the same selected subjects.",
+      "wrong": {
+        "0": "The rule specifies two.",
+        "2": "Unselected electives do not contribute.",
+        "3": "The choice uses final scores."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What should you add to a story with no outcome?",
+      "options": [
+        "Count code lines",
+        "Call it done",
+        "Add another user role",
+        "Observable acceptance evidence"
+      ],
+      "answer": 3,
+      "why": "A test needs a visible effect.",
+      "wrong": {
+        "0": "Lines do not show behaviour.",
+        "1": "A label does not prove the story.",
+        "2": "The outcome is still missing."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Which membership supplies the result under GPIS D-21?",
+      "options": [
+        "The membership covering the relevant term",
+        "Today’s class",
+        "A free text class label",
+        "The date of reprint"
+      ],
+      "answer": 0,
+      "why": "This preserves historical attribution.",
+      "wrong": {
+        "1": "A later move could change the class.",
+        "2": "The identity needs a record.",
+        "3": "A later reprint cannot change the period."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What does a failing acceptance test before build mean?",
+      "options": [
+        "Delete the case",
+        "Replace it with true",
+        "It can describe missing behaviour",
+        "Count it as built"
+      ],
+      "answer": 2,
+      "why": "The assertion gives a visible goal for the first implementation.",
+      "wrong": {
+        "0": "The specification loses proof.",
+        "1": "A constant gives no behaviour check.",
+        "3": "The behaviour is still missing."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What should an unauthorised attempt prove?",
+      "options": [
+        "A hidden button",
+        "A refusal and unchanged state",
+        "Only status",
+        "Only table count before the attempt"
+      ],
+      "answer": 1,
+      "why": "The test checks both response and resulting data.",
+      "wrong": {
+        "0": "The server can still receive requests.",
+        "2": "A response alone does not prove state.",
+        "3": "Compare state after the attempt."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "How should a blank mark be kept under GPIS D-10?",
+      "options": [
+        "As missing",
+        "Convert it to zero",
+        "Use the class mean",
+        "Round to one"
+      ],
+      "answer": 0,
+      "why": "A blank and a recorded zero carry different facts.",
+      "wrong": {
+        "1": "Zero is a real mark.",
+        "2": "That invents a mark.",
+        "3": "That also invents a mark."
+      }
+    }
+  ]
+}

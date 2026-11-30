@@ -1,0 +1,49 @@
+id: m9-p2
+title: MVP specification
+version: 1.0.0
+unit: m9-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Specification and both acceptance test files
+  required: true
+  expect:
+  - path: docs/capstone/spec.md
+    type: file
+  - path: tests/capstone/core.test.mjs
+    type: file
+  - path: tests/capstone/track.test.mjs
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: spec
+  kind: doc
+  title: Explain the data flow, model, stories, acceptance and security
+  required: true
+  expect:
+    path: docs/capstone/spec.md
+    headings:
+    - '## Data flow'
+    - '## Data model'
+    - '## Stories'
+    - '## Acceptance'
+    - '## Security'
+    min_words_per_heading: 25
+- id: contracts
+  kind: tests
+  title: Each story has an acceptance declaration that parses
+  required: true
+  files:
+  - tests/contracts.test.mjs
