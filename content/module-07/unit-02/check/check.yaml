@@ -1,0 +1,59 @@
+id: m7-p2
+title: Security review
+version: 1.0.0
+unit: m7-u2
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Review and public function inventory
+  required: true
+  expect:
+  - path: docs/security/review.md
+    type: file
+  - path: docs/security/anon-functions.txt
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: review
+  kind: doc
+  title: Six review boundaries contain evidence
+  required: true
+  expect:
+    path: docs/security/review.md
+    headings:
+    - '## RLS'
+    - '## Definer functions'
+    - '## Actions'
+    - '## Storage'
+    - '## Secrets'
+    - '## Retest'
+    min_words_per_heading: 20
+- id: anon
+  kind: sql
+  title: Every named private function exists and denies anonymous execute
+  required: true
+  queries:
+  - sql: select count(distinct p.proname)::int as present from pg_proc p where p.pronamespace='public'::regnamespace
+      and p.proname in ('move_student', 'withdraw_student', 'admit_student', 'submit_subject', 'return_subject',
+      'issue_document', 'issue_updated')
+    expect_rows:
+    - present: 7
+  - sql: select distinct p.proname from pg_proc p where p.pronamespace='public'::regnamespace and
+      p.proname in ('move_student', 'withdraw_student', 'admit_student', 'submit_subject', 'return_subject',
+      'issue_document', 'issue_updated') and has_function_privilege('anon',p.oid,'execute') order
+      by 1
+    expect_rows: []

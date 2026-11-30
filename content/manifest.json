@@ -671,6 +671,30 @@
       "version": "1.0.0",
       "sha256": "145ac8c00ced02449825669a66dac28534e131e728400d8a2799065bb8ff4779",
       "unit": "m7-u1"
+    },
+    {
+      "id": "m7-p2",
+      "version": "1.0.0",
+      "sha256": "68aabd4c19592675c0c9730775fe921552754b18fe1f6273a9e29a563500ba50",
+      "unit": "m7-u2"
+    },
+    {
+      "id": "m7-p2-debug",
+      "version": "1.0.0",
+      "sha256": "c79199da17179b84a787d4299e8d0b36a48c64cb41abf04f4890b695e9d0652f",
+      "unit": "m7-u2"
+    },
+    {
+      "id": "m7-p2-own",
+      "version": "1.0.0",
+      "sha256": "11ecd16bd8b78a37d4993c5a949e7e9d838939847bebac5c0e55c97c000b2a49",
+      "unit": "m7-u2"
+    },
+    {
+      "id": "m7-p2-docker",
+      "version": "1.0.0",
+      "sha256": "310e4f78bb8ff4fabfde6b708b5a8e82dee62a36f53d25d3956e73eea3db9dd3",
+      "unit": "m7-u2"
     }
   ]
 }

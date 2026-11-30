@@ -333,3 +333,11 @@ The kiosk example showed ten of ten desks receiving the notice on time, then nin
 Published the synthetic access grid, missing-fixture debugging lab and new-table variation. Opened three section readings. The inherited project failed the deliverables, inventory and sensitivity steps. History already passed. The completed grid and named assertions passed all four main steps. Each of the three altered CSV copies failed at its named cell. No database or app ran the altered decisions. The own-build and debugging checks each failed both steps before repair and passed both after.
 
 The library example printed “Two decisions match” and named the individual checkout and catalogue rows in the two altered runs. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.6 is commit 262fc1d.
+
+## Module 7 · Unit 7.2 · Security review
+
+Published the private-function review, inherited-grant debugging lab, storage-path variation and optional Docker check. Opened three section readings. All four main steps passed on the solved fixture. The catalogue query confirmed that all seven functions exist and none grants anonymous execute. The baseline lacked the documents and functions, and its history passed. The debugging and own-build checks failed both steps before repair and passed both after.
+
+The noticeboard example reported a public reader and an editor-only writer. The optional check failed before the simulator started, then passed in Docker. Both loopback clients read the teaching label, and the TLS client reported encryption. The certificate was generated in memory. The learner’s marked practice database was represented by an in-memory fixture.
+
+Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.1 is commit d7d2087.

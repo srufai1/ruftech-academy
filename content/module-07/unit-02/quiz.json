@@ -1,0 +1,109 @@
+{
+  "id": "m7-u2-quiz",
+  "title": "Security review",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A function explicitly grants anonymous execute. What should you check?",
+      "options": [
+        "Assume all tables are public",
+        "Whether anonymous exposure is intended",
+        "Assume the function is harmless",
+        "Assume every caller is an editor"
+      ],
+      "answer": 1,
+      "why": "Read the intended audience and the function behaviour.",
+      "wrong": {
+        "0": "That is a different privilege.",
+        "2": "The behaviour needs review.",
+        "3": "An execute grant carries no staff role."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What matters for a definer function?",
+      "options": [
+        "Only its filename",
+        "Always harmless",
+        "Always remove it",
+        "Its effective owner and search path"
+      ],
+      "answer": 3,
+      "why": "The owner’s permissions and name resolution affect what the function can do.",
+      "wrong": {
+        "0": "Filename does not determine permission.",
+        "1": "Extra privilege needs review.",
+        "2": "Some guarded operations need it."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "How long is the GPIS lock after five failed tries under D-170?",
+      "options": [
+        "Thirty minutes",
+        "Forty-five minutes",
+        "Sixty minutes",
+        "Five minutes"
+      ],
+      "answer": 0,
+      "why": "D-170 sets the failed-login duration.",
+      "wrong": {
+        "1": "Forty-five was the older duration.",
+        "2": "Sixty is the idle rule.",
+        "3": "Five counts attempts."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Your evidence contains a key. What do you publish?",
+      "options": [
+        "The whole key",
+        "Neither location nor finding",
+        "A redacted value and the evidence location",
+        "The key in a screenshot"
+      ],
+      "answer": 2,
+      "why": "The review stays repeatable without publishing the key.",
+      "wrong": {
+        "0": "The key would be exposed.",
+        "1": "A reviewer needs the location.",
+        "3": "Screenshots can expose it as well."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "How should you review a stored object’s scope?",
+      "options": [
+        "Check only the table policy",
+        "Check its storage policy",
+        "Read the page title",
+        "Rely on the upload button"
+      ],
+      "answer": 1,
+      "why": "A private object has its own access control.",
+      "wrong": {
+        "0": "The table policy controls a different object.",
+        "2": "The title is display text.",
+        "3": "The button cannot prove permission."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What belongs in optional transport evidence?",
+      "options": [
+        "A fabricated label in the teaching traces",
+        "Real credentials",
+        "A role inferred from TLS",
+        "An account password"
+      ],
+      "answer": 0,
+      "why": "A synthetic value makes the comparison safe to share.",
+      "wrong": {
+        "1": "Real values are unnecessary.",
+        "2": "TLS protects the transport.",
+        "3": "A password is private."
+      }
+    }
+  ]
+}

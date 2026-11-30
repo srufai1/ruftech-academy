@@ -1,0 +1,23 @@
+id: m7-p2-own
+title: Storage path review
+version: 1.0.0
+unit: m7-u2
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the boundary and retest
+  required: true
+  expect:
+    path: notes/m7-u2.md
+    min_words: 25
+- id: storage
+  kind: tests
+  title: Same object, two different callers
+  required: true
+  files:
+  - tests/storage.test.mjs

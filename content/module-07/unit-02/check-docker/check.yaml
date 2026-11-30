@@ -1,0 +1,16 @@
+id: m7-p2-docker
+title: Verify synthetic HTTP and TLS
+version: 1.0.0
+unit: m7-u2
+requires:
+- wsl
+- node
+- docker
+pass: all-required
+steps:
+- id: traffic
+  kind: tests
+  title: The running simulator agrees with the teaching traces
+  required: true
+  files:
+  - tests/traffic.test.mjs

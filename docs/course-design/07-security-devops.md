@@ -198,7 +198,7 @@ Modules 4 and 5. Use synthetic data, WSL, Node and Git. Use only the learner’s
 | guidance | half |
 | minutes | `{ min: 840, max: 1260 }` |
 | gpis_part | Check claims, validation, table grants and storage scope. |
-| requires | [wsl, node, git, supabase, lab-db, docker] |
+| requires | [wsl, node, git, supabase, lab-db] |
 
 ### Outcomes
 
@@ -210,7 +210,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with a caretaker reviewing who holds each key; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Trace one private action — [Check authorisation in server actions](https://nextjs.org/docs/app/guides/authentication#server-actions) (read · 145 words · about 1 min)
+- Inspect effective grants — [Set role privileges with GRANT](https://www.postgresql.org/docs/current/sql-grant.html) (read · 2291 words · about 12 min)
+- Record evidence — [Record a security review with ASVS](https://owasp.org/www-project-application-security-verification-standard/) (read · 771 words · about 4 min)
 
 
 | Section | Key idea and small example |
@@ -261,7 +265,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | 1 | `docs/security/review.md`, `docs/security/anon-functions.txt` | `deliverables` |
 | 2 | At least one commit, no_secrets true. Include the guide’s database-URL pattern. | `history` |
 | 3 | docs/security/review.md headings RLS, Definer functions, Actions, Storage, Secrets, Retest. Each finding names evidence, expected rule and retest. | `review` |
-| 4 | SELECT DISTINCT p.proname FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.proname IN ('move_student','withdraw_student','admit_student','submit_subject','return_subject','issue_document','issue_updated') AND has_function_privilege('anon',p.oid,'execute') ORDER BY 1 → []. Inventory deliberately public entry points separately in anon-functions.txt, including signatures and rationale; compare effective inventory manually. | `anon` |
+| 4 | Require all seven named functions to exist. SELECT DISTINCT p.proname FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.proname IN ('move_student','withdraw_student','admit_student','submit_subject','return_subject','issue_document','issue_updated') AND has_function_privilege('anon',p.oid,'execute') ORDER BY 1 → []. Inventory deliberately public entry points separately in anon-functions.txt, including signatures and rationale; compare effective inventory manually. | `anon` |
 | 5 | Optional Docker loopback teaching service: compare supplied HTTP/TLS transcripts carrying synthetic ZZ-DEMO. docs/security/traffic.csv must contain http,visible and tls,encrypted. Reproduce the comparison with the learner-started simulator. | `traffic` |
 
 **Hints (folded).** Look at docs/security/review.md. Compare the smallest passing case with the failing boundary in the check table.
@@ -316,7 +320,7 @@ Open with what the learner is building and why. Use the numbered requirements be
 | deliverables | files | yes | `docs/security/review.md`, `docs/security/anon-functions.txt` |
 | history | git | yes | At least one commit, no_secrets true. Include the guide’s database-URL pattern. |
 | review | doc | yes | docs/security/review.md headings RLS, Definer functions, Actions, Storage, Secrets, Retest. Each finding names evidence, expected rule and retest. |
-| anon | sql | yes | SELECT DISTINCT p.proname FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.proname IN ('move_student','withdraw_student','admit_student','submit_subject','return_subject','issue_document','issue_updated') AND has_function_privilege('anon',p.oid,'execute') ORDER BY 1 → []. Inventory deliberately public entry points separately in anon-functions.txt, including signatures and rationale; compare effective inventory manually. |
+| anon | sql | yes | Require all seven named functions to exist. SELECT DISTINCT p.proname FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.proname IN ('move_student','withdraw_student','admit_student','submit_subject','return_subject','issue_document','issue_updated') AND has_function_privilege('anon',p.oid,'execute') ORDER BY 1 → []. Inventory deliberately public entry points separately in anon-functions.txt, including signatures and rationale; compare effective inventory manually. |
 
 **Messages for required steps**
 
