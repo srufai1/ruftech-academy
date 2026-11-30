@@ -1,0 +1,109 @@
+{
+  "id": "m9-u5-quiz",
+  "title": "Release and defence",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What belongs in hosted demo evidence?",
+      "options": [
+        "A local screenshot alone",
+        "Time, host, revision and observed result",
+        "The build exit alone",
+        "A list of changed file names"
+      ],
+      "answer": 1,
+      "why": "A reviewer can identify the release and repeat the request.",
+      "wrong": {
+        "0": "The host is different.",
+        "2": "A build does not exercise a deployed request.",
+        "3": "The names give no response evidence."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What should a reprint of an earlier issue show under GPIS D-218?",
+      "options": [
+        "The latest live view",
+        "A rebuilt version with the new mark",
+        "No earlier identity",
+        "The original snapshot"
+      ],
+      "answer": 3,
+      "why": "The earlier record retains its contents and identity.",
+      "wrong": {
+        "0": "The live view can change.",
+        "1": "This changes the earlier issue.",
+        "2": "The identity must stay available."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What grade comes from an eligible mock score of 80 under GPIS D-80 and D-81?",
+      "options": [
+        "Grade 1",
+        "Grade 2",
+        "A class position",
+        "A D-01 remark"
+      ],
+      "answer": 0,
+      "why": "The upper band begins at 80.",
+      "wrong": {
+        "1": "Grade 2 ends below 80.",
+        "2": "The mock slip has no class position.",
+        "3": "The mock uses its own scale."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "How should the rollback plan handle schema?",
+      "options": [
+        "Assume every revision works",
+        "Erase history",
+        "State compatibility and validate reads",
+        "Record only the alias name"
+      ],
+      "answer": 2,
+      "why": "The earlier revision must be able to serve the known result using that schema.",
+      "wrong": {
+        "0": "A revision may depend on schema changes.",
+        "1": "That destroys evidence.",
+        "3": "The target and read still need proof."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "Both academic views work and zero workstreams are present. Is the capstone complete?",
+      "options": [
+        "Pass on the core views only",
+        "The chosen workstream is still required",
+        "Count both documents as workstreams",
+        "Skip the release evidence"
+      ],
+      "answer": 1,
+      "why": "The course requires both documents and one additional workflow.",
+      "wrong": {
+        "0": "The scope requires one extra workflow.",
+        "2": "Both documents are core.",
+        "3": "Evidence is still required."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Who assesses the oral defence?",
+      "options": [
+        "The learner assesses it against prompts",
+        "The checker grades the reasoning",
+        "The hosting provider",
+        "The browser assigns a mark"
+      ],
+      "answer": 0,
+      "why": "The exercise compares the spoken explanation with the recorded evidence.",
+      "wrong": {
+        "1": "Document checks only inspect structure.",
+        "2": "Hosting is separate from assessment.",
+        "3": "The browser can only observe the demo."
+      }
+    }
+  ]
+}

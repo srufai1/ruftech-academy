@@ -665,7 +665,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with showing a finished register to the headteacher; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Release a reproducible revision — [Roll back to a previous deployment](https://vercel.com/docs/deployments/instant-rollback) (read · 1228 words · about 7 min)
+- Demonstrate the two document paths — [Record a deployment review](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/reviewing-deployments) (read · 407 words · about 3 min)
+- Defend scope and trade-offs — [Defend a design decision](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |

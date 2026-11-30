@@ -1,0 +1,28 @@
+id: m9-p5-own
+title: Defend an alternative design
+version: 1.0.0
+unit: m9-u5
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: alternative
+  kind: doc
+  title: Compare an alternative, reconsideration evidence and exclusion
+  required: true
+  expect:
+    path: notes/m9-u5.md
+    headings:
+    - '## Alternative'
+    - '## Reconsider when'
+    - '## Exclusion'
+    - '## Difference from GPIS'
+    min_words_per_heading: 20
+- id: recording
+  kind: tests
+  title: The private recording covers the intended duration
+  required: true
+  files:
+  - tests/recording.test.mjs

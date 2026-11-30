@@ -1,0 +1,72 @@
+id: m9-p5
+title: Release and defence
+version: 1.0.0
+unit: m9-u5
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+- playwright
+- vercel
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: README, release record and defence
+  required: true
+  expect:
+  - path: README.md
+    type: file
+  - path: docs/capstone/release.md
+    type: file
+  - path: docs/capstone/defence.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: release
+  kind: doc
+  title: Record revision, demo, migration state, rollback and notes
+  required: true
+  expect:
+    path: docs/capstone/release.md
+    headings:
+    - '## Revision'
+    - '## Demo'
+    - '## Migration state'
+    - '## Rollback'
+    - '## Release notes'
+    min_words_per_heading: 25
+- id: defence
+  kind: doc
+  title: Explain architecture, trade-offs, evidence, GPIS comparison and limits
+  required: true
+  expect:
+    path: docs/capstone/defence.md
+    headings:
+    - '## Architecture'
+    - '## Trade-offs'
+    - '## Evidence'
+    - '## Compare with GPIS'
+    - '## Limits'
+    min_words_per_heading: 25
+- id: local-demo
+  kind: page
+  title: The local release opens the staff sign-in page
+  required: true
+  url: http://localhost:3000/login
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: School username
+  - expect_text: Sign in
