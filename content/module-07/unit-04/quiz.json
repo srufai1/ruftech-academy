@@ -1,0 +1,109 @@
+{
+  "id": "m7-u4-quiz",
+  "title": "Deploy and configure",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A second run changes settings unexpectedly. What should you do?",
+      "options": [
+        "Assume any change is expected",
+        "Investigate drift",
+        "Delete the project",
+        "Ignore the first record"
+      ],
+      "answer": 1,
+      "why": "Compare the recorded configuration and expected changes before repeating.",
+      "wrong": {
+        "0": "A repeat should keep the intended state.",
+        "2": "Deletion destroys evidence.",
+        "3": "The first record is the comparison."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The local login page loads. Which evidence is still needed?",
+      "options": [
+        "Hosted revision is proved",
+        "All roles are verified",
+        "No further evidence is needed",
+        "Verify the hosted release separately"
+      ],
+      "answer": 3,
+      "why": "A local response has a different host and possibly a different revision.",
+      "wrong": {
+        "0": "The local host does not identify staging.",
+        "1": "Loading the form uses no role.",
+        "2": "Hosting needs its own observation."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What does GPIS D-170 say about public signup?",
+      "options": [
+        "Staff accounts are provisioned and public signup is disabled",
+        "Public signup stays open",
+        "Use privileged keys in the app",
+        "Create a browser-only registration route"
+      ],
+      "answer": 0,
+      "why": "The staff system provisions accounts through its managed path.",
+      "wrong": {
+        "1": "That conflicts with the decision.",
+        "2": "Privileged values stay protected.",
+        "3": "Browser code cannot authorise a staff account."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "How should you rotate a credential used by the deploy?",
+      "options": [
+        "Commit the value",
+        "Use a public variable",
+        "Update the protected binding and refresh the deployment",
+        "Copy it into the review"
+      ],
+      "answer": 2,
+      "why": "The provider owns the secret value and the release needs the current binding.",
+      "wrong": {
+        "0": "History would expose it.",
+        "1": "A public variable can expose it.",
+        "3": "Reports record names and scopes only."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What does a successful hosted login page read prove?",
+      "options": [
+        "All roles passed",
+        "That the page rendered",
+        "Every migration ran",
+        "A staff session was created"
+      ],
+      "answer": 1,
+      "why": "It checks the visible response for that revision.",
+      "wrong": {
+        "0": "No private role action was tried.",
+        "2": "Migrations need their own evidence.",
+        "3": "The read did not create a session."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What identifies a rollback?",
+      "options": [
+        "The restored revision and response",
+        "Only its process ID",
+        "Only the time",
+        "The previous failure count"
+      ],
+      "answer": 0,
+      "why": "Together they show which version responded and how.",
+      "wrong": {
+        "1": "Processes can change independently.",
+        "2": "Time carries no revision identity.",
+        "3": "An earlier failure count says nothing about the result."
+      }
+    }
+  ]
+}

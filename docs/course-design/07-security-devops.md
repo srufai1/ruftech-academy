@@ -521,7 +521,12 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with labelling a rehearsal copy before opening day; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/workbook/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Identify staging resources — [Deployment environment variables](https://vercel.com/docs/environment-variables) (read · 1410 words · about 8 min)
+- Prove idempotence — [Idempotent methods](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (read · 481 words · about 3 min)
+- Verify the hosted release — [Deployment checks](https://vercel.com/docs/deployment-checks) (read · 1722 words · about 9 min)
+- Planning a project — [Record the decision before the deployment](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
 
 
 | Section | Key idea and small example |

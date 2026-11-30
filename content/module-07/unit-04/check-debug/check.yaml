@@ -1,0 +1,31 @@
+id: m7-p4-debug
+title: The old alias
+version: 1.0.0
+unit: m7-u4
+requires:
+- wsl
+- node
+lab:
+  root: old-alias
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: alias
+  kind: tests
+  title: Staging resolves to the candidate release
+  required: true
+  files:
+  - tests/alias.test.mjs

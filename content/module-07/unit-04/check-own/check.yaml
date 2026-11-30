@@ -1,0 +1,23 @@
+id: m7-p4-own
+title: Drill a staging rollback
+version: 1.0.0
+unit: m7-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Explain the difference from GPIS
+  required: true
+  expect:
+    path: notes/m7-u4.md
+    min_words: 25
+- id: rollback
+  kind: tests
+  title: Before, after and the restored revision agree
+  required: true
+  files:
+  - tests/rollback.test.mjs

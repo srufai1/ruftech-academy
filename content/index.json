@@ -1945,6 +1945,51 @@
       "title": "A type error stops release",
       "guidance": "half",
       "content_hash": "ce03446c3ce6fab21cb9b2548f4daeb344cad76796cb127e289b03201c884626"
+    },
+    {
+      "slug": "m7-u4",
+      "kind": "unit",
+      "parent_slug": "m7",
+      "position": 4,
+      "title": "Deploy and configure",
+      "guidance": "independent",
+      "content_hash": "2a2704fd68437cab38f696712c6fecda7a1d8d430bb5759ef38a2178a6a91acf"
+    },
+    {
+      "slug": "m7-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m7-u4",
+      "position": 1,
+      "title": "Deploy and configure",
+      "guidance": "independent",
+      "content_hash": "763c8563ba84fd87d6208da69c55a726cfb5c69ebc189726a462cd3789e78932"
+    },
+    {
+      "slug": "m7-p4",
+      "kind": "project",
+      "parent_slug": "m7-u4",
+      "position": 2,
+      "title": "Deploy and configure",
+      "guidance": "independent",
+      "content_hash": "d003ce95037ee788bb94dd66599c24b4c6abbbfcbcbebf7485b22f76a9e85b62"
+    },
+    {
+      "slug": "m7-p4-debug",
+      "kind": "check",
+      "parent_slug": "m7-p4",
+      "position": 1,
+      "title": "The old alias",
+      "guidance": "independent",
+      "content_hash": "dff4fbba3fb9d6b1b0d2e9f964d250e35a5ac195936a130e0b77def8b21b6d32"
+    },
+    {
+      "slug": "m7-p4-own",
+      "kind": "check",
+      "parent_slug": "m7-p4",
+      "position": 2,
+      "title": "Drill a staging rollback",
+      "guidance": "independent",
+      "content_hash": "c1042d2e7f7aa31f55a2beef01a9140b943fe9fbb92b9b69949fb43f60240c74"
     }
   ]
 }

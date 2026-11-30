@@ -347,3 +347,9 @@ Content generation, lint, typecheck and build succeeded. All 27 offline suites a
 Published the shared CI gate, masked-status debugging lab and disposable type-error exercise. Opened three readings. The baseline failed the four new gate steps and passed history. The solved fixture used npm ci and passed all five main steps. Its clean run executed a real test. The inert-marker commit stopped at the source guard and named only the path. The type-error transcript stopped before build. Both debugging and own-build checks failed on their starting state and passed on their solved state.
 
 The library example printed “catalogue valid” with exit 0 and “missing title” with exit 1. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 7.2 is commit cb1f34f. The learner’s hosted GitHub job remains a self-review.
+
+## Module 7 · Unit 7.4 · Deploy and configure
+
+Published the deployment milestone, stale-alias debugging lab and rollback drill. Opened four section readings. All nine main steps passed on the local Next.js fixture and synthetic evidence files. The empty fixture lacked plans and deliverables, and the local app showed a prerequisite. A plan committed with the first deliverables failed the ancestry test. Both debugging and both own-build steps failed initially and passed after repair.
+
+The timetable rehearsal returned status 200 for v1, v2, the repeated v2 and the restored v1. The hosted review and practice sign-in are in OWNER-QUESTIONS.md. Content generation, lint, typecheck and build succeeded. All 27 offline suites and four lesson, project and checker browser suites passed. Unit 7.3 is commit cd22f66.

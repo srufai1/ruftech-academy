@@ -17,3 +17,7 @@ Module 4 asks the learner to link a disposable hosted lab and reset it twice. Th
 ## Unit 4.3 and excess decimal places
 
 The design specifies numeric(5,2) and also asks the database to prevent silent rounding of a third decimal. PostgreSQL converts 7.555 to 7.56 before ordinary row checks inspect it. I recommend retaining the specified storage type and rejecting excess precision in the raw-input parser, as unit 2.3 does. The alternative is unrestricted numeric with an explicit scale check, which changes the schema contract. The learner pages explain the observed behavior. Only database-level rejection of excess input precision is open.
+
+## Hosted release and learner sign-in review
+
+Units 5.1–5.6 and 7.4 use synthetic staff and a separate practice deployment. The local proofs exercise the checker and rendering. Should the owner review a hosted release with a disposable learner identity, or assign a mentor to review it? I recommend that the owner choose the practice project and reviewer. The reviewer needs the dated HTTPS link, revision, synthetic test cases and an agreed access arrangement. The hosted sign-off remains open. The builder did not apply migrations or connect to the hosted database.

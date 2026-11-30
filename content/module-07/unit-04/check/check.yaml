@@ -1,0 +1,106 @@
+id: m7-p4
+title: Deploy and configure
+version: 1.0.0
+unit: m7-u4
+requires:
+- wsl
+- node
+- git
+- vercel
+- supabase
+- playwright
+pass: all-required
+steps:
+- id: requirements
+  kind: doc
+  title: Requirements written before the deployment
+  required: true
+  expect:
+    path: docs/plans/7.4/requirements.md
+    headings:
+    - '## Problem'
+    - '## Users'
+    - '## Must have'
+    - '## Not now'
+    - '## How we will know it works'
+    min_words_per_heading: 1
+- id: spec
+  kind: doc
+  title: Specification written before the deployment
+  required: true
+  expect:
+    path: docs/plans/7.4/spec.md
+    headings:
+    - '## Screens or commands'
+    - '## Data'
+    - '## Rules'
+    - '## Edge cases'
+    - '## Tests I will write'
+    min_words_per_heading: 1
+- id: decisions
+  kind: doc
+  title: A deployment decision log
+  required: true
+  expect:
+    path: docs/plans/7.4/decisions.md
+    min_words: 30
+- id: ancestry
+  kind: tests
+  title: Commit the complete plan before either milestone deliverable
+  required: true
+  files:
+  - tests/plan-before-code.test.mjs
+- id: deliverables
+  kind: files
+  title: Staging runbook and staging evidence
+  required: true
+  expect:
+  - path: docs/ops/staging.md
+    type: file
+  - path: docs/ops/staging-evidence.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: runbook
+  kind: doc
+  title: Resources, variables, deployment, repeat and rollback
+  required: true
+  expect:
+    path: docs/ops/staging.md
+    headings:
+    - '## Resources'
+    - '## Variables'
+    - '## First deploy'
+    - '## Repeat'
+    - '## Rollback'
+    min_words_per_heading: 20
+- id: hosted
+  kind: doc
+  title: Three dated release evidence sections
+  required: true
+  expect:
+    path: docs/ops/staging-evidence.md
+    headings:
+    - '## First run'
+    - '## Second run'
+    - '## Hosted login'
+    min_words_per_heading: 20
+- id: local
+  kind: page
+  title: The local sign-in screen works on a phone
+  required: true
+  url: http://localhost:3000/login
+  expect:
+    status: 200
+    no_sideways_scroll: true
+    min_target_px: 44
+  actions:
+  - expect_text: School username
+  - expect_text: Sign in
