@@ -1,0 +1,517 @@
+id: m4-p5
+title: Reports in SQL
+version: 1.0.0
+unit: m4-u5
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+pass: all-required
+steps:
+- id: reports-file
+  kind: files
+  title: Report tests and measured query plan
+  required: true
+  expect:
+  - path: tests/sql/reports.sql
+    type: file
+  - path: docs/db/plans.md
+    type: file
+- id: plans-doc
+  kind: doc
+  title: Before and after plan evidence
+  required: true
+  expect:
+    path: docs/db/plans.md
+    headings:
+    - '## Before'
+    - '## The index'
+    - '## After'
+    - '## What changed'
+    min_words_per_heading: 15
+- id: roll
+  kind: sql
+  title: One roll in surname order
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select student_id::int,admission_number,full_name from public.class_roll(900001,900001)
+    expect_rows:
+    - student_id: 900001
+      admission_number: ZZ/01
+      full_name: Zed Alpha
+    - student_id: 900002
+      admission_number: ZZ/02
+      full_name: Yaw Kojo Beta
+    - student_id: 900004
+      admission_number: ZZ/04
+      full_name: Wofa Delta
+    - student_id: 900003
+      admission_number: ZZ/03
+      full_name: Xena Gamma
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: roll-who-counts
+  kind: sql
+  title: Withdrawn pupils and other classes stay outside the current roll
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select count(*)::int as n from public.class_roll(900001,900001) where student_id in (900005,900006)
+    expect_rows:
+    - n: 0
+  - sql: select public.move_student(900001,900002,900002)
+    expect_count: 1
+  - sql: select count(*)::int as n from public.class_roll(900001,900002)
+    expect_rows:
+    - n: 3
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: ranking
+  kind: sql
+  title: Competition ranking preserves a tie and skips the next place
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select student_id::int,total::text,position::int from public.class_ranking(900001,900001)
+    expect_rows:
+    - student_id: 900001
+      total: '215.25'
+      position: 1
+    - student_id: 900002
+      total: '215.25'
+      position: 1
+    - student_id: 900003
+      total: '90.00'
+      position: 3
+    - student_id: 900004
+      total: '0.00'
+      position: 4
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: ranking-missing-subjects
+  kind: sql
+  title: Incomplete subjects add nothing and unscored pupils still rank
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select total::text from public.class_ranking(900001,900001) where student_id=900003
+    expect_rows:
+    - total: '90.00'
+  - sql: select total::text from public.class_ranking(900001,900001) where student_id=900004
+    expect_rows:
+    - total: '0.00'
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: jhs3-not-ranked
+  kind: sql
+  title: JHS 3 has a roll without a class position
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select count(*)::int as n from public.class_ranking(900003,900001)
+    expect_rows:
+    - n: 0
+  - sql: select count(*)::int as n from public.class_roll(900003,900001)
+    expect_rows:
+    - n: 1
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: on-roll-count
+  kind: sql
+  title: One shared roll supplies the count
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: select public.on_roll_count(900001,900001) as n
+    expect_rows:
+    - n: 4
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: functions-safe
+  kind: sql
+  title: Reports use caller rights and anonymous access is closed
+  required: true
+  queries:
+  - sql: select pg_temp.load_membership_fixture() as ready
+    expect_rows:
+    - ready: true
+  - sql: "select proname, prosecdef, provolatile::text,\n has_function_privilege('anon',oid,'execute')\
+      \ as anonymous,\n has_function_privilege('authenticated',oid,'execute') as signed_in\nfrom pg_proc\
+      \ where pronamespace='public'::regnamespace\nand proname in ('class_roll','class_ranking','on_roll_count')\
+      \ order by proname"
+    expect_rows:
+    - proname: class_ranking
+      prosecdef: false
+      provolatile: s
+      anonymous: false
+      signed_in: true
+    - proname: class_roll
+      prosecdef: false
+      provolatile: s
+      anonymous: false
+      signed_in: true
+    - proname: on_roll_count
+      prosecdef: false
+      provolatile: s
+      anonymous: false
+      signed_in: true
+  - sql: select set_config('role','authenticated',true)
+    expect_count: 1
+  - sql: select set_config('request.jwt.claims','{"role":"authenticated","app_metadata":{}}',true)
+    expect_count: 1
+  - sql: select count(*)::int as n from public.class_roll(900001,900001)
+    expect_rows:
+    - n: 0
+  setup: "create function pg_temp.load_membership_fixture() returns boolean language plpgsql as $fixture$\n\
+    begin\ninsert into public.academic_years(id,name,starts_on,ends_on)\nvalues (900001,'ZZ 2090/2091','2090-09-01','2091-07-31');\n\
+    insert into public.terms(id,academic_year_id,number,starts_on,ends_on) values\n  (900001,900001,1,'2090-09-01','2090-12-15'),\n\
+    \  (900002,900001,2,'2091-01-05','2091-03-31'),\n  (900003,900001,3,'2091-04-20','2091-07-31');\n\
+    insert into public.classes(id,name,category) values\n  (900001,'ZZ Class A','creche_jhs2'),(900002,'ZZ\
+    \ Class B','creche_jhs2'),(900003,'ZZ JHS 3','jhs3');\ninsert into public.subjects(id,name) values\n\
+    \  (900001,'ZZ Mathematics'),(900002,'ZZ Science'),(900003,'ZZ English Language');\ninsert into\
+    \ public.students(id,admission_number,first_name,middle_name,last_name,date_of_birth,gender,status)\
+    \ values\n  (900001,'ZZ/01','Zed',null,'Alpha','2015-01-01','male','active'),\n  (900002,'ZZ/02','Yaw','Kojo','Beta','2015-01-01','male','active'),\n\
+    \  (900003,'ZZ/03','Xena',null,'Gamma','2015-01-01','female','active'),\n  (900004,'ZZ/04','Wofa',null,'Delta','2015-01-01','male','active'),\n\
+    \  (900005,'ZZ/05','Vida',null,'Epsilon','2015-01-01','female','withdrawn'),\n  (900006,'ZZ/06','Uche',null,'Zeta','2015-01-01','male','active'),\n\
+    \  (900007,'ZZ/07','Tola',null,'Eta','2015-01-01','female','active');\ninsert into public.class_memberships(id,student_id,class_id,academic_year_id,started_on)\n\
+    select id,id,case when id=900006 then 900002 when id=900007 then 900003 else 900001 end,\n  900001,'2090-09-01'\
+    \ from public.students where id between 900001 and 900007;\ninsert into public.membership_terms(membership_id,student_id,term_id)\n\
+    select m.id,m.student_id,t.id from public.class_memberships m cross join public.terms t\nwhere\
+    \ m.id between 900001 and 900007 and t.id between 900001 and 900003;\ninsert into public.scores(id,membership_id,term_id,subject_id)\
+    \ values\n  (900010,900001,900001,900001),\n  (900011,900001,900001,900002),\n  (900012,900001,900001,900003),\n\
+    \  (900013,900002,900001,900001),\n  (900014,900002,900001,900002),\n  (900015,900002,900001,900003),\n\
+    \  (900016,900003,900001,900001),\n  (900017,900003,900001,900002),\n  (900022,900005,900001,900001),\n\
+    \  (900023,900005,900001,900002),\n  (900024,900005,900001,900003),\n  (900025,900006,900001,900001),\n\
+    \  (900026,900006,900001,900002),\n  (900027,900006,900001,900003),\n  (900028,900007,900001,900001);\n\
+    insert into public.score_parts(score_id,part,max_mark,mark,absent) values\n  (900010,'individual',15,12,false),\
+    \ (900010,'class_test',15,13.5,false), (900010,'group_work',15,14,false), (900010,'project_work',15,10,false),\
+    \ (900010,'exam',100,68,false),\n  (900011,'individual',15,15,false), (900011,'class_test',15,15,false),\
+    \ (900011,'group_work',15,15,false), (900011,'project_work',15,15,false), (900011,'exam',100,60,false),\n\
+    \  (900012,'individual',15,15,false), (900012,'class_test',15,15,false), (900012,'group_work',15,15,false),\
+    \ (900012,'project_work',15,15,false), (900012,'exam',100,20,false),\n  (900013,'individual',15,12,false),\
+    \ (900013,'class_test',15,13.5,false), (900013,'group_work',15,14,false), (900013,'project_work',15,10,false),\
+    \ (900013,'exam',100,68,false),\n  (900014,'individual',15,15,false), (900014,'class_test',15,15,false),\
+    \ (900014,'group_work',15,15,false), (900014,'project_work',15,15,false), (900014,'exam',100,60,false),\n\
+    \  (900015,'individual',15,15,false), (900015,'class_test',15,15,false), (900015,'group_work',15,15,false),\
+    \ (900015,'project_work',15,15,false), (900015,'exam',100,20,false),\n  (900016,'individual',15,15,false),\
+    \ (900016,'class_test',15,15,false), (900016,'group_work',15,15,false), (900016,'project_work',15,15,false),\
+    \ (900016,'exam',100,80,false),\n  (900017,'individual',15,15,false), (900017,'class_test',15,15,false),\
+    \ (900017,'group_work',15,null,false), (900017,'project_work',15,15,false), (900017,'exam',100,80,false),\n\
+    \  (900022,'individual',15,15,false), (900022,'class_test',15,15,false), (900022,'group_work',15,15,false),\
+    \ (900022,'project_work',15,15,false), (900022,'exam',100,100,false),\n  (900023,'individual',15,15,false),\
+    \ (900023,'class_test',15,15,false), (900023,'group_work',15,15,false), (900023,'project_work',15,15,false),\
+    \ (900023,'exam',100,100,false),\n  (900024,'individual',15,15,false), (900024,'class_test',15,15,false),\
+    \ (900024,'group_work',15,15,false), (900024,'project_work',15,15,false), (900024,'exam',100,100,false),\n\
+    \  (900025,'individual',15,15,false), (900025,'class_test',15,15,false), (900025,'group_work',15,15,false),\
+    \ (900025,'project_work',15,15,false), (900025,'exam',100,100,false),\n  (900026,'individual',15,15,false),\
+    \ (900026,'class_test',15,15,false), (900026,'group_work',15,15,false), (900026,'project_work',15,15,false),\
+    \ (900026,'exam',100,100,false),\n  (900027,'individual',15,15,false), (900027,'class_test',15,15,false),\
+    \ (900027,'group_work',15,15,false), (900027,'project_work',15,15,false), (900027,'exam',100,100,false),\n\
+    \  (900028,'individual',15,15,false), (900028,'class_test',15,15,false), (900028,'group_work',15,15,false),\
+    \ (900028,'project_work',15,15,false), (900028,'exam',100,60,false);\nperform set_config('request.jwt.claims','{\"\
+    app_metadata\":{\"role\":\"admin\"}}',true);\n\nreturn true;\nend $fixture$;"
+- id: index-exists
+  kind: sql
+  title: An index supports a report filter or join
+  required: true
+  queries:
+  - sql: 'select (count(*) >= 1) as indexed
+
+      from pg_indexes where schemaname=''public''
+
+      and tablename in (''class_memberships'',''membership_terms'',''scores'',''score_parts'')
+
+      and indexdef not ilike ''%unique%'' and indexdef not ilike ''%gist%'''
+    expect_rows:
+    - indexed: true

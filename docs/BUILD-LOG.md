@@ -223,3 +223,11 @@ Published the access matrix, assigned-teacher exercise and debugging lab. The de
 The inherited schema failed the new role checks. The solved in-memory schema passed all 15 main steps, three teacher steps and five debugging steps. The seeded debugging lab failed all five steps before the repair. In the psql notice-board example, anonymous readers saw only the public notice. An editor could change the title, and the policy refused both publishing the restricted notice and a member’s attempt to insert.
 
 Content generation wrote 120 items and 66 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.3 is commit e1e9a41.
+
+## Module 4 · Unit 4.5 · Questions in SQL
+
+Published the current roll, competition positions, historical roster and report debugging lab. Opened and measured nine readings. The current roll uses active pupils with an open membership covering the requested term. The historical roster retains the pupils who attended.
+
+The inherited schema failed all ten main steps. The solved in-memory project passed all ten main and three own-build steps. The fresh debugging fixture put four pupils in a two-pupil ranking and split a tie. The repaired check passed all three steps. The sports example ran in psql with 50,000 generated times. The lookup changed from a sequential scan discarding 50,005 rows to an index scan returning one row. Tied runners shared first place.
+
+Content generation wrote 125 items and 69 checks. Lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 4.4 is commit 7bae128.

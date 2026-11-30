@@ -1,0 +1,126 @@
+{
+  "id": "m4-u5-quiz",
+  "title": "Class lists and positions",
+  "pass_mark": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which function gives totals 90, 90, 80 the positions 1, 1, 3 under D-02?",
+      "options": [
+        "dense_rank()",
+        "rank()",
+        "row_number()",
+        "ntile(3)"
+      ],
+      "answer": 1,
+      "why": "The next position skips the number of tied rows.",
+      "wrong": {
+        "0": "It closes the gap after the tie.",
+        "2": "It assigns separate numbers.",
+        "3": "It assigns buckets."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Which pupils belong in the current Basic 3 roll for Term 1 under D-04?",
+      "options": [
+        "All active pupils",
+        "Every Basic 3 membership this academic year",
+        "Everyone who has a Basic 3 score",
+        "Active pupils with an open Basic 3 membership covering Term 1"
+      ],
+      "answer": 3,
+      "why": "The class, term and status each constrain the result.",
+      "wrong": {
+        "0": "An active pupil may attend another class.",
+        "1": "This includes pupils outside the requested term.",
+        "2": "A score alone does not prove current membership."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What does an inner join to scores do to a pupil with no score rows?",
+      "options": [
+        "It omits the pupil",
+        "It fills the score with nulls",
+        "It gives them zero",
+        "It raises an error"
+      ],
+      "answer": 0,
+      "why": "There is no matching row on the right.",
+      "wrong": {
+        "1": "A left join would retain the pupil.",
+        "2": "An inner join creates no default value.",
+        "3": "No match is a normal result."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "A student has complete scores for four of six subjects. What is counted toward the position under D-10?",
+      "options": [
+        "The student is excluded entirely",
+        "The average of the four",
+        "The sum of the four scores",
+        "The student always ranks last"
+      ],
+      "answer": 2,
+      "why": "The missing scores contribute nothing to the ranking sum.",
+      "wrong": {
+        "0": "The active roll still includes the pupil.",
+        "1": "D-03 uses the total.",
+        "3": "The actual total determines place."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What does the JHS 3 result show under D-27?",
+      "options": [
+        "The same competition rank as Basic 3",
+        "Results without a class position",
+        "A rank based on the aggregate",
+        "A place across both JHS 2 and JHS 3"
+      ],
+      "answer": 1,
+      "why": "JHS 3 has no ranking position.",
+      "wrong": {
+        "0": "The rule excludes JHS 3.",
+        "2": "D-27 shows the aggregate without a rank.",
+        "3": "Classes are never compared across groups."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Why can a query grouping only by class_id reject SELECT name, count(*)?",
+      "options": [
+        "The selected name is neither grouped nor aggregated",
+        "COUNT(*) needs a column name",
+        "GROUP BY must appear before SELECT",
+        "COUNT(*) automatically picks the first name"
+      ],
+      "answer": 0,
+      "why": "A class group can contain several pupil names.",
+      "wrong": {
+        "1": "The star form is valid.",
+        "2": "SQL writes SELECT before GROUP BY.",
+        "3": "Every selected expression needs a defined value."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "A large table uses Seq Scan for a selective lookup by class_id. What is a useful first experiment?",
+      "options": [
+        "Select more columns",
+        "Rewrite the query in a browser",
+        "Increase memory without measuring",
+        "Add a suitable class_id index and compare the plan"
+      ],
+      "answer": 3,
+      "why": "Measure the same query before and after the change.",
+      "wrong": {
+        "0": "Extra columns do not give the lookup a search structure.",
+        "1": "The database must still locate the rows.",
+        "2": "A plan comparison gives direct evidence first."
+      }
+    }
+  ]
+}

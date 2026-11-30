@@ -1,0 +1,54 @@
+id: m4-p5-debug
+title: Position 3 of 2
+version: 1.0.0
+unit: m4-u5
+requires:
+- wsl
+- node
+- git
+- supabase
+- lab-db
+lab:
+  root: position-bug
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: same-roster
+  kind: sql
+  title: Ranking and count use the same active class roster
+  required: true
+  queries:
+  - sql: select (select count(*) from debug_45.positions(1))::int as n
+    expect_rows:
+    - n: 2
+  - sql: select count(*)::int as n from debug_45.positions(1) where id in (1,4)
+    expect_rows:
+    - n: 0
+- id: ties
+  kind: sql
+  title: Equal totals share one position and skip the next index
+  required: true
+  queries:
+  - sql: select id,position::int from debug_45.positions(2) order by position,id
+    expect_rows:
+    - id: 5
+      position: 1
+    - id: 7
+      position: 1
+    - id: 8
+      position: 3
+    - id: 6
+      position: 4

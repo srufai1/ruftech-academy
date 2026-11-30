@@ -240,4 +240,11 @@ export const glossary = [
       ["jwt", "JWT", "A compact set of claims the app can verify.", "A JSON Web Token encodes claims and can carry a signature so a receiver can verify its origin and integrity."],
     ],
   },
+  {
+    unit: "Unit 4.5 · Questions in SQL",
+    terms: [
+      ["common-table-expression", "Common table expression", "A named part of a query.", "A WITH clause names an intermediate relation for use within a SQL statement."],
+      ["window-function", "Window function", "A calculation that can compare nearby or related rows.", "A SQL function with an OVER clause computes across a set of rows and returns a result for each row."],
+    ],
+  },
 ] as const;

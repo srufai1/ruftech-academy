@@ -852,7 +852,17 @@ After this unit you can:
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with counting and grouping a class list; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://www.postgresql.org/docs/current/tutorial.html) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Build the answer in layers — [Common table expressions](https://www.postgresql.org/docs/current/queries-with.html) (read · 3339 words · about 17 min)
+- Summarise a group — [GROUP BY and HAVING](https://www.postgresql.org/docs/current/queries-table-expressions.html) (read · 5553 words · about 28 min)
+- Keep the person whose marks are missing — [Inner and outer joins](https://www.postgresql.org/docs/current/tutorial-join.html) (read · 944 words · about 5 min)
+- Give a tie the same place — [Window functions and ranking](https://www.postgresql.org/docs/current/tutorial-window.html) (read · 1163 words · about 6 min)
+- Decide who counts — [Filter rows with WHERE](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE) (read · 5553 words · about 28 min)
+- Rank one class at a time — [Rank inside a partition](https://www.postgresql.org/docs/current/functions-window.html) (read · 797 words · about 4 min)
+- Give the report a callable name — [SQL functions that return tables](https://www.postgresql.org/docs/current/xfunc-sql.html) (read · 5671 words · about 29 min)
+- Read the plan before adding an index — [Read EXPLAIN output](https://www.postgresql.org/docs/current/using-explain.html) (read · 7630 words · about 39 min)
+- Use one roll for every current report — [Choose an index for a query](https://www.postgresql.org/docs/current/indexes-intro.html) (read · 687 words · about 4 min)
 
 
 | § | Section | Key ideas |

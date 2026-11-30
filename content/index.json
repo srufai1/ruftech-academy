@@ -1162,6 +1162,51 @@
       "title": "Assigned teacher roster",
       "guidance": "half",
       "content_hash": "35925bc5c3cd3554d26699773ee6c8db4a1ad2b729503d44b9496b28f78acab8"
+    },
+    {
+      "slug": "m4-u5",
+      "kind": "unit",
+      "parent_slug": "m4",
+      "position": 5,
+      "title": "Questions in SQL",
+      "guidance": "half",
+      "content_hash": "f1357427bd34387804e451f62163a8a316df3de819542883ff27e08d43934677"
+    },
+    {
+      "slug": "m4-u5-quiz",
+      "kind": "quiz",
+      "parent_slug": "m4-u5",
+      "position": 1,
+      "title": "Class lists and positions",
+      "guidance": "half",
+      "content_hash": "ae04e374b9ed5ec57fbafa27b0456fc2f2683aa312048938fcea099388e2ecd3"
+    },
+    {
+      "slug": "m4-p5",
+      "kind": "project",
+      "parent_slug": "m4-u5",
+      "position": 2,
+      "title": "Reports in SQL",
+      "guidance": "half",
+      "content_hash": "4350988fa2f57488c6849e4e655d427f1cb480a3d0dafa60e877b55302e1d399"
+    },
+    {
+      "slug": "m4-p5-debug",
+      "kind": "check",
+      "parent_slug": "m4-p5",
+      "position": 1,
+      "title": "Position 3 of 2",
+      "guidance": "half",
+      "content_hash": "48eb53f14d0169a3867935807244baa87132b6188a0acd1deac24702d14615bb"
+    },
+    {
+      "slug": "m4-p5-own",
+      "kind": "check",
+      "parent_slug": "m4-p5",
+      "position": 2,
+      "title": "Historical roster and subject summary",
+      "guidance": "half",
+      "content_hash": "e8fb4bc8adbe6ff29db809992e4a518329213d716c292713f50e0d43284e477c"
     }
   ]
 }
