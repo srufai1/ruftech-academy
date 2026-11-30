@@ -321,3 +321,9 @@ The simulated printer example retained one job and one receipt. With no way to r
 Published the graduated response for login, preview and issue requests, the class-scope debugging lab and the boundary exercise. Opened three readings. The solved project passed all four main steps and both own-build steps. The seeded case failed both debugging steps. The repair kept the unrelated class within its own allowance and passed both steps. The example let Desk B proceed while Desk A waited eight seconds, then reopened Desk A at the boundary.
 
 Content generation, lint, typecheck, build, all 27 offline suites and both lesson and project browser suites passed. Unit 6.4 is commit 9a904c6.
+
+## Module 6 · Unit 6.6 · Design review
+
+Published the 50-school review and written defence, the outdated-baseline debugging lab and the outage-day exercise. Opened three section readings. The fresh review failed the three design steps, and its history already passed. The completed review passed all four main steps. Both own-build steps failed then passed. The debugging seed failed both steps. After the repair, the summary and worksheet showed 50 schools and 20,000 pupils and both steps passed.
+
+The kiosk example showed ten of ten desks receiving the notice on time, then nine of ten when one network link was down for an hour. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 6.5 is commit cbd4cdd.

@@ -1,0 +1,109 @@
+{
+  "id": "m6-u6-quiz",
+  "title": "Design review",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The case doubles from 50 schools to 100. What do you do?",
+      "options": [
+        "Double every latency",
+        "Recompute affected estimates",
+        "Keep totals unchanged",
+        "Drop time units"
+      ],
+      "answer": 1,
+      "why": "School counts change the model inputs. A new load test measures queue time.",
+      "wrong": {
+        "0": "Latency can change nonlinearly.",
+        "2": "The workload changed.",
+        "3": "Time units are needed for comparison."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "What belongs in a reversal condition?",
+      "options": [
+        "No rejected alternative",
+        "A date by itself",
+        "A new title",
+        "Measurable evidence and a responsible person"
+      ],
+      "answer": 3,
+      "why": "A threshold and an owner make the decision actionable.",
+      "wrong": {
+        "0": "Reviewers need to see what was considered.",
+        "1": "A date gives no observation.",
+        "2": "Renaming gives no threshold."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "What must stay fixed under GPIS D-218?",
+      "options": [
+        "An issued snapshot and its verification identity",
+        "A mutable preview",
+        "Any draft",
+        "The number of queued jobs"
+      ],
+      "answer": 0,
+      "why": "The issued record must keep these values even when the live preview changes.",
+      "wrong": {
+        "1": "A preview can reflect newer input.",
+        "2": "A draft is editable.",
+        "3": "Queue size changes over time."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "What proves a one-school restore stayed in scope?",
+      "options": [
+        "Restore the whole fleet",
+        "Check only whether the site is up",
+        "Other schools keep the same records",
+        "Count the restored school only"
+      ],
+      "answer": 2,
+      "why": "Check known records before and after the restore.",
+      "wrong": {
+        "0": "That is a different objective.",
+        "1": "Uptime does not show record integrity.",
+        "3": "You did not check neighbouring schools."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "An SMS provider gave no answer. What does the design need?",
+      "options": [
+        "Assume it was sent exactly once",
+        "A reconciliation path",
+        "Ignore the outcome",
+        "Label all messages delivered"
+      ],
+      "answer": 1,
+      "why": "A receipt lookup or staff review can help establish the outcome before a retry.",
+      "wrong": {
+        "0": "Without evidence the outcome stays unknown.",
+        "2": "Unknown outcomes need recovery.",
+        "3": "The label may be wrong."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "What should accompany a queue chart labelled fast?",
+      "options": [
+        "A unit, workload and time window",
+        "An extra colour",
+        "A single unlabelled average",
+        "A new filename"
+      ],
+      "answer": 0,
+      "why": "Those details let another person compare two runs.",
+      "wrong": {
+        "1": "Colour cannot define a measure.",
+        "2": "The average can hide peaks and has no unit.",
+        "3": "A filename gives no workload."
+      }
+    }
+  ]
+}

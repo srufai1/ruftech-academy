@@ -1,0 +1,31 @@
+id: m6-p6-debug
+title: Defend the current figures
+version: 1.0.0
+unit: m6-u6
+requires:
+- wsl
+- node
+lab:
+  root: old-assumption
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: baseline
+  kind: tests
+  title: The summary and worksheet agree
+  required: true
+  files:
+  - tests/baseline.test.mjs

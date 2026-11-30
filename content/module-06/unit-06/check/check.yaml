@@ -1,0 +1,56 @@
+id: m6-p6
+title: Design review
+version: 1.0.0
+unit: m6-u6
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Design review and written defence
+  required: true
+  expect:
+  - path: docs/design/review.md
+    type: file
+  - path: docs/design/defence.md
+    type: file
+- id: history
+  kind: git
+  title: Git history holds no private values
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: review
+  kind: doc
+  title: Eight named design boundaries
+  required: true
+  expect:
+    path: docs/design/review.md
+    headings:
+    - '## Goal'
+    - '## Capacity'
+    - '## Isolation'
+    - '## Reads'
+    - '## Jobs'
+    - '## Limits'
+    - '## Failure'
+    - '## Decision'
+    min_words_per_heading: 25
+- id: defence
+  kind: doc
+  title: An alternative, evidence, reversal and self-review
+  required: true
+  expect:
+    path: docs/design/defence.md
+    headings:
+    - '## Alternative'
+    - '## Evidence'
+    - '## Reversal'
+    - '## Self-review'
+    min_words_per_heading: 25

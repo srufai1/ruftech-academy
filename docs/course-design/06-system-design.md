@@ -806,7 +806,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with defending a building plan before construction; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://sre.google/sre-book/table-of-contents/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Connect assumptions to decisions — [Architecture decision records](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record) (read · 602 words · about 4 min)
+- Defend a trade-off — [Compare trade-offs in an architecture decision](https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html) (read · 473 words · about 3 min)
+- Revise after evidence — [Improve from incident evidence](https://sre.google/sre-book/postmortem-culture/) (read · 2372 words · about 12 min)
 
 
 | Section | Key idea and small example |

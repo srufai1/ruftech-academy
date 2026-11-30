@@ -1,0 +1,27 @@
+id: m6-p6-own
+title: Outage-day defence
+version: 1.0.0
+unit: m6-u6
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Recovery target, rejected design and condition to reconsider
+  required: true
+  expect:
+    path: notes/m6-u6.md
+    headings:
+    - '## Recovery target'
+    - '## Rejected design'
+    - '## Reconsider when'
+    min_words_per_heading: 25
+- id: minutes
+  kind: tests
+  title: The case has a measurable recovery target
+  required: true
+  files:
+  - tests/recovery.test.mjs
