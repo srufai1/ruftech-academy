@@ -528,7 +528,11 @@ After this unit you can
 
 ### Lesson
 
-Teach each idea below in the four layers of guide §0.1. Start with finding a pupil by several words of their name; use the technical terms and the smallest worked case from the outline next. Put longer walkthroughs in the guided example. For “Learn more”, select the relevant section of the [free reference](https://opendatastructures.org/) (read · 10 min). Teach every quiz concept before the quiz.
+Teach each section through its everyday example, technical explanation and worked case. Section readings:
+
+- Normalise input — [Split text into query tokens](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) (read · 1613 words · about 9 min)
+- Match all words — [Require every query token](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every) (read · 717 words · about 4 min)
+- Compare equal work — [Measure durations with performance marks](https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure) (read · 1196 words · about 6 min)
 
 
 | Section | Key idea and small example |

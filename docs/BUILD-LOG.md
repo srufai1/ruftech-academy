@@ -383,3 +383,9 @@ The exhibition example printed “A,B 57”, “A,C 57” and “Incomplete”. 
 Published the exact allocator, posted-date debugging lab and period reconciliation exercise. Opened three readings. The baseline passed history and failed the three new main steps. All four passed on the solved copy. The check confirmed original-period priority, tied posting time, exact pesewas, refusal of an extra pesewa and the preserved earlier result. Both own-build and both debugging steps failed initially and passed after repair.
 
 The supply example split seven packs 4 and 3, then 6 and 1 after posting order changed. It refused fourteen packs when thirteen were due. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.2 is commit 4a83f86.
+
+## Module 8 · Unit 8.4 · Search
+
+Published the linear and precomputed search contract, any-word debugging lab and short-versus-long workload. Opened three readings. The inherited project passed history and lacked the search and report. The solved copy passed all four main steps and both own-build steps. The debugging fixture accepted a row with a missing word, then passed after every word became required.
+
+The two implementations agreed for all 100 queries over 10,000 synthetic names. This run measured 6.8 ms to prepare the index and warmed medians of 262.1 ms for the linear workload and 21.9 ms for the indexed workload. The shelf example returned both titles for “atlas” and one title for both orderings of “roads atlas”. Content generation, lint, typecheck and build succeeded. All 27 offline suites and both lesson and project browser suites passed. Unit 8.3 is commit 998598a.

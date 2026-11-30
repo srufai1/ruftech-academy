@@ -1,0 +1,46 @@
+id: m8-p4
+title: Search
+version: 1.0.0
+unit: m8-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: deliverables
+  kind: files
+  title: Typed search functions and performance report
+  required: true
+  expect:
+  - path: src/lib/algorithms/search.ts
+    type: file
+  - path: docs/algorithms/search.md
+    type: file
+- id: history
+  kind: git
+  title: Commit history contains no credential patterns
+  required: true
+  expect:
+    min_commits: 1
+    no_secrets: true
+    secret_patterns:
+      database credential: postgres(ql)?://[^:]+:[^@\s]+@
+- id: matches
+  kind: tests
+  title: Every token matches while roster order stays fixed
+  required: true
+  files:
+  - tests/matches.test.mjs
+- id: benchmark
+  kind: doc
+  title: Inputs, correctness, timing and limits of the comparison
+  required: true
+  expect:
+    path: docs/algorithms/search.md
+    headings:
+    - '## Inputs'
+    - '## Correctness'
+    - '## Timing'
+    - '## Limits'
+    min_words_per_heading: 20

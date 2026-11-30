@@ -2224,6 +2224,51 @@
       "title": "Reconcile a partial payment",
       "guidance": "independent",
       "content_hash": "1ef884ae3ebd5633e428ad02c5be7b1460aa958f0c7871d7ace32c37b3e0788c"
+    },
+    {
+      "slug": "m8-u4",
+      "kind": "unit",
+      "parent_slug": "m8",
+      "position": 4,
+      "title": "Search",
+      "guidance": "independent",
+      "content_hash": "28fa35eb0f7f40347ca0e560ccd8918d2648eba8a793f7b38bb33305549e92c5"
+    },
+    {
+      "slug": "m8-u4-quiz",
+      "kind": "quiz",
+      "parent_slug": "m8-u4",
+      "position": 1,
+      "title": "Search",
+      "guidance": "independent",
+      "content_hash": "e0afd2a6d01432be8d20889b57e1df658cace4a39283635fcd1de50537f70d95"
+    },
+    {
+      "slug": "m8-p4",
+      "kind": "project",
+      "parent_slug": "m8-u4",
+      "position": 2,
+      "title": "Search",
+      "guidance": "independent",
+      "content_hash": "aa808fc40b3553fa653a7b5ce4ffed384c08d0e90c44973e10e6fe4603369d7a"
+    },
+    {
+      "slug": "m8-p4-debug",
+      "kind": "check",
+      "parent_slug": "m8-p4",
+      "position": 1,
+      "title": "Only the first word matters",
+      "guidance": "independent",
+      "content_hash": "11fec4498b27a6d38f280cc22195b1b2348df5a4b01e1cf22d41879f1fd32790"
+    },
+    {
+      "slug": "m8-p4-own",
+      "kind": "check",
+      "parent_slug": "m8-p4",
+      "position": 2,
+      "title": "Compare short and long queries",
+      "guidance": "independent",
+      "content_hash": "cb1223f80bbc05a993f13f84be3f6954ca68fe05aad815d5f3ae127819638b35"
     }
   ]
 }

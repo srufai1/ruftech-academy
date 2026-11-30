@@ -1,0 +1,23 @@
+id: m8-p4-own
+title: Compare short and long queries
+version: 1.0.0
+unit: m8-u4
+requires:
+- wsl
+- node
+- git
+pass: all-required
+steps:
+- id: comparison
+  kind: doc
+  title: Record the conditions, result and difference from GPIS
+  required: true
+  expect:
+    path: notes/m8-u4.md
+    min_words: 25
+- id: equivalent
+  kind: tests
+  title: Both searches agree on short and long queries
+  required: true
+  files:
+  - tests/equivalence.test.mjs

@@ -1,0 +1,31 @@
+id: m8-p4-debug
+title: Only the first word matters
+version: 1.0.0
+unit: m8-u4
+requires:
+- wsl
+- node
+lab:
+  root: first-word
+  seed: fixtures/seed.sh
+pass: all-required
+steps:
+- id: diagnosis
+  kind: doc
+  title: The diagnosis records the evidence
+  required: true
+  expect:
+    path: diagnosis.md
+    headings:
+    - '## Observe'
+    - '## Possible causes'
+    - '## Tests'
+    - '## Cause'
+    - '## Fix'
+    min_words_per_heading: 3
+- id: words
+  kind: tests
+  title: Missing tokens exclude a row
+  required: true
+  files:
+  - tests/words.test.mjs

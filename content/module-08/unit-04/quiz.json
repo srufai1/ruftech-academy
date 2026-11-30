@@ -1,0 +1,109 @@
+{
+  "id": "m8-u4-quiz",
+  "title": "Search",
+  "pass_mark": 4,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What do Adu O. Godfred and Godfred O Adu do under GPIS D-247?",
+      "options": [
+        "Find different students",
+        "Find the same name",
+        "Both give no match",
+        "Choose one by class position"
+      ],
+      "answer": 1,
+      "why": "The order and full stop after the initial do not change the search words.",
+      "wrong": {
+        "0": "Name order is immaterial.",
+        "2": "The period is ignored.",
+        "3": "Ranking is separate."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "One of two words is missing. What happens to the row?",
+      "options": [
+        "Include it anyway",
+        "Guess a nearby name",
+        "Keep it when it matches an initial",
+        "Exclude it"
+      ],
+      "answer": 3,
+      "why": "Every token must match.",
+      "wrong": {
+        "0": "That uses an any-word predicate.",
+        "1": "No fuzzy match is specified.",
+        "2": "The other token is still missing."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "How should you handle uppercase text?",
+      "options": [
+        "Normalise it consistently",
+        "Drop every capital",
+        "Sort by capital letters",
+        "Ignore capitals only in queries"
+      ],
+      "answer": 0,
+      "why": "Lowercasing both sides preserves the letters for matching.",
+      "wrong": {
+        "1": "That loses the letters.",
+        "2": "Sorting does not match text.",
+        "3": "Both sides need the same comparison."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "The faster version returns fewer rows. What should you do?",
+      "options": [
+        "Declare it faster",
+        "Ignore the misses",
+        "Fix equivalence before comparing",
+        "Compare only elapsed time"
+      ],
+      "answer": 2,
+      "why": "The two timings must measure the same work.",
+      "wrong": {
+        "0": "The result has changed.",
+        "1": "Missing rows are a correctness issue.",
+        "3": "Time cannot replace correctness."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "How do you describe five runs after warm-up?",
+      "options": [
+        "Claim cold-start latency",
+        "Report warmed conditions and the median",
+        "Add the five timings and call it one query",
+        "Use only the fastest run"
+      ],
+      "answer": 1,
+      "why": "The report states which workload and state were measured.",
+      "wrong": {
+        "0": "Cold startup was not measured.",
+        "2": "That mixes workloads.",
+        "3": "The fastest value can be atypical."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Which ranks should a search leave unchanged for 90, 90, 80 under GPIS D-02?",
+      "options": [
+        "1, 1, 3",
+        "1, 1, 2",
+        "1, 2, 3",
+        "1, 2, 2"
+      ],
+      "answer": 0,
+      "why": "The stored ranking shares the tie and skips the next place.",
+      "wrong": {
+        "1": "That is dense ranking.",
+        "2": "It breaks the tie.",
+        "3": "The two highest values tie."
+      }
+    }
+  ]
+}
