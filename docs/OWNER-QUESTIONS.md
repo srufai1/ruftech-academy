@@ -1,5 +1,22 @@
 # Owner questions
 
+## Owner's answers (30 November 2026)
+
+1. **Fresh checks:** yes. The overall check must fail on a fresh seed; integrity steps are
+   proven on damaged copies. Update guide §14 wording. *(to do)*
+2. **WSL walkthrough:** the owner does it. Open.
+3. **Hosted module 4:** the owner tests it on a separate throw-away Supabase project. Open.
+4. **Unit 4.3 decimals:** keep `numeric(5,2)`; reject extra decimals in the input parser, as in
+   unit 2.3. *(to do)*
+5. **Hosted releases:** the owner reviews them with a throw-away practice account. Open.
+6. **Mock slips with blanks:** keep 8.2 as the bounded exercise; add the GPIS partial-totals
+   case (D-81, D-89) to the capstone checks and pages. *(to do)*
+
+Migration 0009 and the `owner` role are applied on the live project (28 November 2026).
+
+---
+
+
 ## Fresh checks that protect the starting files
 
 Unit 1.2 supplies a correct copy of `access.log`. Its required integrity check must pass before the learner writes anything. Guide §14 also asks for every required step to fail on a fresh seed.
